@@ -1146,10 +1146,32 @@
     {
       "slug": "engineers",
       "title": "AI for Engineers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Documentation, calculations checking workflow, reports, standards research and learning. Engineers stay responsible; never rely on AI for safety-critical results.",
       "episode_module": "engineers",
-      "claimed_at": "2026-12-01T16:20:36Z"
+      "claimed_at": "2026-12-01T16:20:36Z",
+      "file": "videos/AI-for-Engineers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:29 The messy field report",
+        "1:16 Read the standard",
+        "1:56 Check the calculation",
+        "2:45 Model and drawing",
+        "3:27 Make sense of test data",
+        "4:07 Report and review",
+        "4:52 Learn from the change",
+        "5:29 Three rules",
+        "6:11 Wrap-up"
+      ],
+      "tools": [
+        "Gemini Notebook (Google)",
+        "Claude (code execution)",
+        "Autodesk Assistant in Fusion (tech preview)",
+        "Copilot in Siemens Designcenter NX",
+        "MATLAB Copilot",
+        "Copilot in Excel",
+        "Copilot in Word"
+      ]
     },
     {
       "slug": "hospitality",
