@@ -1080,10 +1080,33 @@
     {
       "slug": "librarians",
       "title": "AI for Librarians in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Reference help, information literacy, cataloguing support, programmes and admin. Teach source checking; protect patron privacy.",
       "episode_module": "librarians",
-      "claimed_at": "2026-12-01T14:58:57Z"
+      "claimed_at": "2026-12-01T14:58:57Z",
+      "file": "videos/AI-for-Librarians-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:31 Help me find sources",
+        "1:30 Where is this article?",
+        "2:12 Is this AI answer right?",
+        "2:56 Catalogue these, please",
+        "3:54 What's on this month?",
+        "4:35 Can I read it in Polish?",
+        "5:17 Board report by Friday",
+        "6:03 Three rules",
+        "6:49 Wrap-up"
+      ],
+      "tools": [
+        "Primo Research Assistant (Ex Libris, where the library has turned it on)",
+        "ChatGPT",
+        "Claude",
+        "Gemini Notebook (formerly NotebookLM)",
+        "EBSCO AI Insights",
+        "OCLC WorldCat AI duplicate detection",
+        "Canva Magic Write",
+        "Microsoft Copilot in Word (eligible plans)"
+      ]
     },
     {
       "slug": "retail-workers",
