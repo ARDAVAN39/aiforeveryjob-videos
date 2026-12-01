@@ -1176,9 +1176,10 @@
     {
       "slug": "hospitality",
       "title": "AI for Hotel and Hospitality Workers in 2026",
-      "status": "todo",
+      "status": "in_progress",
       "note": "Guest messages, reviews, translations, housekeeping and front-desk admin, training. Protect guest data; no legal advice.",
-      "episode_module": "hospitality"
+      "episode_module": "hospitality",
+      "claimed_at": "2026-12-01T21:20:06Z"
     },
     {
       "slug": "admin-assistants",
