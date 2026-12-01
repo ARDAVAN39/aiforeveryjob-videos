@@ -1009,7 +1009,7 @@
     {
       "slug": "consultants",
       "title": "AI for Consultants in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Research, client interviews, slide storylines and deliverables. Protect client confidentiality; no legal or financial advice.",
       "episode_module": "consultants",
       "claimed_at": "2026-11-25T10:01:00Z",
@@ -1033,7 +1033,9 @@
         "Claude Projects",
         "Microsoft 365 Copilot in PowerPoint",
         "Microsoft 365 Copilot in Excel"
-      ]
+      ],
+      "youtube_id": "-YzTINobI2g",
+      "published": "2026-12-01"
     },
     {
       "slug": "event-planners",
