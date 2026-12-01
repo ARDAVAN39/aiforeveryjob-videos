@@ -1144,9 +1144,10 @@
     {
       "slug": "engineers",
       "title": "AI for Engineers in 2026",
-      "status": "todo",
+      "status": "in_progress",
       "note": "Documentation, calculations checking workflow, reports, standards research and learning. Engineers stay responsible; never rely on AI for safety-critical results.",
-      "episode_module": "engineers"
+      "episode_module": "engineers",
+      "claimed_at": "2026-12-01T16:20:36Z"
     },
     {
       "slug": "hospitality",
