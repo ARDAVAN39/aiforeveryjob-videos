@@ -1088,9 +1088,10 @@
     {
       "slug": "retail-workers",
       "title": "AI for Retail Workers in 2026",
-      "status": "todo",
+      "status": "in_progress",
       "note": "Product knowledge, customer questions, shift handovers, displays and training. Follow store policy; protect customer data.",
-      "episode_module": "retail_workers"
+      "episode_module": "retail_workers",
+      "claimed_at": "2026-12-01T15:20:00Z"
     },
     {
       "slug": "engineers",
