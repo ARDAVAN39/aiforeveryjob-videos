@@ -976,7 +976,7 @@
     {
       "slug": "product-managers",
       "title": "AI for Product Managers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Discovery, user research synthesis, specs, prioritisation and stakeholder updates. Humans decide; protect customer data.",
       "episode_module": "product_managers",
       "claimed_at": "2026-11-25T09:25:00Z",
@@ -1002,7 +1002,9 @@
         "Atlassian Rovo (Confluence and Jira)",
         "Amplitude (Global Agent)",
         "ChatGPT (data analysis)"
-      ]
+      ],
+      "youtube_id": "-yfLEdFD4bE",
+      "published": "2026-12-01"
     },
     {
       "slug": "consultants",
