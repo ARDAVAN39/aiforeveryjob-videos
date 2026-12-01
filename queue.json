@@ -1113,10 +1113,33 @@
     {
       "slug": "retail-workers",
       "title": "AI for Retail Workers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Product knowledge, customer questions, shift handovers, displays and training. Follow store policy; protect customer data.",
       "episode_module": "retail_workers",
-      "claimed_at": "2026-12-01T15:20:00Z"
+      "claimed_at": "2026-12-01T15:20:00Z",
+      "file": "videos/AI-for-Retail-Workers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:30 What's the difference?",
+        "1:12 What is this thing?",
+        "1:49 Do you speak Polish?",
+        "2:30 Can I bring this back?",
+        "3:15 Where would I find it?",
+        "3:55 What did I miss?",
+        "4:35 Can you show me how?",
+        "5:14 Is it on your website?",
+        "5:52 Three rules",
+        "6:38 Wrap-up"
+      ],
+      "tools": [
+        "Claude (file uploads)",
+        "Google Lens",
+        "Google Translate (conversation mode)",
+        "ChatGPT Voice",
+        "Canva Magic Write",
+        "Gemini Live",
+        "Shopify Magic (product descriptions)"
+      ]
     },
     {
       "slug": "engineers",
