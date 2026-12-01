@@ -916,7 +916,7 @@
     {
       "slug": "logistics",
       "title": "AI for Logistics and Delivery Drivers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Routing, paperwork, communication and learning. Never use phones or AI while driving; follow company and road rules; no legal advice.",
       "claimed_at": "2026-11-17T19:20:45Z",
       "episode_module": "logistics",
@@ -939,7 +939,9 @@
         "Google Translate conversation mode and camera",
         "Claude (PDF uploads)",
         "Gemini in Google Sheets"
-      ]
+      ],
+      "youtube_id": "eJpqtb8op6w",
+      "published": "2026-12-01"
     },
     {
       "slug": "job-interview",
