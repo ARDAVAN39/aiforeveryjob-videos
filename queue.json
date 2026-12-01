@@ -946,7 +946,7 @@
     {
       "slug": "job-interview",
       "title": "AI for Your Job Interview in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Cross-cutting: preparing, practising and following up honestly. Never use AI to deceive or answer live during an interview; check employer rules.",
       "claimed_at": "2026-11-17T20:23:00Z",
       "episode_module": "job_interview",
@@ -969,7 +969,9 @@
         "Microsoft Copilot (mock interview coach)",
         "Gemini Live (Gemini mobile app)",
         "Yoodli (interview roleplays)"
-      ]
+      ],
+      "youtube_id": "L31lfOuiyEk",
+      "published": "2026-12-01"
     },
     {
       "slug": "product-managers",
