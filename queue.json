@@ -1040,11 +1040,34 @@
     {
       "slug": "event-planners",
       "title": "AI for Event Planners in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Briefs, venue research, run-of-show, attendee communication and follow-up. No contract or legal advice; verify suppliers directly.",
       "episode_module": "event_planners",
       "claimed_at": "2026-11-25T10:21:00Z",
-      "file": "videos/AI-for-Event-Planners-in-2026.mp4"
+      "file": "videos/AI-for-Event-Planners-in-2026.mp4",
+      "youtube_id": "v8HqFyVBUT4",
+      "published": "2026-12-02",
+      "chapters": [
+        "0:00 Intro",
+        "0:34 The one-page brief",
+        "1:21 The venue shortlist",
+        "2:07 Supplier comparison",
+        "3:07 The run-of-show",
+        "3:48 Invitation and sign-up",
+        "4:46 The on-the-day pack",
+        "5:32 Thank-you and survey",
+        "6:16 Three rules",
+        "7:02 Wrap-up"
+      ],
+      "tools": [
+        "Claude Projects",
+        "ChatGPT search",
+        "Google Sheets Help me organize",
+        "Cvent AI Writing Assistant",
+        "Google Forms Help me create",
+        "Slido AI",
+        "Gemini summaries in Google Forms"
+      ]
     },
     {
       "slug": "video-editors",
