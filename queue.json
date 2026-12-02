@@ -1231,10 +1231,34 @@
     {
       "slug": "admin-assistants",
       "title": "AI for Administrative Assistants in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Inbox, calendars, meeting notes, travel planning, documents and templates. Follow company rules on data and tools.",
       "episode_module": "admin_assistants",
-      "claimed_at": "2026-12-02T21:55:46Z"
+      "claimed_at": "2026-12-02T21:55:46Z",
+      "file": "videos/AI-for-Administrative-Assistants-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:30 Tab 1: Inbox",
+        "1:28 Tab 2: Calendar",
+        "2:15 Tab 3: Meetings",
+        "3:00 Tab 4: Travel",
+        "3:45 Tab 5: Docs and templates",
+        "4:30 Tab 6: Requests and forms",
+        "5:16 Tab 7: Cover notes",
+        "5:55 Three rules",
+        "6:37 Wrap-up"
+      ],
+      "tools": [
+        "Copilot in Outlook (Summary by Copilot)",
+        "Schedule with Copilot in new Outlook",
+        "Gemini in Gmail",
+        "Copilot in Teams meeting recap",
+        "Google Meet Take notes for me",
+        "Copilot in Word",
+        "Claude Projects",
+        "Microsoft 365 Copilot Chat (work sign-in, enterprise data protection)",
+        "ChatGPT"
+      ]
     },
     {
       "slug": "language-at-work",
