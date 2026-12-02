@@ -1208,9 +1208,10 @@
     {
       "slug": "admin-assistants",
       "title": "AI for Administrative Assistants in 2026",
-      "status": "todo",
+      "status": "in_progress",
       "note": "Inbox, calendars, meeting notes, travel planning, documents and templates. Follow company rules on data and tools.",
-      "episode_module": "admin_assistants"
+      "episode_module": "admin_assistants",
+      "claimed_at": "2026-12-02T21:55:46Z"
     },
     {
       "slug": "language-at-work",
