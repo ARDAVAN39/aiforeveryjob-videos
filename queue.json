@@ -1327,8 +1327,10 @@
     {
       "slug": "hairdressers",
       "title": "AI for Hairdressers and Salon Owners in 2026",
-      "status": "todo",
-      "note": "Bookings, client consultations, social posts, stock and admin. No medical or chemical-safety advice beyond manufacturer instructions; protect client data and photos with consent."
+      "status": "in_progress",
+      "note": "Bookings, client consultations, social posts, stock and admin. No medical or chemical-safety advice beyond manufacturer instructions; protect client data and photos with consent.",
+      "claimed_at": "2026-12-03T14:20:21Z",
+      "episode_module": "hairdressers"
     },
     {
       "slug": "pilots",
