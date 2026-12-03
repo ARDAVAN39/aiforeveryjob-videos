@@ -1241,7 +1241,7 @@
     {
       "slug": "admin-assistants",
       "title": "AI for Administrative Assistants in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Inbox, calendars, meeting notes, travel planning, documents and templates. Follow company rules on data and tools.",
       "episode_module": "admin_assistants",
       "claimed_at": "2026-12-02T21:55:46Z",
@@ -1268,7 +1268,9 @@
         "Claude Projects",
         "Microsoft 365 Copilot Chat (work sign-in, enterprise data protection)",
         "ChatGPT"
-      ]
+      ],
+      "youtube_id": "bmCbiyq_jyU",
+      "published": "2026-12-03"
     },
     {
       "slug": "language-at-work",
