@@ -1424,9 +1424,30 @@
     {
       "slug": "therapists",
       "title": "AI for Psychologists and Therapists in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Practice admin, documentation workflow, scheduling and professional learning only. No clinical advice; client confidentiality and consent first; clinicians decide everything about care.",
-      "claimed_at": "2026-12-03T17:20:43Z"
+      "claimed_at": "2026-12-03T17:20:43Z",
+      "episode_module": "therapists",
+      "file": "videos/AI-for-Psychologists-and-Therapists-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:38 Monday: the ground rules",
+        "1:25 Tuesday: the intake pack",
+        "2:20 Wednesday: the diary",
+        "3:03 Thursday: the session note",
+        "4:02 Friday: keep learning",
+        "4:47 Friday: the workshop",
+        "5:32 Friday: billing, website",
+        "6:19 Three rules",
+        "7:07 Wrap-up"
+      ],
+      "tools": [
+        "SimplePractice Note Taker",
+        "TherapyNotes TherapyFuel",
+        "Upheal",
+        "Claude (PDF upload)",
+        "Gemini in Google Docs"
+      ]
     },
     {
       "slug": "construction-managers",
