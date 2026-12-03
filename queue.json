@@ -1329,10 +1329,34 @@
     {
       "slug": "hairdressers",
       "title": "AI for Hairdressers and Salon Owners in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Bookings, client consultations, social posts, stock and admin. No medical or chemical-safety advice beyond manufacturer instructions; protect client data and photos with consent.",
       "claimed_at": "2026-12-03T14:20:21Z",
-      "episode_module": "hairdressers"
+      "episode_module": "hairdressers",
+      "file": "videos/AI-for-Hairdressers-and-Salon-Owners-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:35 The first message",
+        "1:30 Before she arrives",
+        "2:12 The consultation chair",
+        "3:08 Planning the colour",
+        "3:52 The photo and the post",
+        "4:30 Aftercare and the rebook",
+        "5:13 Reviews and restocking",
+        "5:53 Three rules",
+        "6:36 Wrap-up"
+      ],
+      "tools": [
+        "Fresha AI Concierge",
+        "Phorest Front Desk AI",
+        "Phorest Cheat Sheet AI",
+        "Vagaro Vera",
+        "L'Oréal Professionnel Style My Hair Pro",
+        "Google Translate (conversation mode)",
+        "Claude (PDF uploads)",
+        "Canva Magic Write",
+        "Gemini with Google Business Profile (review replies)"
+      ]
     },
     {
       "slug": "pilots",

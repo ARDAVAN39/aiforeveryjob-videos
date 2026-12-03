@@ -2,7 +2,7 @@
 Each scene: kind, number, title, beats. Each beat: say (narration), optional tts (pronunciation override),
 optional card (name, description) or tip (text) that appears when the beat starts."""
 
-# Angle: one client's visit through a made-up salon, Larkspur Lane Hair Studio, told by stylist Maya.
+# Angle: one client's visit through a made-up salon, Marigold Lane Hair Studio, told by stylist Maya.
 #   New client Ruth wants to go from dark brown to a soft copper. Each scene is one stop on her journey:
 #   first message, before she arrives, the consultation chair, the colour plan, the photo, aftercare
 #   and the next booking, then the review she leaves. Stock and admin ride along with the last stops.
@@ -40,7 +40,7 @@ SCENES = [
     dict(kind="title", title="AI for Hairdressers", year="2026",
          sub="One client's visit, from first message to next booking.",
          beats=[
-             dict(say="I'm Maya, a stylist at Larkspur Lane Hair Studio, a salon I made up for this video. Much of my day isn't hair. It's messages, planning, posts, and admin."),
+             dict(say="I'm Maya, a stylist at Marigold Lane Hair Studio, a salon I made up for this video. Much of my day isn't hair. It's messages, planning, posts, and admin."),
              dict(say="So let's follow one client, Ruth, through a single visit. She wants to go from dark brown to a soft copper. At every stop, we'll see where AI helps and where it doesn't."),
              dict(say="One promise first. Chemical safety stays with the manufacturer's instructions and your training. Client photos need consent. And client details stay in your booking system, not in a chatbot."),
          ]),
