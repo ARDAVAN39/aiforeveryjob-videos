@@ -1177,7 +1177,7 @@
     {
       "slug": "engineers",
       "title": "AI for Engineers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Documentation, calculations checking workflow, reports, standards research and learning. Engineers stay responsible; never rely on AI for safety-critical results.",
       "episode_module": "engineers",
       "claimed_at": "2026-12-01T16:20:36Z",
@@ -1202,7 +1202,9 @@
         "MATLAB Copilot",
         "Copilot in Excel",
         "Copilot in Word"
-      ]
+      ],
+      "youtube_id": "uPihq2MIB6c",
+      "published": "2026-12-03"
     },
     {
       "slug": "hospitality",
