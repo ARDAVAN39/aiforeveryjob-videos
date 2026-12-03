@@ -1072,7 +1072,7 @@
     {
       "slug": "video-editors",
       "title": "AI for Video Editors in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Transcripts, rough cuts, captions, audio clean-up and client review. Respect rights and consent; disclose AI-generated content.",
       "episode_module": "video_editors",
       "claimed_at": "2026-11-25T11:21:00Z",
@@ -1104,7 +1104,9 @@
         "ChatGPT",
         "Claude",
         "Gemini"
-      ]
+      ],
+      "youtube_id": "EaUJoCW3rCU",
+      "published": "2026-12-03"
     },
     {
       "slug": "librarians",
