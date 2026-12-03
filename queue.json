@@ -1144,7 +1144,7 @@
     {
       "slug": "retail-workers",
       "title": "AI for Retail Workers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Product knowledge, customer questions, shift handovers, displays and training. Follow store policy; protect customer data.",
       "episode_module": "retail_workers",
       "claimed_at": "2026-12-01T15:20:00Z",
@@ -1170,7 +1170,9 @@
         "Canva Magic Write",
         "Gemini Live",
         "Shopify Magic (product descriptions)"
-      ]
+      ],
+      "youtube_id": "uNdv1CO_iXY",
+      "published": "2026-12-03"
     },
     {
       "slug": "engineers",
