@@ -1422,8 +1422,9 @@
     {
       "slug": "therapists",
       "title": "AI for Psychologists and Therapists in 2026",
-      "status": "todo",
-      "note": "Practice admin, documentation workflow, scheduling and professional learning only. No clinical advice; client confidentiality and consent first; clinicians decide everything about care."
+      "status": "in_progress",
+      "note": "Practice admin, documentation workflow, scheduling and professional learning only. No clinical advice; client confidentiality and consent first; clinicians decide everything about care.",
+      "claimed_at": "2026-12-03T17:20:43Z"
     },
     {
       "slug": "construction-managers",
