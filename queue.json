@@ -1291,6 +1291,67 @@
         "Duolingo Max Roleplay",
         "Microsoft Teams live translated captions"
       ]
+    },
+    {
+      "slug": "auto-mechanics",
+      "title": "AI for Auto Mechanics in 2026",
+      "status": "in_progress",
+      "note": "Diagnostic workflow support, service records, customer explanations, estimates and learning. Manufacturer service information and the technician decide; no safety shortcuts; protect customer data.",
+      "claimed_at": "2026-12-03T13:21:03Z"
+    },
+    {
+      "slug": "hairdressers",
+      "title": "AI for Hairdressers and Salon Owners in 2026",
+      "status": "todo",
+      "note": "Bookings, client consultations, social posts, stock and admin. No medical or chemical-safety advice beyond manufacturer instructions; protect client data and photos with consent."
+    },
+    {
+      "slug": "pilots",
+      "title": "AI for Pilots in 2026",
+      "status": "todo",
+      "note": "Study, briefing preparation, paperwork and learning only. Never a substitute for approved manuals, official briefings, ATC or training; no operational or regulatory advice."
+    },
+    {
+      "slug": "police-officers",
+      "title": "AI for Police Officers in 2026",
+      "status": "todo",
+      "note": "Report drafting, admin, training and community communication only. Follow force policy and law; officers are accountable for every word; protect personal data; no legal advice."
+    },
+    {
+      "slug": "therapists",
+      "title": "AI for Psychologists and Therapists in 2026",
+      "status": "todo",
+      "note": "Practice admin, documentation workflow, scheduling and professional learning only. No clinical advice; client confidentiality and consent first; clinicians decide everything about care."
+    },
+    {
+      "slug": "construction-managers",
+      "title": "AI for Construction Managers in 2026",
+      "status": "todo",
+      "note": "Site diaries, RFIs, schedules, meeting notes, toolbox talk prep and reports. Safety and structural decisions stay with competent people and official standards; no legal advice."
+    },
+    {
+      "slug": "nonprofit-workers",
+      "title": "AI for Nonprofit and Charity Workers in 2026",
+      "status": "todo",
+      "note": "Grant drafting workflow, donor communication, volunteer coordination, impact reports and admin. Honest reporting; protect beneficiary data; no legal or financial advice."
+    },
+    {
+      "slug": "writers",
+      "title": "AI for Writers and Authors in 2026",
+      "status": "todo",
+      "note": "Research, outlining, revision feedback, admin and marketing. Your voice stays yours; disclose where required; no legal or copyright advice."
+    },
+    {
+      "slug": "first-90-days",
+      "title": "AI for Your First 90 Days in a New Job in 2026",
+      "status": "todo",
+      "note": "Cross-cutting: learning the role, people, jargon and systems honestly. Follow the new employer's AI policy; never paste confidential data into unapproved tools."
+    },
+    {
+      "slug": "work-emails",
+      "title": "AI for Writing Clear Work Emails in 2026",
+      "status": "todo",
+      "note": "Cross-cutting: drafting, tone, summarising threads and replying faster. Check facts and tone before sending; protect confidential information."
     }
   ]
 }
