@@ -1111,7 +1111,7 @@
     {
       "slug": "librarians",
       "title": "AI for Librarians in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Reference help, information literacy, cataloguing support, programmes and admin. Teach source checking; protect patron privacy.",
       "episode_module": "librarians",
       "claimed_at": "2026-12-01T14:58:57Z",
@@ -1137,7 +1137,9 @@
         "OCLC WorldCat AI duplicate detection",
         "Canva Magic Write",
         "Microsoft Copilot in Word (eligible plans)"
-      ]
+      ],
+      "youtube_id": "7WUrhl5T7Fs",
+      "published": "2026-12-03"
     },
     {
       "slug": "retail-workers",
