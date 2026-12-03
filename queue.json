@@ -1363,9 +1363,31 @@
     {
       "slug": "pilots",
       "title": "AI for Pilots in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Study, briefing preparation, paperwork and learning only. Never a substitute for approved manuals, official briefings, ATC or training; no operational or regulatory advice.",
-      "claimed_at": "2026-12-03T15:21:29Z"
+      "claimed_at": "2026-12-03T15:21:29Z",
+      "episode_module": "pilots",
+      "file": "videos/AI-for-Pilots-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:37 Preflight: plan the month",
+        "1:18 Taxi: gather your notes",
+        "2:09 Takeoff: flashcards",
+        "2:46 Climb: hard concepts",
+        "3:40 Cruise: brief out loud",
+        "4:22 Descent: the paperwork",
+        "5:02 Shutdown and next leg",
+        "5:43 Three rules",
+        "6:29 Wrap-up"
+      ],
+      "tools": [
+        "NotebookLM (flashcards and quizzes from your sources)",
+        "Claude Projects",
+        "ChatGPT study mode",
+        "Gemini Live (mobile app)",
+        "Copilot in Excel",
+        "Copilot in Word"
+      ]
     },
     {
       "slug": "police-officers",

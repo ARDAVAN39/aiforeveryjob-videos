@@ -146,7 +146,10 @@ MECHANIC = dict(skin="#B47A50", skin_shade="#98613C", hair="#16110F", outfit="#2
 HAIRDRESSER = dict(skin="#F0CBA8", skin_shade="#DDAE88", hair="#3A1E2A", hair_light="#B5566A", outfit="#C9787E", outfit_shade="#AD5F66",
     accent="#E9A23B", apron="#2B2A30", apron_shade="#1C1B20", wall_top="#F3E6DF", wall_bot="#D9BFB4", room="salon",
     outfit_style="salon_smock", hair_style="shag_bangs", glasses=False, earrings="#D9A441")
-PRESENTERS = {"hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
+PILOT = dict(skin="#CB9B73", skin_shade="#B08058", hair="#2A1A14", outfit="#F7F8FA", outfit_shade="#D6DCE4",
+    accent="#D9A93F", navy="#1C2A4A", navy_shade="#121C33", wall_top="#E3E7EC", wall_bot="#B4BEC9", room="crew_room",
+    outfit_style="pilot_shirt", hair_style="low_chignon", glasses=False, earrings_stud="#F4EFE6")
+PRESENTERS = {"pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
 
 def _svg(body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW*2}" height="{PH*2}" viewBox="0 0 {PW} {PH}">{body}</svg>'
@@ -181,6 +184,70 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "crew_room":
+        a = c["accent"]; nv = c["navy"]
+        top = (f'<rect x="146" y="14" width="148" height="44" rx="6" fill="{nv}"/>'
+               f'<path d="M156 38 Q164 30 172 34 L184 28 Q178 36 176 40 L170 44 Q162 42 156 38 Z" fill="{a}"/><path d="M168 36 L160 46 L166 44 Z" fill="{a}"/>'
+               '<text x="236" y="34" font-family="Inter" font-weight="800" font-size="9.5" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.2">KESTREL COAST</text>'
+               f'<text x="236" y="48" font-family="Inter" font-weight="600" font-size="6.5" fill="{a}" text-anchor="middle" letter-spacing="2.2">CREW ROOM</text>')
+        # window onto a dusk runway with a departing jet (left)
+        win = ('<rect x="12" y="16" width="116" height="200" rx="6" fill="#5C6670"/>'
+               '<rect x="18" y="22" width="104" height="188" rx="3" fill="url(#sky)"/>'
+               '<circle cx="96" cy="128" r="12" fill="#FFD9A0" opacity="0.9"/>'
+               '<path d="M18 150 L122 150 L122 210 L18 210 Z" fill="#2B3240"/>'
+               '<path d="M60 150 L80 150 L118 210 L22 210 Z" fill="#3E4654"/>'
+               + ''.join(f'<rect x="{70-0.2*(y-150):.1f}" y="{y}" width="{0.6+0.04*(y-150):.1f}" height="{3+0.08*(y-150):.1f}" fill="#F4F2EC"/>' for y in (154, 166, 182, 200))
+               + ''.join(f'<circle cx="{60-0.63*(y-150):.1f}" cy="{y}" r="1.6" fill="#FFD27A"/><circle cx="{80+0.63*(y-150):.1f}" cy="{y}" r="1.6" fill="#FFD27A"/>' for y in (156, 168, 182, 198))
+               + '<g transform="rotate(-14 56 70)"><path d="M30 70 L84 66 Q92 66 92 70 Q92 74 84 74 L30 72 Z" fill="#F4F6F8"/>'
+               '<path d="M54 70 L42 54 L48 54 L66 69 Z M54 72 L44 86 L50 86 L66 72 Z" fill="#DDE3EA"/><path d="M32 70 L26 58 L32 58 L40 70 Z" fill="' + a + '"/></g>'
+               '<rect x="12" y="112" width="116" height="5" fill="#5C6670"/><rect x="66" y="16" width="5" height="134" fill="#5C6670"/>')
+        # study plan calendar for the sim check (right, top)
+        cal = ('<rect x="308" y="14" width="126" height="98" rx="4" fill="#FFFFFF" stroke="#AEB8C2" stroke-width="1.2"/>'
+               f'<rect x="308" y="14" width="126" height="16" rx="4" fill="{nv}"/>'
+               '<text x="371" y="25.5" font-family="Inter" font-weight="800" font-size="6.5" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.4">STUDY PLAN · SIM CHECK</text>')
+        for r in range(4):
+            for k in range(7):
+                x = 314 + k * 17; y = 36 + r * 18
+                cal += f'<rect x="{x}" y="{y}" width="14" height="14" rx="2" fill="#EEF1F5"/>'
+                n = r * 7 + k
+                if n < 17: cal += f'<path d="M{x+3} {y+7} L{x+6} {y+10} L{x+11} {y+4}" stroke="#3E9C5A" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+                elif n < 24: cal += f'<rect x="{x+3}" y="{y+6}" width="8" height="2.5" rx="1" fill="#8FA7C9"/>'
+        cal += f'<circle cx="{314+3*17+7}" cy="{36+3*18+7}" r="9" fill="none" stroke="{a}" stroke-width="2.2"/><circle cx="{314+3*17+7}" cy="{36+3*18+7}" r="3.5" fill="{a}"/>'
+        # instrument-panel study poster (right, middle)
+        inst = (f'<rect x="308" y="122" width="126" height="92" rx="4" fill="{nv}"/>'
+                '<text x="371" y="134" font-family="Inter" font-weight="800" font-size="6" fill="#C9D3DC" text-anchor="middle" letter-spacing="1.6">SYSTEMS STUDY</text>')
+        for i, (x, y) in enumerate([(330, 158), (371, 158), (412, 158), (330, 194), (371, 194), (412, 194)]):
+            inst += f'<circle cx="{x}" cy="{y}" r="15" fill="#0E1424" stroke="#5A6680" stroke-width="2"/>'
+            if i == 1:
+                inst += f'<clipPath id="ai"><circle cx="{x}" cy="{y}" r="13"/></clipPath><g clip-path="url(#ai)"><rect x="{x-14}" y="{y-14}" width="28" height="14" fill="#3E7CC9"/><rect x="{x-14}" y="{y}" width="28" height="14" fill="#8A5A34"/></g><path d="M{x-9} {y} L{x-3} {y} M{x+3} {y} L{x+9} {y}" stroke="{a}" stroke-width="2.5"/>'
+            else:
+                ang = [40, 0, -60, 120, 200, 300][i]
+                import math
+                ex = x + 10 * math.cos(math.radians(ang - 90)); ey = y + 10 * math.sin(math.radians(ang - 90))
+                inst += ''.join(f'<path d="M{x+12*math.cos(math.radians(t)):.1f} {y+12*math.sin(math.radians(t)):.1f} L{x+9.5*math.cos(math.radians(t)):.1f} {y+9.5*math.sin(math.radians(t)):.1f}" stroke="#C9D3DC" stroke-width="1"/>' for t in range(0, 360, 45))
+                inst += f'<path d="M{x} {y} L{ex:.1f} {ey:.1f}" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="{x}" cy="{y}" r="2" fill="{a}"/>'
+        # shelf with study binders (right, lower)
+        shelf = '<rect x="308" y="250" width="126" height="5" rx="2" fill="#7A8696"/>'
+        for x, w, col in ((314, 16, nv), (332, 14, a), (348, 18, "#3E7CC9"), (368, 14, "#8E3B3B"), (384, 16, nv)):
+            shelf += f'<rect x="{x}" y="220" width="{w}" height="30" rx="2" fill="{col}"/><rect x="{x+3}" y="226" width="{w-6}" height="7" rx="1" fill="#FFFFFF" opacity="0.8"/>'
+        shelf += '<rect x="404" y="222" width="20" height="28" rx="3" fill="#5A6680" transform="rotate(12 414 250)"/>'
+        desk = (f'<rect x="0" y="292" width="{PW}" height="348" fill="#8C96A3"/><rect x="0" y="284" width="{PW}" height="10" fill="#A9B3BF"/><rect x="0" y="294" width="{PW}" height="4" fill="#6E7884"/>'
+                # tablet with a flashcard
+                '<rect x="12" y="234" width="80" height="52" rx="6" fill="#22262B"/><rect x="17" y="239" width="70" height="42" rx="2" fill="#F4F6F9"/>'
+                f'<rect x="24" y="244" width="56" height="26" rx="3" fill="#FFFFFF" stroke="{a}" stroke-width="1.5"/><text x="52" y="261" font-family="Inter" font-weight="800" font-size="11" fill="{nv}" text-anchor="middle">Q?</text>'
+                f'<rect x="38" y="273" width="28" height="5" rx="2.5" fill="{nv}"/>'
+                # coffee mug
+                f'<rect x="96" y="262" width="16" height="22" rx="3" fill="{a}"/><path d="M96 268 Q90 272 96 278" stroke="{a}" stroke-width="2.5" fill="none"/>'
+                # pilot cap and headset (right)
+                f'<path d="M344 268 Q348 244 384 242 Q420 244 424 268 Z" fill="{nv}"/><rect x="342" y="266" width="84" height="8" rx="3" fill="{a}"/>'
+                f'<path d="M346 274 Q384 290 422 274 L418 282 Q384 294 350 282 Z" fill="#0B1222"/>'
+                f'<path d="M378 248 L384 244 L390 248 L388 256 L380 256 Z" fill="{a}"/><path d="M372 252 L396 252" stroke="{a}" stroke-width="1.5"/>'
+                '<path d="M300 284 C300 258 334 258 334 284" stroke="#3A3F48" stroke-width="5" fill="none"/>'
+                '<rect x="294" y="272" width="12" height="16" rx="5" fill="#2A2E36"/><rect x="328" y="272" width="12" height="16" rx="5" fill="#2A2E36"/>')
+        return f'''<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/><stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4A7A"/><stop offset="0.6" stop-color="#C98A7A"/><stop offset="1" stop-color="#F2B36A"/></linearGradient></defs>
+        <rect width="{PW}" height="{PH}" fill="url(#w)"/><circle cx="220" cy="210" r="160" fill="#FFFFFF" opacity="0.16"/>
+        {top}{win}{cal}{inst}{shelf}{desk}'''
     if c["room"] == "salon":
         a = c["accent"]; o = c["outfit"]
         top = ('<rect x="146" y="14" width="148" height="44" rx="6" fill="#2E3A35"/>'
@@ -1807,6 +1874,33 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "pilot_shirt":
+        o = c["outfit"]; sh = c["outfit_shade"]; a = c["accent"]; nv = c["navy"]; ns = c["navy_shade"]
+        torso = "M36 640 C36 524 88 464 172 446 Q220 466 268 446 C352 464 404 524 404 640 Z"
+        ep = ''.join(f'<rect x="{x}" y="{y}" width="5" height="22" rx="1" fill="{a}" transform="rotate({r} {cx} {cy})"/>' for x0, r, cx, cy in ((112, -62, 138, 470), (304, 62, 302, 470)) for x, y in ((x0+8, 459), (x0+16, 459), (x0+24, 459)))
+        return f"""
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <path d="M36 640 L36 560 C40 520 70 492 104 480 L120 640 Z M404 640 L404 560 C400 520 370 492 336 480 L320 640 Z" fill="{sh}" opacity="0.6"/>
+    <path d="M220 470 L220 640" stroke="{sh}" stroke-width="2.5"/>
+    {''.join(f'<circle cx="214" cy="{y}" r="3" fill="#E4E8EE" stroke="{sh}" stroke-width="1"/>' for y in (560, 600))}
+    <rect x="88" y="458" width="64" height="24" rx="5" fill="{nv}" transform="rotate(-24 120 470)"/>
+    <rect x="288" y="458" width="64" height="24" rx="5" fill="{nv}" transform="rotate(24 320 470)"/>
+    <g transform="rotate(-24 120 470)">{''.join(f'<rect x="{x}" y="461" width="4.5" height="18" rx="1" fill="{a}"/>' for x in (112, 120, 128))}<circle cx="96" cy="470" r="3.5" fill="{a}"/></g>
+    <g transform="rotate(24 320 470)">{''.join(f'<rect x="{x}" y="461" width="4.5" height="18" rx="1" fill="{a}"/>' for x in (308, 316, 324))}<circle cx="344" cy="470" r="3.5" fill="{a}"/></g>
+    <path d="M208 470 L232 470 L238 490 L226 498 L214 498 L202 490 Z" fill="{nv}"/>
+    <path d="M214 498 L226 498 L236 600 L220 618 L204 600 Z" fill="{nv}"/>
+    <path d="M216 512 L234 530 M210 540 L234 564 M208 572 L232 596" stroke="{ns}" stroke-width="3" opacity="0.8"/>
+    <rect x="206" y="560" width="28" height="5" rx="1.5" fill="{a}"/>
+    <path d="M174 444 L156 492 L212 478 L190 452 Z" fill="{o}" stroke="{sh}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M266 444 L284 492 L228 478 L250 452 Z" fill="{o}" stroke="{sh}" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="128" y="548" width="58" height="56" rx="4" fill="{o}" stroke="{sh}" stroke-width="2.5"/><path d="M126 546 L188 546 L186 566 L157 572 L128 566 Z" fill="{o}" stroke="{sh}" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="254" y="548" width="58" height="56" rx="4" fill="{o}" stroke="{sh}" stroke-width="2.5"/><path d="M252 546 L314 546 L312 566 L283 572 L254 566 Z" fill="{o}" stroke="{sh}" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="140" y="534" width="5" height="22" rx="2" fill="{nv}"/><rect x="140" y="532" width="5" height="4" rx="1" fill="{a}"/>
+    <path d="M256 528 Q270 520 283 528 Q296 520 310 528 L298 532 L283 530 L268 532 Z" fill="{a}"/><circle cx="283" cy="528" r="5" fill="{a}" stroke="{nv}" stroke-width="1.5"/>
+    <rect x="132" y="510" width="50" height="16" rx="3" fill="{nv}"/>
+    <text x="157" y="522" font-family="Inter" font-weight="800" font-size="9.5" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.5">INES</text>
+    <path d="M70 640 C74 590 86 560 104 532 M370 640 C366 590 354 560 336 532" stroke="{sh}" stroke-width="4" fill="none" stroke-linecap="round"/>"""
     if c["outfit_style"] == "salon_smock":
         o = c["outfit"]; sh = c["outfit_shade"]; a = c["accent"]; ap = c["apron"]; aps = c["apron_shade"]
         torso = "M36 640 C36 524 88 464 172 446 Q220 466 268 446 C352 464 404 524 404 640 Z"
@@ -2986,6 +3080,13 @@ def head(c, mouth, blink):
                 f'<path d="M150 214 C170 176 214 160 262 166 C238 172 216 186 204 206 Z" fill="{h}"/>'
                 f'<path d="M176 168 C200 150 236 144 266 150 M200 186 C220 170 246 164 272 168" stroke="#FFFFFF" stroke-width="3.5" fill="none" opacity="0.14" stroke-linecap="round"/>'
                 f'<path d="M290 196 C298 200 304 208 306 220" stroke="{hd}" stroke-width="3" fill="none" stroke-linecap="round"/>')
+    elif c["hair_style"] == "low_chignon":
+        h = c["hair"]
+        hair = (f'<path d="M122 292 C104 182 170 136 224 138 C292 138 340 196 318 292 C314 262 306 240 294 226 C262 212 214 206 178 214 C156 222 136 248 122 292 Z" fill="{h}"/>'
+                f'<path d="M184 146 C164 168 150 200 146 240 C182 206 246 196 300 224 C290 182 250 150 184 146 Z" fill="{h}"/>'
+                f'<path d="M186 146 C178 164 172 182 170 200" stroke="#000000" stroke-width="2.5" fill="none" opacity="0.3" stroke-linecap="round"/>'
+                f'<path d="M196 160 C232 156 270 170 292 200 M168 196 C204 180 252 182 290 210" stroke="#FFFFFF" stroke-width="3.5" fill="none" opacity="0.16" stroke-linecap="round"/>'
+                f'<path d="M132 250 C128 266 128 282 130 296" stroke="#FFFFFF" stroke-width="2.5" fill="none" opacity="0.12" stroke-linecap="round"/>')
     elif c["hair_style"] == "short":
         hair = f'<path d="M122 282 C106 172 182 146 222 150 C298 144 338 204 318 284 C312 244 300 216 272 204 C232 216 180 216 150 208 C134 228 126 254 122 282 Z" fill="{c["hair"]}"/>'
     else:
@@ -3125,6 +3226,11 @@ def head(c, mouth, blink):
         side = (f'<path d="M126 220 C102 280 96 350 100 420 L116 408 L122 434 L140 414 L152 428 L158 408 C160 360 158 310 150 262 Z" fill="{h}"/>'
                 f'<path d="M112 310 C106 350 108 386 114 410 M132 330 C128 366 132 396 140 414" stroke="{hl}" stroke-width="6" fill="none" opacity="0.75" stroke-linecap="round"/>')
         back = side + f'<g transform="matrix(-1 0 0 1 440 0)">{side}</g>'
+    if c["hair_style"] == "low_chignon":
+        h = c["hair"]
+        back = (f'<ellipse cx="318" cy="376" rx="34" ry="28" fill="{h}"/>'
+                f'<path d="M296 366 Q318 350 344 368 M298 384 Q320 370 346 384" stroke="#FFFFFF" stroke-width="3" fill="none" opacity="0.14" stroke-linecap="round"/>'
+                f'<path d="M290 352 Q296 372 292 392" stroke="{c["accent"]}" stroke-width="5" fill="none" stroke-linecap="round"/>')
     ear = f'<circle cx="122" cy="324" r="10" fill="none" stroke="{c["earrings"]}" stroke-width="4"/><circle cx="318" cy="324" r="10" fill="none" stroke="{c["earrings"]}" stroke-width="4"/>' if c.get("earrings") else ''
     if c.get("earrings_stud"): ear = f'<circle cx="122" cy="322" r="5" fill="{c["earrings_stud"]}"/><circle cx="318" cy="322" r="5" fill="{c["earrings_stud"]}"/>'
     if c.get("earpiece"):
