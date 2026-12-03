@@ -1297,9 +1297,32 @@
     {
       "slug": "auto-mechanics",
       "title": "AI for Auto Mechanics in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Diagnostic workflow support, service records, customer explanations, estimates and learning. Manufacturer service information and the technician decide; no safety shortcuts; protect customer data.",
-      "claimed_at": "2026-12-03T13:21:03Z"
+      "claimed_at": "2026-12-03T13:21:03Z",
+      "episode_module": "auto_mechanics",
+      "file": "videos/AI-for-Auto-Mechanics-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:34 The phone call",
+        "1:30 Plan the diagnosis",
+        "2:27 Read the long bulletin",
+        "3:09 Explain the estimate",
+        "4:04 Write it up properly",
+        "4:46 After she drives away",
+        "5:32 Keep learning",
+        "6:17 Three rules",
+        "7:04 Wrap-up"
+      ],
+      "tools": [
+        "AutoLeap AIR (AI receptionist)",
+        "Claude Projects",
+        "Claude (image and PDF uploads)",
+        "ChatGPT (photo and file uploads)",
+        "Gemini (photo uploads)",
+        "Shopmonkey Reviews Manager AI Suggested Response",
+        "Gemini Live (camera sharing, mobile app)"
+      ]
     },
     {
       "slug": "hairdressers",
