@@ -1392,8 +1392,10 @@
     {
       "slug": "police-officers",
       "title": "AI for Police Officers in 2026",
-      "status": "todo",
-      "note": "Report drafting, admin, training and community communication only. Follow force policy and law; officers are accountable for every word; protect personal data; no legal advice."
+      "status": "in_progress",
+      "note": "Report drafting, admin, training and community communication only. Follow force policy and law; officers are accountable for every word; protect personal data; no legal advice.",
+      "claimed_at": "2026-12-03T16:20:49Z",
+      "episode_module": "police_officers"
     },
     {
       "slug": "therapists",
