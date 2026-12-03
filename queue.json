@@ -1361,8 +1361,9 @@
     {
       "slug": "pilots",
       "title": "AI for Pilots in 2026",
-      "status": "todo",
-      "note": "Study, briefing preparation, paperwork and learning only. Never a substitute for approved manuals, official briefings, ATC or training; no operational or regulatory advice."
+      "status": "in_progress",
+      "note": "Study, briefing preparation, paperwork and learning only. Never a substitute for approved manuals, official briefings, ATC or training; no operational or regulatory advice.",
+      "claimed_at": "2026-12-03T15:21:29Z"
     },
     {
       "slug": "police-officers",
