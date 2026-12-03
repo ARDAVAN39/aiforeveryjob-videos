@@ -1394,10 +1394,30 @@
     {
       "slug": "police-officers",
       "title": "AI for Police Officers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Report drafting, admin, training and community communication only. Follow force policy and law; officers are accountable for every word; protect personal data; no legal advice.",
       "claimed_at": "2026-12-03T16:20:49Z",
-      "episode_module": "police_officers"
+      "episode_module": "police_officers",
+      "file": "videos/AI-for-Police-Officers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:31 Check the rules first",
+        "1:12 The first report draft",
+        "2:06 The shift handover",
+        "2:39 Updating the victim",
+        "3:16 The community post",
+        "3:58 The residents' meeting",
+        "4:39 Study for the next step",
+        "5:18 Three rules",
+        "5:56 Wrap-up"
+      ],
+      "tools": [
+        "Microsoft 365 Copilot Chat (work sign-in, enterprise data protection)",
+        "Axon Draft One (agency-approved; officer reviews, edits and signs)",
+        "ChatGPT",
+        "Copilot in PowerPoint",
+        "Gemini Guided Learning"
+      ]
     },
     {
       "slug": "therapists",
