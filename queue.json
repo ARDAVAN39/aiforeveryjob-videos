@@ -1209,7 +1209,7 @@
     {
       "slug": "hospitality",
       "title": "AI for Hotel and Hospitality Workers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Guest messages, reviews, translations, housekeeping and front-desk admin, training. Protect guest data; no legal advice.",
       "episode_module": "hospitality",
       "claimed_at": "2026-12-01T21:20:06Z",
@@ -1234,7 +1234,9 @@
         "Google Translate (camera, conversation mode)",
         "Canary Technologies AI Guest Messaging",
         "Gemini with Google Business Profile (review replies)"
-      ]
+      ],
+      "youtube_id": "pnHz1DUMQ_g",
+      "published": "2026-12-03"
     },
     {
       "slug": "admin-assistants",
