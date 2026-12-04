@@ -1743,8 +1743,9 @@
     {
       "slug": "musicians",
       "title": "AI for Musicians and Music Teachers in 2026",
-      "status": "todo",
-      "note": "Practice plans, lesson prep, gig admin, promotion and learning theory. Your music stays yours; respect copyright and platform rules; no legal advice."
+      "status": "in_progress",
+      "note": "Practice plans, lesson prep, gig admin, promotion and learning theory. Your music stays yours; respect copyright and platform rules; no legal advice.",
+      "claimed_at": "2026-12-04T21:57:00Z"
     },
     {
       "slug": "meetings",
