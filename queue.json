@@ -1552,8 +1552,9 @@
     {
       "slug": "first-90-days",
       "title": "AI for Your First 90 Days in a New Job in 2026",
-      "status": "todo",
-      "note": "Cross-cutting: learning the role, people, jargon and systems honestly. Follow the new employer's AI policy; never paste confidential data into unapproved tools."
+      "status": "in_progress",
+      "note": "Cross-cutting: learning the role, people, jargon and systems honestly. Follow the new employer's AI policy; never paste confidential data into unapproved tools.",
+      "claimed_at": "2026-12-04T09:19:55Z"
     },
     {
       "slug": "work-emails",
