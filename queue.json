@@ -1373,7 +1373,7 @@
     {
       "slug": "pilots",
       "title": "AI for Pilots in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Study, briefing preparation, paperwork and learning only. Never a substitute for approved manuals, official briefings, ATC or training; no operational or regulatory advice.",
       "claimed_at": "2026-12-03T15:21:29Z",
       "episode_module": "pilots",
@@ -1397,7 +1397,9 @@
         "Gemini Live (mobile app)",
         "Copilot in Excel",
         "Copilot in Word"
-      ]
+      ],
+      "youtube_id": "_rk66simvPA",
+      "published": "2026-12-04"
     },
     {
       "slug": "police-officers",
