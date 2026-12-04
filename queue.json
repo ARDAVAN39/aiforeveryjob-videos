@@ -1564,7 +1564,7 @@
     {
       "slug": "first-90-days",
       "title": "AI for Your First 90 Days in a New Job in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Cross-cutting: learning the role, people, jargon and systems honestly. Follow the new employer's AI policy; never paste confidential data into unapproved tools.",
       "claimed_at": "2026-12-04T09:19:55Z",
       "episode_module": "first_90_days",
@@ -1587,7 +1587,9 @@
         "Copilot in Outlook (thread summaries)",
         "AI in Slack (conversation summaries and recaps)",
         "Claude Projects"
-      ]
+      ],
+      "youtube_id": "xA7sWdvfx8o",
+      "published": "2026-12-04"
     },
     {
       "slug": "work-emails",
