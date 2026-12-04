@@ -1522,9 +1522,32 @@
     {
       "slug": "writers",
       "title": "AI for Writers and Authors in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Research, outlining, revision feedback, admin and marketing. Your voice stays yours; disclose where required; no legal or copyright advice.",
-      "claimed_at": "2026-12-04T08:19:37Z"
+      "claimed_at": "2026-12-04T08:19:37Z",
+      "episode_module": "writers",
+      "file": "videos/AI-for-Writers-and-Authors-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:32 A spark and a stack",
+        "1:31 Mapping the journey",
+        "2:14 The draft stays mine",
+        "2:54 Readers before readers",
+        "3:51 The pitch packet",
+        "4:29 The business desk",
+        "5:29 Launch week",
+        "6:11 Three rules",
+        "6:56 Wrap-up"
+      ],
+      "tools": [
+        "Gemini Notebook (formerly NotebookLM)",
+        "Otter",
+        "ChatGPT",
+        "Claude Projects",
+        "ProWritingAid Manuscript Analysis",
+        "Amazon KDP content guidelines",
+        "Canva Magic Write"
+      ]
     },
     {
       "slug": "first-90-days",
