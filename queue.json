@@ -1582,9 +1582,32 @@
     {
       "slug": "work-emails",
       "title": "AI for Writing Clear Work Emails in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Cross-cutting: drafting, tone, summarising threads and replying faster. Check facts and tone before sending; protect confidential information.",
-      "claimed_at": "2026-12-04T10:19:54Z"
+      "claimed_at": "2026-12-04T10:19:54Z",
+      "episode_module": "work_emails",
+      "file": "videos/AI-for-Writing-Clear-Work-Emails-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:32 08:40 Ask with a deadline",
+        "1:15 09:30 The thread I missed",
+        "1:57 11:00 Delivering bad news",
+        "2:52 13:15 Saying no, nicely",
+        "3:35 14:30 Follow up, don't nag",
+        "4:19 15:45 Writing to the top",
+        "5:01 17:50 The angry draft",
+        "5:48 Three rules",
+        "6:32 Wrap-up"
+      ],
+      "tools": [
+        "Draft with Copilot in Outlook",
+        "Summary by Copilot in Outlook (numbered citations)",
+        "Coaching by Copilot in Outlook",
+        "Gemini in Gmail: Help me write",
+        "Apple Intelligence Writing Tools (Mac)",
+        "Grammarly tone detector",
+        "Claude"
+      ]
     }
   ]
 }
