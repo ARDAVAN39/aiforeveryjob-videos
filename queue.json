@@ -1404,7 +1404,7 @@
     {
       "slug": "police-officers",
       "title": "AI for Police Officers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Report drafting, admin, training and community communication only. Follow force policy and law; officers are accountable for every word; protect personal data; no legal advice.",
       "claimed_at": "2026-12-03T16:20:49Z",
       "episode_module": "police_officers",
@@ -1427,7 +1427,9 @@
         "ChatGPT",
         "Copilot in PowerPoint",
         "Gemini Guided Learning"
-      ]
+      ],
+      "youtube_id": "snYAETViI0U",
+      "published": "2026-12-04"
     },
     {
       "slug": "therapists",
@@ -1608,6 +1610,67 @@
         "Grammarly tone detector",
         "Claude"
       ]
+    },
+    {
+      "slug": "plumbers",
+      "title": "AI for Plumbers and Heating Engineers in 2026",
+      "status": "in_progress",
+      "note": "Quotes, job notes, customer messages, scheduling and learning. Gas, water and electrical safety and regulations stay with qualified people and official standards; no legal advice.",
+      "claimed_at": "2026-12-04T11:20:27Z"
+    },
+    {
+      "slug": "content-creators",
+      "title": "AI for Content Creators and YouTubers in 2026",
+      "status": "todo",
+      "note": "Ideas, scripting, editing workflow, captions, thumbnails and admin. Disclose AI where platforms require; respect copyright; no legal or tax advice."
+    },
+    {
+      "slug": "recruiters",
+      "title": "AI for Recruiters in 2026",
+      "status": "todo",
+      "note": "Job ads, sourcing workflow, candidate communication and interview prep. Fair, unbiased hiring; humans make every decision; protect candidate data; no legal advice."
+    },
+    {
+      "slug": "childcare-workers",
+      "title": "AI for Childcare and Nursery Workers in 2026",
+      "status": "todo",
+      "note": "Activity ideas, parent updates, planning and admin only. Never put children's personal data or photos into unapproved tools; safeguarding and setting policy first."
+    },
+    {
+      "slug": "musicians",
+      "title": "AI for Musicians and Music Teachers in 2026",
+      "status": "todo",
+      "note": "Practice plans, lesson prep, gig admin, promotion and learning theory. Your music stays yours; respect copyright and platform rules; no legal advice."
+    },
+    {
+      "slug": "meetings",
+      "title": "AI for Better Meetings at Work in 2026",
+      "status": "todo",
+      "note": "Cross-cutting: agendas, notes, recaps and action items. Get consent before recording or transcribing; follow employer policy; check summaries before sharing."
+    },
+    {
+      "slug": "landscapers",
+      "title": "AI for Gardeners and Landscapers in 2026",
+      "status": "todo",
+      "note": "Quotes, plant planning, customer messages, scheduling and learning. Check plant safety and local rules with reliable sources; no legal advice."
+    },
+    {
+      "slug": "paramedics",
+      "title": "AI for Paramedics and Ambulance Staff in 2026",
+      "status": "todo",
+      "note": "Study, revision, admin and wellbeing routines only. No clinical advice; follow service protocols and guidelines; never enter patient data into unapproved tools."
+    },
+    {
+      "slug": "spreadsheets",
+      "title": "AI for Spreadsheets at Work in 2026",
+      "status": "todo",
+      "note": "Cross-cutting: formulas, cleaning data, summaries and charts. Check every number; protect confidential data; no financial advice."
+    },
+    {
+      "slug": "cleaning-business",
+      "title": "AI for Cleaning Business Owners in 2026",
+      "status": "todo",
+      "note": "Quotes, rotas, checklists, customer messages and marketing. Chemical safety from product labels and official guidance; no legal or financial advice."
     }
   ]
 }
