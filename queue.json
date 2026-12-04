@@ -1683,9 +1683,31 @@
     {
       "slug": "recruiters",
       "title": "AI for Recruiters in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Job ads, sourcing workflow, candidate communication and interview prep. Fair, unbiased hiring; humans make every decision; protect candidate data; no legal advice.",
-      "claimed_at": "2026-12-04T13:20:30Z"
+      "claimed_at": "2026-12-04T13:20:30Z",
+      "episode_module": "recruiters",
+      "file": "videos/AI-for-Recruiters-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:35 Intake: the real brief",
+        "1:18 Draft: the job ad",
+        "2:02 Source: the search",
+        "2:59 Reach out: one by one",
+        "3:47 Screen: same questions",
+        "4:46 Panel: kits and notes",
+        "5:44 Close: offer and replies",
+        "6:30 Three rules",
+        "7:17 Wrap-up"
+      ],
+      "tools": [
+        "LinkedIn Recruiter (AI-assisted search, AI-assisted messages)",
+        "Textio (job posts, gender meter)",
+        "Gem (AI personalisation, review before send)",
+        "Calendly collective event types",
+        "Metaview (AI interview notes, opt-out wording by location)",
+        "Claude"
+      ]
     },
     {
       "slug": "childcare-workers",
