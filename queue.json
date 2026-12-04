@@ -1712,8 +1712,9 @@
     {
       "slug": "childcare-workers",
       "title": "AI for Childcare and Nursery Workers in 2026",
-      "status": "todo",
-      "note": "Activity ideas, parent updates, planning and admin only. Never put children's personal data or photos into unapproved tools; safeguarding and setting policy first."
+      "status": "in_progress",
+      "note": "Activity ideas, parent updates, planning and admin only. Never put children's personal data or photos into unapproved tools; safeguarding and setting policy first.",
+      "claimed_at": "2026-12-04T14:20:08Z"
     },
     {
       "slug": "musicians",
