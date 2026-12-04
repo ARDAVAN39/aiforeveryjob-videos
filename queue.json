@@ -1434,7 +1434,7 @@
     {
       "slug": "therapists",
       "title": "AI for Psychologists and Therapists in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Practice admin, documentation workflow, scheduling and professional learning only. No clinical advice; client confidentiality and consent first; clinicians decide everything about care.",
       "claimed_at": "2026-12-03T17:20:43Z",
       "episode_module": "therapists",
@@ -1457,7 +1457,9 @@
         "Upheal",
         "Claude (PDF upload)",
         "Gemini in Google Docs"
-      ]
+      ],
+      "youtube_id": "FIa4zObba2Y",
+      "published": "2026-12-04"
     },
     {
       "slug": "construction-managers",
