@@ -1454,9 +1454,35 @@
     {
       "slug": "construction-managers",
       "title": "AI for Construction Managers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Site diaries, RFIs, schedules, meeting notes, toolbox talk prep and reports. Safety and structural decisions stay with competent people and official standards; no legal advice.",
-      "claimed_at": "2026-12-04T05:21:19Z"
+      "claimed_at": "2026-12-04T05:21:19Z",
+      "episode_module": "construction_managers",
+      "file": "videos/AI-for-Construction-Managers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:35 Writing for yourself",
+        "1:27 The design team: RFIs",
+        "2:27 The subcontractors",
+        "3:07 Around the meeting table",
+        "3:53 The crew: toolbox talks",
+        "4:35 The client and the school",
+        "5:14 The next person",
+        "5:57 Three rules",
+        "6:46 Wrap-up"
+      ],
+      "tools": [
+        "Procore Daily Log Agent",
+        "Procore RFI Agent",
+        "Procore Schedule Analyst Agent",
+        "Procore Meeting Minutes Publisher Agent",
+        "Procore Lessons Learned Agent",
+        "Fieldwire Field Intelligence",
+        "Autodesk Assistant (Autodesk Forma)",
+        "Copilot in Microsoft Teams meetings",
+        "Google Translate (conversation mode)",
+        "Claude Projects"
+      ]
     },
     {
       "slug": "nonprofit-workers",
