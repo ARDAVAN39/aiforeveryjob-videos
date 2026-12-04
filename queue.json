@@ -1554,9 +1554,30 @@
     {
       "slug": "first-90-days",
       "title": "AI for Your First 90 Days in a New Job in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Cross-cutting: learning the role, people, jargon and systems honestly. Follow the new employer's AI policy; never paste confidential data into unapproved tools.",
-      "claimed_at": "2026-12-04T09:19:55Z"
+      "claimed_at": "2026-12-04T09:19:55Z",
+      "episode_module": "first_90_days",
+      "file": "videos/AI-for-Your-First-90-Days-in-a-New-Job-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:30 Before day one",
+        "1:12 Week one: people and a plan",
+        "1:52 Weeks 2-4: the jargon",
+        "2:35 Weeks 2-4: long threads",
+        "3:15 Month two: first project",
+        "3:56 Every Friday: a log",
+        "4:32 Month three: check-in",
+        "5:23 Three rules",
+        "6:04 Wrap-up"
+      ],
+      "tools": [
+        "Gemini Notebook (formerly NotebookLM; flashcards and quizzes from your sources)",
+        "ChatGPT study mode",
+        "Copilot in Outlook (thread summaries)",
+        "AI in Slack (conversation summaries and recaps)",
+        "Claude Projects"
+      ]
     },
     {
       "slug": "work-emails",
