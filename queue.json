@@ -1745,9 +1745,29 @@
     {
       "slug": "musicians",
       "title": "AI for Musicians and Music Teachers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Practice plans, lesson prep, gig admin, promotion and learning theory. Your music stays yours; respect copyright and platform rules; no legal advice.",
-      "claimed_at": "2026-12-04T21:57:00Z"
+      "claimed_at": "2026-12-04T21:57:00Z",
+      "episode_module": "musicians",
+      "file": "videos/AI-for-Musicians-and-Music-Teachers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:30 Count-in: practice plan",
+        "1:06 Verse: theory homework",
+        "1:45 Chorus: play along",
+        "2:30 Bridge: three students",
+        "3:07 Breakdown: notes home",
+        "3:57 Key change: gig admin",
+        "4:46 Outro: spread the word",
+        "5:27 Three rules",
+        "6:08 Wrap-up"
+      ],
+      "tools": [
+        "ChatGPT and Claude (general assistants: practice plans, theory explanations and quizzes, lesson prep, drafts)",
+        "Moises (stem separation, slow down without pitch change, key change, Chord Finder)",
+        "Canva and Canva Magic Write (poster, captions and bios)",
+        "YouTube altered or synthetic content disclosure"
+      ]
     },
     {
       "slug": "meetings",
