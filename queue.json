@@ -1714,9 +1714,31 @@
     {
       "slug": "childcare-workers",
       "title": "AI for Childcare and Nursery Workers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Activity ideas, parent updates, planning and admin only. Never put children's personal data or photos into unapproved tools; safeguarding and setting policy first.",
-      "claimed_at": "2026-12-04T14:20:08Z"
+      "claimed_at": "2026-12-04T14:20:08Z",
+      "episode_module": "childcare_workers",
+      "file": "videos/AI-for-Childcare-and-Nursery-Workers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:32 Pin 1: the topic web",
+        "1:16 Pin 2: activity cards",
+        "2:06 Pin 3: the newsletter",
+        "2:49 Pin 4: in every language",
+        "3:34 Pin 5: rota and admin",
+        "4:19 Never on the board",
+        "5:15 Pin 6: my learning card",
+        "5:56 Three rules",
+        "6:41 Wrap-up"
+      ],
+      "tools": [
+        "Canva Magic Write",
+        "Famly Sidekick (messages and posts)",
+        "Google Translate (document translation on a computer)",
+        "brightwheel AI",
+        "Copilot in Word",
+        "EYFS (England) framework"
+      ]
     },
     {
       "slug": "musicians",
