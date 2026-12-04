@@ -1681,8 +1681,9 @@
     {
       "slug": "recruiters",
       "title": "AI for Recruiters in 2026",
-      "status": "todo",
-      "note": "Job ads, sourcing workflow, candidate communication and interview prep. Fair, unbiased hiring; humans make every decision; protect candidate data; no legal advice."
+      "status": "in_progress",
+      "note": "Job ads, sourcing workflow, candidate communication and interview prep. Fair, unbiased hiring; humans make every decision; protect candidate data; no legal advice.",
+      "claimed_at": "2026-12-04T13:20:30Z"
     },
     {
       "slug": "childcare-workers",
