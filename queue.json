@@ -1307,7 +1307,7 @@
     {
       "slug": "auto-mechanics",
       "title": "AI for Auto Mechanics in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Diagnostic workflow support, service records, customer explanations, estimates and learning. Manufacturer service information and the technician decide; no safety shortcuts; protect customer data.",
       "claimed_at": "2026-12-03T13:21:03Z",
       "episode_module": "auto_mechanics",
@@ -1332,7 +1332,9 @@
         "Gemini (photo uploads)",
         "Shopmonkey Reviews Manager AI Suggested Response",
         "Gemini Live (camera sharing, mobile app)"
-      ]
+      ],
+      "youtube_id": "jdceHR-BVnA",
+      "published": "2026-12-04"
     },
     {
       "slug": "hairdressers",
