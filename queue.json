@@ -1496,8 +1496,9 @@
     {
       "slug": "writers",
       "title": "AI for Writers and Authors in 2026",
-      "status": "todo",
-      "note": "Research, outlining, revision feedback, admin and marketing. Your voice stays yours; disclose where required; no legal or copyright advice."
+      "status": "in_progress",
+      "note": "Research, outlining, revision feedback, admin and marketing. Your voice stays yours; disclose where required; no legal or copyright advice.",
+      "claimed_at": "2026-12-04T08:19:37Z"
     },
     {
       "slug": "first-90-days",
