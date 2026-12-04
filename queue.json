@@ -1780,8 +1780,9 @@
     {
       "slug": "landscapers",
       "title": "AI for Gardeners and Landscapers in 2026",
-      "status": "todo",
-      "note": "Quotes, plant planning, customer messages, scheduling and learning. Check plant safety and local rules with reliable sources; no legal advice."
+      "status": "in_progress",
+      "note": "Quotes, plant planning, customer messages, scheduling and learning. Check plant safety and local rules with reliable sources; no legal advice.",
+      "claimed_at": "2026-12-04T23:20:42Z"
     },
     {
       "slug": "paramedics",
