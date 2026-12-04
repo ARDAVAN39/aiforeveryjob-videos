@@ -1772,9 +1772,10 @@
     {
       "slug": "meetings",
       "title": "AI for Better Meetings at Work in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Cross-cutting: agendas, notes, recaps and action items. Get consent before recording or transcribing; follow employer policy; check summaries before sharing.",
-      "claimed_at": "2026-12-04T22:20:10Z"
+      "claimed_at": "2026-12-04T22:20:10Z",
+      "file": "videos/AI-for-Better-Meetings-at-Work-in-2026.mp4"
     },
     {
       "slug": "landscapers",
