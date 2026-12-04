@@ -1464,7 +1464,7 @@
     {
       "slug": "construction-managers",
       "title": "AI for Construction Managers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Site diaries, RFIs, schedules, meeting notes, toolbox talk prep and reports. Safety and structural decisions stay with competent people and official standards; no legal advice.",
       "claimed_at": "2026-12-04T05:21:19Z",
       "episode_module": "construction_managers",
@@ -1492,7 +1492,9 @@
         "Copilot in Microsoft Teams meetings",
         "Google Translate (conversation mode)",
         "Claude Projects"
-      ]
+      ],
+      "youtube_id": "7Uwma9fv2aw",
+      "published": "2026-12-04"
     },
     {
       "slug": "nonprofit-workers",
