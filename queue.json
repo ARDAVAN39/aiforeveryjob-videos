@@ -1646,8 +1646,9 @@
     {
       "slug": "content-creators",
       "title": "AI for Content Creators and YouTubers in 2026",
-      "status": "todo",
-      "note": "Ideas, scripting, editing workflow, captions, thumbnails and admin. Disclose AI where platforms require; respect copyright; no legal or tax advice."
+      "status": "in_progress",
+      "note": "Ideas, scripting, editing workflow, captions, thumbnails and admin. Disclose AI where platforms require; respect copyright; no legal or tax advice.",
+      "claimed_at": "2026-12-04T12:20:12Z"
     },
     {
       "slug": "recruiters",
