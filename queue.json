@@ -1648,9 +1648,35 @@
     {
       "slug": "content-creators",
       "title": "AI for Content Creators and YouTubers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Ideas, scripting, editing workflow, captions, thumbnails and admin. Disclose AI where platforms require; respect copyright; no legal or tax advice.",
-      "claimed_at": "2026-12-04T12:20:12Z"
+      "claimed_at": "2026-12-04T12:20:12Z",
+      "episode_module": "content_creators",
+      "file": "videos/AI-for-Content-Creators-and-YouTubers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:34 Ideas: ask the viewers",
+        "1:18 Script: in my own voice",
+        "1:56 Edit: the rough cut",
+        "2:45 Captions and languages",
+        "3:28 Thumbnail and title",
+        "4:09 Upload: the checkboxes",
+        "5:03 The week after",
+        "5:42 Three rules",
+        "6:24 Wrap-up"
+      ],
+      "tools": [
+        "Ask Studio (YouTube Studio)",
+        "Descript Underlord",
+        "YouTube Audio Library",
+        "YouTube automatic captions",
+        "YouTube automatic dubbing",
+        "Canva (Background Remover, Magic Edit)",
+        "YouTube Studio A/B test (titles and thumbnails)",
+        "ChatGPT (file uploads)",
+        "Claude Projects",
+        "OpusClip"
+      ]
     },
     {
       "slug": "recruiters",
