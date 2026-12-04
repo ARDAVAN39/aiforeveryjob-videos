@@ -1487,8 +1487,9 @@
     {
       "slug": "nonprofit-workers",
       "title": "AI for Nonprofit and Charity Workers in 2026",
-      "status": "todo",
-      "note": "Grant drafting workflow, donor communication, volunteer coordination, impact reports and admin. Honest reporting; protect beneficiary data; no legal or financial advice."
+      "status": "in_progress",
+      "note": "Grant drafting workflow, donor communication, volunteer coordination, impact reports and admin. Honest reporting; protect beneficiary data; no legal or financial advice.",
+      "claimed_at": "2026-12-04T07:53:45Z"
     },
     {
       "slug": "writers",
