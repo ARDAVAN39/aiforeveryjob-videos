@@ -1532,7 +1532,7 @@
     {
       "slug": "writers",
       "title": "AI for Writers and Authors in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Research, outlining, revision feedback, admin and marketing. Your voice stays yours; disclose where required; no legal or copyright advice.",
       "claimed_at": "2026-12-04T08:19:37Z",
       "episode_module": "writers",
@@ -1557,7 +1557,9 @@
         "ProWritingAid Manuscript Analysis",
         "Amazon KDP content guidelines",
         "Canva Magic Write"
-      ]
+      ],
+      "youtube_id": "J38CiND05UQ",
+      "published": "2026-12-04"
     },
     {
       "slug": "first-90-days",
