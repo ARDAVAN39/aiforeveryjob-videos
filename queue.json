@@ -1582,8 +1582,9 @@
     {
       "slug": "work-emails",
       "title": "AI for Writing Clear Work Emails in 2026",
-      "status": "todo",
-      "note": "Cross-cutting: drafting, tone, summarising threads and replying faster. Check facts and tone before sending; protect confidential information."
+      "status": "in_progress",
+      "note": "Cross-cutting: drafting, tone, summarising threads and replying faster. Check facts and tone before sending; protect confidential information.",
+      "claimed_at": "2026-12-04T10:19:54Z"
     }
   ]
 }
