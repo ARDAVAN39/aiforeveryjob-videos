@@ -1339,7 +1339,7 @@
     {
       "slug": "hairdressers",
       "title": "AI for Hairdressers and Salon Owners in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Bookings, client consultations, social posts, stock and admin. No medical or chemical-safety advice beyond manufacturer instructions; protect client data and photos with consent.",
       "claimed_at": "2026-12-03T14:20:21Z",
       "episode_module": "hairdressers",
@@ -1366,7 +1366,9 @@
         "Claude (PDF uploads)",
         "Canva Magic Write",
         "Gemini with Google Business Profile (review replies)"
-      ]
+      ],
+      "youtube_id": "m2fW3jMOHnQ",
+      "published": "2026-12-04"
     },
     {
       "slug": "pilots",
