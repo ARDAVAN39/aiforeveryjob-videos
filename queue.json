@@ -1780,9 +1780,34 @@
     {
       "slug": "landscapers",
       "title": "AI for Gardeners and Landscapers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Quotes, plant planning, customer messages, scheduling and learning. Check plant safety and local rules with reliable sources; no legal advice.",
-      "claimed_at": "2026-12-04T23:20:42Z"
+      "claimed_at": "2026-12-04T23:20:42Z",
+      "episode_module": "landscapers",
+      "file": "videos/AI-for-Gardeners-and-Landscapers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:32 Jan: learning season",
+        "1:12 Feb: the quote",
+        "1:51 Mar: planting plan",
+        "2:32 Apr: what's that plant?",
+        "3:27 May: the weather week",
+        "4:05 Jul: the customer update",
+        "4:43 Sep: photos & reviews",
+        "5:21 Nov: the year in review",
+        "5:58 Three rules",
+        "6:40 Wrap-up"
+      ],
+      "tools": [
+        "ChatGPT and Claude (general assistants)",
+        "Jobber AI (draft quotes and marketing content, on some plans)",
+        "Jobber Custom Report Builder (Jobber Plus)",
+        "Google Lens",
+        "Pl@ntNet",
+        "RHS Grow plant identifier (UK)",
+        "RHS Find a Plant",
+        "Google Business Profile review replies"
+      ]
     },
     {
       "slug": "paramedics",
