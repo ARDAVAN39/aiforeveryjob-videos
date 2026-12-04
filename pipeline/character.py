@@ -158,17 +158,13 @@ THERAPIST = dict(skin="#7B4A30", skin_shade="#633A24", hair="#BDB6AC", hair_dark
 CONSTRUCTION = dict(skin="#C68E62", skin_shade="#AB7549", hair="#2B1B14", outfit="#D7E33A", outfit_shade="#B5C11F",
     accent="#E8762B", yoke="#26324A", yoke_shade="#1A2436", tee="#2E3138", reflect="#C7CDD3", wall_top="#E4E1D6", wall_bot="#B9B3A2",
     room="site_cabin", outfit_style="site_jacket", hair_style="high_ponytail", glasses=False, earrings_stud="#E3B23C")
-<<<<<<< Updated upstream
 NONPROFIT = dict(skin="#9A6644", skin_shade="#7F5235", hair="#2A221E", hair_grey="#A8A29C", outfit="#22365C", outfit_shade="#182844",
     accent="#E9A43A", stripe="#E9A43A", collar="#F5F1E6", gold="#E9A43A", wall_top="#F3EADB", wall_bot="#D7C6A8",
     room="community_hall", outfit_style="rugby_shirt", hair_style="swept_waves", glasses="tortoise", beard=True)
-PRESENTERS = {"nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
-=======
 WRITER = dict(skin="#DDB08A", skin_shade="#C4946E", hair="#2B2724", grey="#A9A5A0", outfit="#C08A2A", outfit_shade="#9E6F1C",
     accent="#C8323A", shirt="#7F9DC2", shirt_shade="#6384AC", wall_top="#EDE0C8", wall_bot="#C9B190", room="writing_loft",
     outfit_style="cord_blazer", hair_style="salt_pepper_tousle", glasses="tortoise_round", stubble=True)
-PRESENTERS = {"writer": WRITER, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
->>>>>>> Stashed changes
+PRESENTERS = {"writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
 
 def _svg(body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW*2}" height="{PH*2}" viewBox="0 0 {PW} {PH}">{body}</svg>'
@@ -203,7 +199,6 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
-<<<<<<< Updated upstream
     if c["room"] == "community_hall":
         a = c["accent"]; nv = c["outfit"]
         # bunting across the top
@@ -270,7 +265,6 @@ def backdrop(c):
         return f'''<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/><stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient></defs>
         <rect width="{PW}" height="{PH}" fill="url(#w)"/><circle cx="220" cy="210" r="160" fill="#FFFFFF" opacity="0.2"/>
         {bunt}{top}{hatch}{chairs}{rota}{cork}{desk}'''
-=======
     if c["room"] == "writing_loft":
         a = c["accent"]; o = c["outfit"]; s = c["shirt"]
         plank = "#9C7450"; beam = "#6E4C30"
@@ -344,7 +338,6 @@ def backdrop(c):
                 '<path d="M417 257 q3 -6 0 -12 M424 257 q3 -6 0 -12" stroke="#FFFFFF" stroke-width="1.5" fill="none" opacity="0.55"/>')
         return f'''<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/><stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient></defs>
         <rect width="{PW}" height="{PH}" fill="url(#w)"/>{glow}{slope}{top}{cork}{sh}{desk}'''
->>>>>>> Stashed changes
     if c["room"] == "site_cabin":
         a = c["accent"]; nv = c["yoke"]
         # wall panel seams
@@ -2223,7 +2216,6 @@ def backdrop(c):
     return b
 
 def body(c):
-<<<<<<< Updated upstream
     if c["outfit_style"] == "rugby_shirt":
         o = c["outfit"]; sh = c["outfit_shade"]; st = c["stripe"]; cl = c["collar"]; a = c["accent"]
         torso = "M36 640 C36 524 88 464 172 446 Q220 466 268 446 C352 464 404 524 404 640 Z"
@@ -2249,7 +2241,6 @@ def body(c):
     <rect x="194" y="600" width="52" height="6" rx="2" fill="#5E9F8A"/>
     <circle cx="300" cy="474" r="10" fill="{a}" stroke="#FFFFFF" stroke-width="2"/>
     <path d="M300 470 C297 466 292 469 295 473 L300 478 L305 473 C308 469 303 466 300 470 Z" fill="#FFFFFF"/>"""
-=======
     if c["outfit_style"] == "cord_blazer":
         o = c["outfit"]; sh = c["outfit_shade"]; s = c["shirt"]; ss = c["shirt_shade"]; a = c["accent"]
         torso = "M36 640 C36 524 88 464 172 446 Q220 466 268 446 C352 464 404 524 404 640 Z"
@@ -2276,7 +2267,6 @@ def body(c):
     <path d="M100 590 L150 584 M290 584 L340 590" stroke="{sh}" stroke-width="4" stroke-linecap="round"/>
     <circle cx="196" cy="600" r="5.5" fill="#5A3E14"/><circle cx="196" cy="600" r="2" fill="#8A6A3A"/>
     <path d="M70 640 C74 590 86 560 104 534 M370 640 C366 590 354 560 336 534" stroke="{sh}" stroke-width="5" fill="none" stroke-linecap="round"/>"""
->>>>>>> Stashed changes
     if c["outfit_style"] == "site_jacket":
         o = c["outfit"]; sh = c["outfit_shade"]; y = c["yoke"]; ys = c["yoke_shade"]; r = c["reflect"]; a = c["accent"]
         return f"""
