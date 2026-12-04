@@ -1452,8 +1452,9 @@
     {
       "slug": "construction-managers",
       "title": "AI for Construction Managers in 2026",
-      "status": "todo",
-      "note": "Site diaries, RFIs, schedules, meeting notes, toolbox talk prep and reports. Safety and structural decisions stay with competent people and official standards; no legal advice."
+      "status": "in_progress",
+      "note": "Site diaries, RFIs, schedules, meeting notes, toolbox talk prep and reports. Safety and structural decisions stay with competent people and official standards; no legal advice.",
+      "claimed_at": "2026-12-04T05:21:19Z"
     },
     {
       "slug": "nonprofit-workers",
