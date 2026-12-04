@@ -1616,9 +1616,32 @@
     {
       "slug": "plumbers",
       "title": "AI for Plumbers and Heating Engineers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Quotes, job notes, customer messages, scheduling and learning. Gas, water and electrical safety and regulations stay with qualified people and official standards; no legal advice.",
-      "claimed_at": "2026-12-04T11:20:27Z"
+      "claimed_at": "2026-12-04T11:20:27Z",
+      "episode_module": "plumbers",
+      "file": "videos/AI-for-Plumbers-and-Heating-Engineers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:31 21:40 The missed call",
+        "1:15 07:15 Questions by text",
+        "1:52 09:30 Notes and data",
+        "2:28 10:05 The fault code",
+        "3:21 11:00 The part and quote",
+        "4:01 Job sheet to five stars",
+        "4:39 Training Jake, and me",
+        "5:25 Three rules",
+        "6:06 Wrap-up"
+      ],
+      "tools": [
+        "ServiceM8 Phone Agent (add-on on some ServiceM8 Phone plans)",
+        "Commusoft AI:den (QR data-plate scan, job reports)",
+        "Fergus Assistant (quotes from supplier PDFs)",
+        "Assistant on Fergus Go",
+        "Google Translate camera",
+        "Google Business Profile review replies",
+        "Gas Safe Register technical bulletins"
+      ]
     },
     {
       "slug": "content-creators",
