@@ -1907,8 +1907,9 @@
     {
       "slug": "presentations",
       "title": "AI for Making Presentations at Work in 2026",
-      "status": "todo",
-      "note": "Cross-cutting: outlining, slides, speaker notes and rehearsal. Check every fact and figure; respect image rights; protect confidential data."
+      "status": "in_progress",
+      "note": "Cross-cutting: outlining, slides, speaker notes and rehearsal. Check every fact and figure; respect image rights; protect confidential data.",
+      "claimed_at": "2026-12-05T04:21:24Z"
     },
     {
       "slug": "carpenters",
