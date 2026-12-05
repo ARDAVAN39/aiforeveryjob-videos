@@ -1870,8 +1870,9 @@
     {
       "slug": "cleaning-business",
       "title": "AI for Cleaning Business Owners in 2026",
-      "status": "todo",
-      "note": "Quotes, rotas, checklists, customer messages and marketing. Chemical safety from product labels and official guidance; no legal or financial advice."
+      "status": "in_progress",
+      "note": "Quotes, rotas, checklists, customer messages and marketing. Chemical safety from product labels and official guidance; no legal or financial advice.",
+      "claimed_at": "2026-12-05T02:21:00Z"
     }
   ]
 }
