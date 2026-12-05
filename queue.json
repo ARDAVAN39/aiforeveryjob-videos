@@ -1923,8 +1923,9 @@
     {
       "slug": "travel-agents",
       "title": "AI for Travel Agents in 2026",
-      "status": "todo",
-      "note": "Itinerary drafting, client messages, research workflow and admin. Check entry rules, prices and availability with official and supplier sources; protect client data; no legal or visa advice."
+      "status": "in_progress",
+      "note": "Itinerary drafting, client messages, research workflow and admin. Check entry rules, prices and availability with official and supplier sources; protect client data; no legal or visa advice.",
+      "claimed_at": "2026-12-05T23:21:25Z"
     },
     {
       "slug": "interior-designers",
