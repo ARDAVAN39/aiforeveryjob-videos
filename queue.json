@@ -1594,7 +1594,7 @@
     {
       "slug": "work-emails",
       "title": "AI for Writing Clear Work Emails in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Cross-cutting: drafting, tone, summarising threads and replying faster. Check facts and tone before sending; protect confidential information.",
       "claimed_at": "2026-12-04T10:19:54Z",
       "episode_module": "work_emails",
@@ -1619,7 +1619,9 @@
         "Apple Intelligence Writing Tools (Mac)",
         "Grammarly tone detector",
         "Claude"
-      ]
+      ],
+      "youtube_id": "e4ZMZ03lyaI",
+      "published": "2026-12-05"
     },
     {
       "slug": "plumbers",
