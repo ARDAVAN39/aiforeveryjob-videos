@@ -1874,6 +1874,67 @@
       "note": "Quotes, rotas, checklists, customer messages and marketing. Chemical safety from product labels and official guidance; no legal or financial advice.",
       "claimed_at": "2026-12-05T02:21:00Z",
       "file": "videos/AI-for-Cleaning-Business-Owners-in-2026.mp4"
+    },
+    {
+      "slug": "it-support",
+      "title": "AI for IT Support and Help Desk Staff in 2026",
+      "status": "in_progress",
+      "note": "Ticket triage, knowledge-base articles, user communications, scripting with review and learning. Follow security policy; never paste credentials, secrets or personal data into unapproved tools; test changes safely; nothing on bypassing security.",
+      "claimed_at": "2026-12-05T03:22:00Z"
+    },
+    {
+      "slug": "presentations",
+      "title": "AI for Making Presentations at Work in 2026",
+      "status": "todo",
+      "note": "Cross-cutting: outlining, slides, speaker notes and rehearsal. Check every fact and figure; respect image rights; protect confidential data."
+    },
+    {
+      "slug": "carpenters",
+      "title": "AI for Carpenters and Joiners in 2026",
+      "status": "todo",
+      "note": "Quotes, cutting lists, customer messages, scheduling and learning. Structural, tool and site safety stay with qualified people, manufacturer instructions and official standards; no legal advice."
+    },
+    {
+      "slug": "travel-agents",
+      "title": "AI for Travel Agents in 2026",
+      "status": "todo",
+      "note": "Itinerary drafting, client messages, research workflow and admin. Check entry rules, prices and availability with official and supplier sources; protect client data; no legal or visa advice."
+    },
+    {
+      "slug": "interior-designers",
+      "title": "AI for Interior Designers in 2026",
+      "status": "todo",
+      "note": "Mood boards, client briefs, concept visuals, proposals and admin. Respect image rights; building regulations and fire safety stay with qualified professionals; no legal advice."
+    },
+    {
+      "slug": "sports-coaches",
+      "title": "AI for Sports Coaches in 2026",
+      "status": "todo",
+      "note": "Session plans, drills, team communication, video review workflow and admin. No medical or injury advice; safeguarding first; protect players' data, especially children's."
+    },
+    {
+      "slug": "bakery-owners",
+      "title": "AI for Bakery and Cafe Owners in 2026",
+      "status": "todo",
+      "note": "Menus, recipes scaling workflow, stock, rotas, social posts and admin. Allergen and food-safety information from labels and official guidance, never a chatbot; no legal or financial advice."
+    },
+    {
+      "slug": "teaching-assistants",
+      "title": "AI for Teaching Assistants in 2026",
+      "status": "todo",
+      "note": "Resource prep, differentiation ideas, reading support and admin. Follow school policy; never put pupils' personal data into unapproved tools; safeguarding first; the teacher leads."
+    },
+    {
+      "slug": "career-change",
+      "title": "AI for Changing Careers in 2026",
+      "status": "todo",
+      "note": "Cross-cutting: exploring roles, mapping transferable skills, learning plans, CV and interview prep. Be honest about experience; verify course and job claims; no financial advice."
+    },
+    {
+      "slug": "flight-attendants",
+      "title": "AI for Flight Attendants and Cabin Crew in 2026",
+      "status": "todo",
+      "note": "Study, language practice, roster admin, wellbeing routines and learning. Never a substitute for airline manuals, safety procedures or training; no medical or operational advice."
     }
   ]
 }
