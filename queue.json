@@ -1878,9 +1878,31 @@
     {
       "slug": "it-support",
       "title": "AI for IT Support and Help Desk Staff in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Ticket triage, knowledge-base articles, user communications, scripting with review and learning. Follow security policy; never paste credentials, secrets or personal data into unapproved tools; test changes safely; nothing on bypassing security.",
-      "claimed_at": "2026-12-05T03:22:00Z"
+      "claimed_at": "2026-12-05T03:22:00Z",
+      "episode_module": "it_support",
+      "file": "videos/AI-for-IT-Support-and-Help-Desk-Staff-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:34 Can you send a screenshot?",
+        "1:24 What changed?",
+        "2:13 Have you tried restarting?",
+        "3:00 I'll write a script",
+        "3:45 We're aware of the issue",
+        "4:33 I've closed your ticket",
+        "5:21 Let me look that up",
+        "6:07 Three rules",
+        "6:56 Wrap-up"
+      ],
+      "tools": [
+        "Microsoft Copilot Chat",
+        "Jira Service Management with Rovo Service Request Helper",
+        "Rovo knowledge article drafts",
+        "ServiceNow Now Assist for ITSM",
+        "Copilot in Intune",
+        "PowerShell -WhatIf"
+      ]
     },
     {
       "slug": "presentations",
