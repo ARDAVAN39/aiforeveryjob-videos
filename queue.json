@@ -1925,9 +1925,10 @@
     {
       "slug": "travel-agents",
       "title": "AI for Travel Agents in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Itinerary drafting, client messages, research workflow and admin. Check entry rules, prices and availability with official and supplier sources; protect client data; no legal or visa advice.",
-      "claimed_at": "2026-12-05T23:21:25Z"
+      "claimed_at": "2026-12-05T23:21:25Z",
+      "file": "videos/AI-for-Travel-Agents-in-2026.mp4"
     },
     {
       "slug": "interior-designers",
