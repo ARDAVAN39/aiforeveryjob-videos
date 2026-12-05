@@ -1840,8 +1840,10 @@
     {
       "slug": "spreadsheets",
       "title": "AI for Spreadsheets at Work in 2026",
-      "status": "todo",
-      "note": "Cross-cutting: formulas, cleaning data, summaries and charts. Check every number; protect confidential data; no financial advice."
+      "status": "in_progress",
+      "note": "Cross-cutting: formulas, cleaning data, summaries and charts. Check every number; protect confidential data; no financial advice.",
+      "claimed_at": "2026-12-05T01:21:00Z",
+      "episode_module": "spreadsheets"
     },
     {
       "slug": "cleaning-business",
