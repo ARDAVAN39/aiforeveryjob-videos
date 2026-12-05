@@ -1840,10 +1840,32 @@
     {
       "slug": "spreadsheets",
       "title": "AI for Spreadsheets at Work in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Cross-cutting: formulas, cleaning data, summaries and charts. Check every number; protect confidential data; no financial advice.",
       "claimed_at": "2026-12-05T01:21:00Z",
-      "episode_module": "spreadsheets"
+      "episode_module": "spreadsheets",
+      "file": "videos/AI-for-Spreadsheets-at-Work-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:33 Tab 1: Mystery formula",
+        "1:24 Tab 2: Raw import",
+        "2:08 Tab 3: The new column",
+        "2:50 Tab 4: The pivot table",
+        "3:31 Tab 5: One honest chart",
+        "4:10 Tab 6: Note for Martin",
+        "5:07 Tab 7: Break it on purpose",
+        "5:55 Three rules",
+        "6:37 Wrap-up"
+      ],
+      "tools": [
+        "Copilot in Excel (explain formulas, write formulas, charts and PivotTables; if your organisation has it)",
+        "Clean Data in Excel (rolling out to Copilot customers)",
+        "Remove Duplicates, TRIM and DATEVALUE in Excel",
+        "Gemini in Google Sheets (formulas, charts, pivot tables, Fix; eligible plans)",
+        "Google Sheets AI function (eligible plans)",
+        "ChatGPT data analysis (file uploads)",
+        "Claude (file uploads and charts)"
+      ]
     },
     {
       "slug": "cleaning-business",
