@@ -1812,9 +1812,30 @@
     {
       "slug": "paramedics",
       "title": "AI for Paramedics and Ambulance Staff in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Study, revision, admin and wellbeing routines only. No clinical advice; follow service protocols and guidelines; never enter patient data into unapproved tools.",
-      "claimed_at": "2026-12-05T00:20:52Z"
+      "claimed_at": "2026-12-05T00:20:52Z",
+      "episode_module": "paramedics",
+      "file": "videos/AI-for-Paramedics-and-Ambulance-Staff-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:31 On station: quick quiz",
+        "1:24 Station admin",
+        "2:03 End of shift: reflect",
+        "2:41 Rest day: CPD portfolio",
+        "3:25 A student on board",
+        "4:09 Night block: plan ahead",
+        "4:48 After a hard job",
+        "5:37 Three rules",
+        "6:20 Wrap-up"
+      ],
+      "tools": [
+        "ChatGPT and Claude (general assistants: quizzes, admin drafts, reflection prompts)",
+        "Gemini Notebook, formerly NotebookLM (flashcards and quizzes from your own sources)",
+        "JRCALC guidelines and JRCALC Plus app (if your trust provides it)",
+        "HCPC standards for CPD",
+        "The Ambulance Staff Charity (TASC, UK)"
+      ]
     },
     {
       "slug": "spreadsheets",
