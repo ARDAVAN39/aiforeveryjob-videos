@@ -1812,8 +1812,9 @@
     {
       "slug": "paramedics",
       "title": "AI for Paramedics and Ambulance Staff in 2026",
-      "status": "todo",
-      "note": "Study, revision, admin and wellbeing routines only. No clinical advice; follow service protocols and guidelines; never enter patient data into unapproved tools."
+      "status": "in_progress",
+      "note": "Study, revision, admin and wellbeing routines only. No clinical advice; follow service protocols and guidelines; never enter patient data into unapproved tools.",
+      "claimed_at": "2026-12-05T00:20:52Z"
     },
     {
       "slug": "spreadsheets",
