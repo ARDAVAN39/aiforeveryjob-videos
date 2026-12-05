@@ -203,7 +203,11 @@ CLEANER = dict(skin="#B9825A", skin_shade="#9E6A44", hair="#17130F", hair_light=
 IT_SUPPORT = dict(skin="#D29C74", skin_shade="#B78059", hair="#141114", hair_light="#3C3238", outfit="#3B414D", outfit_shade="#2B303A",
     accent="#F2C230", shirt="#DDE7F2", shirt_shade="#B9C8D8", sea="#2D6F9E", wall_top="#E6ECF2", wall_bot="#BCC8D6", room="it_service_desk",
     outfit_style="sweater_headset", hair_style="swept_fringe_fade", glasses="clear_frame", stubble=True)
-PRESENTERS = {"it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
+PRESENTER_COACH = dict(skin="#D9AB84", skin_shade="#C08F68", hair="#2A1C17", outfit="#B4553C", outfit_shade="#94432E",
+    accent="#F2B84B", blouse="#F4EDE1", blouse_shade="#D9CFBF", hijab="#1F6470", hijab_shade="#164C56", hijab_light="#2E7D8A", underscarf="#EFE4D2",
+    navy="#22395E", wall_top="#EEF0F3", wall_bot="#CBD2DC", room="presentation_room",
+    outfit_style="rust_blazer", hair_style="hijab_wrap", glasses="thin")
+PRESENTERS = {"presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
 
 def _svg(body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW*2}" height="{PH*2}" viewBox="0 0 {PW} {PH}">{body}</svg>'
@@ -238,6 +242,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "presentation_room":
+        return _presentation_room(c)
     if c["room"] == "it_service_desk":
         return _it_service_desk(c)
     if c["room"] == "cleaning_store":
@@ -2799,6 +2805,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "rust_blazer":
+        return _rust_blazer(c)
     if c["outfit_style"] == "sweater_headset":
         return _sweater_headset(c)
     if c["outfit_style"] == "cleaning_tabard":
@@ -4083,7 +4091,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "swept_fringe_fade":
+    if c["hair_style"] == "hijab_wrap":
+        hair = _hijab_wrap(c)
+    elif c["hair_style"] == "swept_fringe_fade":
         hair = _swept_fringe_fade(c)
     elif c["hair_style"] == "half_up_bun":
         hair = _half_up_bun(c)
@@ -5461,6 +5471,143 @@ def _swept_fringe_fade(c):
         "M162 196 C190 170 232 160 270 172", "M150 222 C176 196 214 186 252 194", "M180 160 C206 146 240 146 268 156",
         "M234 214 C256 206 278 206 296 214", "M168 240 C182 222 200 214 214 214"))
     return sides + top + strands
+
+
+def _lantern(x, y, k=1.0, col="#F2B84B", frame="#FFFFFF"):
+    """Small harbour lantern icon centred at x, y."""
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<path d="M-4 -15 Q0 -20 4 -15" stroke="{frame}" stroke-width="1.6" fill="none"/>'
+            f'<path d="M-7 -12 L7 -12 L5 -9 L-5 -9 Z" fill="{frame}"/>'
+            f'<rect x="-6" y="-9" width="12" height="16" rx="2" fill="{col}" stroke="{frame}" stroke-width="1.6"/>'
+            f'<path d="M0 -6 Q3 -1 0 4 Q-3 -1 0 -6 Z" fill="#FFFFFF" opacity="0.85"/>'
+            f'<path d="M-7 7 L7 7 L5 10 L-5 10 Z" fill="{frame}"/></g>')
+
+def _ferry(x, y, k=1.0, hull="#22395E", band="#F2B84B"):
+    """Simple car ferry silhouette, bow to the right, waterline at y."""
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<path d="M-30 -8 L30 -8 L24 0 L-26 0 Z" fill="{hull}"/>'
+            f'<rect x="-26" y="-11" width="50" height="3" fill="{band}"/>'
+            f'<rect x="-20" y="-19" width="34" height="8" rx="1" fill="#FFFFFF"/>'
+            + ''.join(f'<rect x="{-17 + i*6}" y="-17" width="3.5" height="3" fill="{hull}" opacity="0.7"/>' for i in range(5))
+            + f'<rect x="-10" y="-25" width="14" height="6" rx="1" fill="#FFFFFF"/><rect x="-2" y="-30" width="4" height="5" fill="{band}"/></g>')
+
+def _presentation_room(c):
+    a = c["accent"]; o = c["outfit"]; n = c["navy"]; t = c["hijab"]
+    glow = '<circle cx="220" cy="250" r="170" fill="#FFFFFF" opacity="0.3"/>'
+    panels = ''.join(f'<rect x="{x}" y="0" width="1.2" height="282" fill="#A9B3C0" opacity="0.3"/>' for x in range(0, PW, 62))
+    # sign (top centre)
+    sign = (f'<rect x="142" y="18" width="156" height="58" rx="8" fill="{n}" stroke="#162845" stroke-width="2.5"/>'
+            + _lantern(168, 47, 1.2, a, "#FFFFFF") +
+            '<text x="240" y="45" font-family="Inter" font-weight="800" font-size="11.5" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.4">LANTERNWICK</text>'
+            f'<text x="240" y="59" font-family="Inter" font-weight="800" font-size="5.6" fill="{a}" text-anchor="middle" letter-spacing="1.2">FERRIES · TRAINING ROOM</text>')
+    # pull-down projector screen with the current slide (left)
+    scr = ('<rect x="4" y="8" width="128" height="7" rx="3" fill="#59616E"/>'
+           '<rect x="8" y="15" width="120" height="112" fill="#FBFBFA" stroke="#C9CED6" stroke-width="1.5"/>'
+           '<rect x="64" y="127" width="8" height="5" rx="1" fill="#59616E"/>'
+           f'<rect x="14" y="22" width="108" height="16" fill="{n}"/>'
+           '<text x="19" y="32.5" font-family="Inter" font-weight="800" font-size="6.6" fill="#FFFFFF" letter-spacing="0.3">WINTER TIMETABLE</text>'
+           f'<text x="19" y="48" font-family="Inter" font-weight="800" font-size="5.4" fill="{n}">What changes for you</text>'
+           '<path d="M14 98 Q30 94 46 98 T78 98 T110 98 L122 98 L122 104 L14 104 Z" fill="#9ED3F0"/>'
+           + _ferry(84, 97, 0.62, n, a) +
+           ''.join(f'<circle cx="19" cy="{58 + i*10}" r="2" fill="{(a, t, o)[i]}"/><rect x="25" y="{56 + i*10}" width="{(44, 36, 40)[i]}" height="4" rx="2" fill="#B9C1CC"/>' for i in range(3))
+           + '<text x="118" y="122" font-family="Inter" font-weight="700" font-size="4.6" fill="#8A93A0" text-anchor="end">3 / 10</text>')
+    # sticky notes below the screen
+    notes = (f'<rect x="12" y="150" width="50" height="34" fill="{a}" transform="rotate(-4 37 167)"/>'
+             '<text x="37" y="164" font-family="Inter" font-weight="800" font-size="4.8" fill="#2B3440" text-anchor="middle" transform="rotate(-4 37 167)">CHECK EVERY</text>'
+             '<text x="37" y="172" font-family="Inter" font-weight="800" font-size="4.8" fill="#2B3440" text-anchor="middle" transform="rotate(-4 37 167)">FIGURE</text>'
+             '<rect x="68" y="156" width="46" height="32" fill="#BFE3D8" transform="rotate(3 91 172)"/>'
+             '<text x="91" y="169" font-family="Inter" font-weight="800" font-size="4.8" fill="#2B3440" text-anchor="middle" transform="rotate(3 91 172)">ONE MESSAGE</text>'
+             '<text x="91" y="177" font-family="Inter" font-weight="700" font-size="4.2" fill="#2B3440" text-anchor="middle" transform="rotate(3 91 172)">10 MINUTES</text>')
+    # countdown calendar (right)
+    cal = ('<rect x="320" y="14" width="114" height="104" rx="4" fill="#FFFFFF" stroke="#AEB7C2" stroke-width="2"/>'
+           f'<rect x="320" y="14" width="114" height="16" rx="4" fill="{o}"/><rect x="320" y="24" width="114" height="6" fill="{o}"/>'
+           '<text x="377" y="25" font-family="Inter" font-weight="800" font-size="6.2" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.8">ALL-STAFF TALK</text>'
+           '<text x="377" y="40" font-family="Inter" font-weight="700" font-size="4.6" fill="#5D6872" text-anchor="middle" letter-spacing="0.6">DAYS TO GO</text>')
+    labels = ["7", "6", "5", "4", "3", "2", "TALK", "+1"]
+    for i, lab in enumerate(labels):
+        col, row = i % 4, i // 4
+        x = 326 + col * 26; y = 46 + row * 32
+        fill = a if lab == "TALK" else "#F3F5F8"
+        cal += (f'<rect x="{x}" y="{y}" width="22" height="26" rx="2" fill="{fill}" stroke="#C9D0D8" stroke-width="1"/>'
+                f'<text x="{x+11}" y="{y+16.5}" font-family="Inter" font-weight="800" font-size="{6 if len(lab) > 2 else 9}" fill="#2B3440" text-anchor="middle">{lab}</text>')
+        if i < 3:
+            cal += f'<path d="M{x+3} {y+3} L{x+19} {y+23} M{x+19} {y+3} L{x+3} {y+23}" stroke="#E5534B" stroke-width="2" stroke-linecap="round"/>'
+    # window onto the harbour with a ferry (right, lower)
+    win = ('<rect x="358" y="134" width="78" height="122" rx="3" fill="#F4F6F8"/>'
+           '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDDF0"/><stop offset="1" stop-color="#E9F3F9"/></linearGradient></defs>'
+           '<rect x="363" y="139" width="68" height="112" fill="url(#sky)"/>'
+           '<path d="M363 214 L380 200 L396 210 L414 196 L431 206 L431 222 L363 222 Z" fill="#8FB59A"/>'
+           '<rect x="363" y="220" width="68" height="31" fill="#5B97BF"/>'
+           '<path d="M367 238 L383 238 M392 246 L410 246" stroke="#FFFFFF" stroke-width="1.4" opacity="0.6" stroke-linecap="round"/>'
+           + _ferry(400, 232, 0.5, n, a) +
+           '<rect x="396" y="139" width="3" height="112" fill="#F4F6F8"/><rect x="363" y="200" width="68" height="3" fill="#F4F6F8"/>')
+    desk = (f'<rect x="0" y="282" width="{PW}" height="358" fill="#BFC7D0"/>'
+            f'<rect x="0" y="282" width="{PW}" height="8" fill="#A4AFBB"/><rect x="0" y="290" width="{PW}" height="3" fill="#8793A0"/>')
+    # laptop with speaker notes and a timer (left)
+    lap = ('<path d="M12 282 L120 282 L114 276 L18 276 Z" fill="#8A929C"/>'
+           '<rect x="22" y="214" width="88" height="62" rx="3" fill="#2B303A"/><rect x="26" y="218" width="80" height="54" rx="1.5" fill="#FFFFFF"/>'
+           f'<rect x="26" y="218" width="80" height="9" fill="{n}"/>'
+           '<text x="30" y="224.8" font-family="Inter" font-weight="800" font-size="4.6" fill="#FFFFFF" letter-spacing="0.4">SPEAKER NOTES</text>'
+           f'<text x="102" y="224.8" font-family="Inter" font-weight="800" font-size="4.6" fill="{a}" text-anchor="end">10:00</text>'
+           '<rect x="30" y="232" width="56" height="3" rx="1" fill="#9AA4B1"/><rect x="30" y="239" width="66" height="3" rx="1" fill="#9AA4B1"/>'
+           '<rect x="30" y="246" width="48" height="3" rx="1" fill="#9AA4B1"/>'
+           f'<rect x="30" y="255" width="40" height="10" rx="2" fill="{t}"/>'
+           '<text x="50" y="261.8" font-family="Inter" font-weight="800" font-size="4" fill="#FFFFFF" text-anchor="middle">REHEARSE</text>')
+    # clicker and mug (right)
+    clk = ('<rect x="300" y="272" width="26" height="9" rx="4.5" fill="#2B303A"/><circle cx="308" cy="276.5" r="2" fill="#E5534B"/><rect x="314" y="275" width="8" height="3" rx="1.5" fill="#59616E"/>')
+    mug = (f'<rect x="404" y="260" width="20" height="22" rx="3" fill="{n}"/><path d="M424 265 Q432 271 424 277" stroke="{n}" stroke-width="3" fill="none"/>'
+           + _lantern(414, 272, 0.45, a, "#FFFFFF"))
+    return f"""<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/><stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient></defs>
+        <rect width="{PW}" height="{PH}" fill="url(#w)"/>{panels}{glow}{scr}{notes}{sign}{cal}{win}{desk}{lap}{clk}{mug}"""
+
+def _rust_blazer(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; bl = c["blouse"]; bs = c["blouse_shade"]; a = c["accent"]; n = c["navy"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    return f"""
+    <defs><clipPath id="rbT"><path d="{torso}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <g clip-path="url(#rbT)">
+      <path d="M34 640 L34 566 C38 522 66 494 98 482 L112 640 Z M406 640 L406 566 C402 522 374 494 342 482 L328 640 Z" fill="{sh}"/>
+    </g>
+    <path d="M168 452 L220 600 L272 452 Q220 470 168 452 Z" fill="{bl}"/>
+    <path d="M196 462 Q220 476 244 462" stroke="{bs}" stroke-width="2" fill="none"/>
+    <path d="M168 452 L150 470 L184 520 L172 534 L220 610 Z" fill="{sh}"/>
+    <path d="M272 452 L290 470 L256 520 L268 534 L220 610 Z" fill="{sh}"/>
+    <path d="M168 452 L150 470 L184 520 L172 534 L220 610 M272 452 L290 470 L256 520 L268 534 L220 610" stroke="#7A3524" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+    <circle cx="220" cy="622" r="4" fill="{a}"/><circle cx="219" cy="621" r="1.4" fill="#FFFFFF" opacity="0.6"/>
+    <rect x="102" y="560" width="44" height="5" rx="2" fill="#7A3524"/>
+    <rect x="300" y="532" width="42" height="5" rx="2" fill="#7A3524" transform="rotate(-6 321 534)"/>
+    <rect x="312" y="514" width="8" height="20" rx="3.5" fill="#2B303A" transform="rotate(-6 316 524)"/><circle cx="316" cy="519" r="1.6" fill="#E5534B"/>
+    <path d="M200 478 C198 516 206 546 214 566 M240 478 C242 516 234 546 226 566" stroke="{n}" stroke-width="5" fill="none"/>
+    <rect x="188" y="562" width="64" height="46" rx="5" fill="#FFFFFF" stroke="#C3C8CF" stroke-width="1.5"/>
+    <rect x="188" y="562" width="64" height="11" rx="5" fill="{n}"/><rect x="188" y="568" width="64" height="5" fill="{n}"/>
+    <text x="220" y="570.5" font-family="Inter" font-weight="800" font-size="4.6" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">LANTERNWICK</text>
+    <circle cx="203" cy="587" r="8.5" fill="{c["skin"]}"/><path d="M194 588 C193 574 213 574 212 588 C210 580 196 580 194 588 Z" fill="{c["hijab"]}"/>
+    <text x="234" y="587" font-family="Inter" font-weight="800" font-size="7.4" fill="#2B3440" text-anchor="middle">LEILA</text>
+    <text x="234" y="596" font-family="Inter" font-weight="700" font-size="3.8" fill="#5D6872" text-anchor="middle">COMMS &amp; TRAINING</text>
+    <rect x="194" y="601" width="52" height="3" rx="1.5" fill="{a}"/>"""
+
+def _hijab_wrap(c):
+    hj = c["hijab"]; hs = c["hijab_shade"]; hl = c["hijab_light"]; us = c["underscarf"]
+    face = "M220 200 C168 200 138 244 138 300 C138 362 176 404 220 404 C264 404 302 362 302 300 C302 244 272 200 220 200 Z"
+    outline = ("M220 138 C298 138 342 196 340 290 C338 356 346 402 368 452 C330 480 276 492 220 492 "
+               "C164 492 110 480 72 452 C94 402 102 356 100 290 C98 196 142 138 220 138 Z")
+    # draped tail over the viewer's right shoulder
+    tail = (f'<path d="M286 420 C320 440 348 470 352 520 C354 548 344 572 332 586 C318 560 308 520 296 480 Z" fill="{hj}"/>'
+            f'<path d="M300 446 C322 468 336 500 336 540 M314 444 C336 470 346 500 344 532" stroke="{hs}" stroke-width="3.5" fill="none" opacity="0.8" stroke-linecap="round"/>')
+    wrap = (f'<path d="{outline} {face}" fill="{hj}" fill-rule="evenodd"/>'
+            # cream underscarf band framing the forehead
+            f'<path d="M150 252 C156 216 186 198 220 198 C254 198 284 216 290 252 C278 228 252 214 220 214 C188 214 162 228 150 252 Z" fill="{us}"/>'
+            f'<path d="{face}" fill="none" stroke="{hs}" stroke-width="6"/>'
+            # soft folds: crown highlight, chin pleats, a cross-over drape from the viewer's left up to the pin
+            f'<path d="M158 168 C188 150 252 150 282 168" stroke="{hl}" stroke-width="6" fill="none" opacity="0.7" stroke-linecap="round"/>'
+            f'<path d="M108 372 C126 420 166 446 222 452 M96 410 C130 456 210 470 290 454" stroke="{hs}" stroke-width="4" fill="none" opacity="0.8" stroke-linecap="round"/>'
+            f'<path d="M112 438 C170 470 250 470 308 392" stroke="{hl}" stroke-width="5" fill="none" opacity="0.65" stroke-linecap="round"/>'
+            f'<path d="M322 300 C328 340 330 372 340 410" stroke="{hs}" stroke-width="3.5" fill="none" opacity="0.8" stroke-linecap="round"/>'
+            # pearl pin where the drape is fixed
+            f'<circle cx="306" cy="392" r="6" fill="#F7F2EA" stroke="#C9BFAF" stroke-width="1"/><circle cx="304" cy="390" r="2" fill="#FFFFFF"/>')
+    return tail + wrap
 
 
 class Presenter:
