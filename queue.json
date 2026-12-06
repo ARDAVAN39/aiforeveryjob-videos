@@ -1933,8 +1933,9 @@
     {
       "slug": "interior-designers",
       "title": "AI for Interior Designers in 2026",
-      "status": "todo",
-      "note": "Mood boards, client briefs, concept visuals, proposals and admin. Respect image rights; building regulations and fire safety stay with qualified professionals; no legal advice."
+      "status": "in_progress",
+      "note": "Mood boards, client briefs, concept visuals, proposals and admin. Respect image rights; building regulations and fire safety stay with qualified professionals; no legal advice.",
+      "claimed_at": "2026-12-06T00:21:04Z"
     },
     {
       "slug": "sports-coaches",
