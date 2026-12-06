@@ -1933,9 +1933,30 @@
     {
       "slug": "interior-designers",
       "title": "AI for Interior Designers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Mood boards, client briefs, concept visuals, proposals and admin. Respect image rights; building regulations and fire safety stay with qualified professionals; no legal advice.",
-      "claimed_at": "2026-12-06T00:21:04Z"
+      "claimed_at": "2026-12-06T00:21:04Z",
+      "episode_module": "interior_designers",
+      "file": "videos/AI-for-Interior-Designers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:33 What do we actually want?",
+        "1:13 What will it feel like?",
+        "1:57 Can we see it first?",
+        "2:40 Will the sofa fit?",
+        "3:20 Which white?",
+        "3:56 Can that wall go?",
+        "4:50 What happens, and when?",
+        "5:39 Three rules",
+        "6:26 Wrap-up"
+      ],
+      "tools": [
+        "Canva Magic Media",
+        "Houzz Pro (AI mood board edits, proposal and message drafts, Clipper)",
+        "Photoshop Generative Fill",
+        "ChatGPT (measuring checklist)",
+        "Claude Projects"
+      ]
     },
     {
       "slug": "sports-coaches",
