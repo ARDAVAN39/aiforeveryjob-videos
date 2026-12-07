@@ -1,0 +1,108 @@
+"""Episode: AI for Changing Careers in 2026.
+Each scene: kind, number, title, beats. Each beat: say (narration), optional tts (pronunciation override),
+optional card (name, description) or tip (text) that appears when the beat starts."""
+
+CHANNEL = "AI for Every Job"
+PRESENTER = "career_change"
+VOICE = "af_heart"
+EPISODE = "AI for Changing Careers in 2026"
+
+SCENES = [
+    dict(kind="title", title="AI for Changing Careers", year="2026",
+         sub="Explore. Map. Test. Learn. Retell. Explain.",
+         beats=[
+             dict(say="Thinking about a different kind of work? Maybe something new keeps pulling at you after years in the same job. An AI assistant can help you look before you leap."),
+             dict(tts="We will follow a retail supervisor, a teacher, and a warehouse team lead. Each one uses Chat G P T, Claude, Gemini or Copilot as a thinking partner, not an oracle.",
+                  say="We will follow a retail supervisor, a teacher, and a warehouse team lead. Each one uses ChatGPT, Claude, Gemini or Copilot as a thinking partner, not an oracle."),
+             dict(say="One thing up front. We will not tell you whether to leave your job, or how to handle money. Those choices are yours. We will help you explore them clearly."),
+         ]),
+    dict(kind="cards", num="01", title="See the real work",
+         beats=[
+             dict(say="Step one: find out what the new job really involves. Job titles sound exciting from outside. The daily work is what you will actually live with."),
+             dict(card=("A Tuesday in the role", "Ask for an ordinary day, including the boring parts"),
+                  say="Picture a retail supervisor curious about operations. She asks: describe an ordinary Tuesday for an operations coordinator, including the dull parts, the stress points, and who they talk to."),
+             dict(card=("Compare close cousins", "Three related roles side by side, in a simple table"),
+                  say="Then she widens the view: compare operations coordinator, supply planner and store systems analyst in a table. Daily tasks, typical tools, and who tends to enjoy each."),
+             dict(card=("Ask what it is not", "Common myths and the parts people dislike"),
+                  say="Then the honest question: what do newcomers often get wrong about this field, and what do they find hardest? Treat every answer as a lead to check, not a fact."),
+         ]),
+    dict(kind="cards", num="02", title="Map skills honestly",
+         beats=[
+             dict(say="Step two: work out what you already bring. Many people either undersell themselves or stretch the truth. AI can help you find the middle, which is simply accurate."),
+             dict(card=("Start from real tasks", "Write what you actually did, week by week"),
+                  say="Take a teacher looking at instructional design. He lists real tasks: planning lessons, adapting material for different learners, building quizzes, explaining hard ideas simply. Only things he really did."),
+             dict(card=("Translate the language", "Ask how the new field would describe each task"),
+                  say="Then he asks: how would an instructional design team describe each of these tasks? Same experience, new vocabulary, which he checks against real job posts. Nothing added, nothing invented."),
+             dict(card=("Name the gaps", "Which skills does the role need that I lack?"),
+                  say="Then the important part: compared with the real job posts I have pasted in, which skills am I missing? A gap is normal and honest. His list of gaps becomes his plan."),
+         ]),
+    dict(kind="cards", num="03", title="Talk to people in it",
+         beats=[
+             dict(say="Step three: talk to people who do the job now. A short, friendly conversation with someone in the field teaches what no assistant can. AI helps you prepare."),
+             dict(card=("Who could I ask?", "Former colleagues, alumni, local groups, meetups"),
+                  say="Ask: what kinds of people do this work, and where might I meet them? Think former colleagues, people from your old college, professional groups, and local meetups."),
+             dict(card=("A short, polite note", "Twenty minutes, curious questions, no job request"),
+                  say="Then draft the message: write a short, warm note asking for twenty minutes to hear about their work, not asking for a job. Then make it your own."),
+             dict(card=("Questions worth asking", "What surprised you? What would you do differently?"),
+                  say="Ask the assistant for ten questions, then keep your favourite five. What surprised you about this work? What would you tell someone starting today? Where do newcomers struggle?"),
+         ]),
+    dict(kind="cards", num="04", title="Test it small",
+         beats=[
+             dict(say="Step four: test the direction cheaply before you commit. A weekend project or a few hours of volunteering can tell you more than months of wondering."),
+             dict(card=("Design a mini project", "Something small, real, and finished in a weekend"),
+                  say="Our warehouse team lead is curious about logistics planning. He asks: suggest three weekend projects, using public example data, that show what planning work feels like."),
+             dict(card=("Volunteer or shadow", "Ask where this skill is needed close to home"),
+                  say="He also asks what kinds of places might need similar skills: a food bank's stock room, a community event, a sports club. Then he checks locally and offers a day of help."),
+             dict(card=("Review how it felt", "Energy, frustration, and what you want more of"),
+                  say="Afterwards, he writes quick notes and asks for help reflecting. Which parts gave me energy? Which drained me? Do I want more of this? His honest reaction is the result."),
+         ]),
+    dict(kind="cards", num="05", title="Build a learning plan",
+         beats=[
+             dict(say="Step five: turn your gap list into a learning plan you can actually keep. Busy people do not need a perfect plan. They need a realistic one."),
+             dict(card=("Start from the gaps", "One skill at a time, linked to a real task"),
+                  say="Paste your gap list and say: build me a learning plan that tackles one skill at a time, each tied to a small piece of work I can show someone afterwards."),
+             dict(card=("Fit it to your week", "Tell it your real hours, and let it plan small"),
+                  say="Be honest about your time. Say something like: I can study two evenings a week and Saturday mornings. Adjust the plan to that, and build in a catch up week."),
+             dict(card=("Check every course", "Confirm details with the provider and the field"),
+                  say="Treat suggested courses and certificates as names to check. Read the provider's own website. Ask the people you met in step three which ones employers in that field actually value."),
+         ]),
+    dict(kind="cards", num="06", title="Retell your story",
+         beats=[
+             dict(say="Step six: rewrite your story for the new field. Your history does not change. What changes is the order, the emphasis, and the words you use to describe it."),
+             dict(card=("Lead with the new aim", "A short summary that points toward the next role"),
+                  tts="Give the assistant your C V and a target job post. Ask: write three short opening summaries that point toward this role, using only facts from my C V.",
+                  say="Give the assistant your CV and a target job post. Ask: write three short opening summaries that point toward this role, using only facts from my CV."),
+             dict(card=("Reorder, never invent", "Move relevant work to the top; add nothing new"),
+                  say="Then ask which existing achievements matter most for this field, and move those up. Read every suggested line and ask yourself: did I really do this, exactly like that?"),
+             dict(card=("Your LinkedIn headline", "Say where you are heading, honestly and simply"),
+                  say="For LinkedIn, ask for headline ideas that are honest about your move. For example: retail supervisor moving into operations, focused on scheduling and stock. Pick one and make it yours."),
+         ]),
+    dict(kind="cards", num="07", title="Explain the switch",
+         beats=[
+             dict(say="Step seven: practise explaining your switch out loud. Interviewers will often ask why you are changing. A calm, clear answer turns a doubt into a strength."),
+             dict(card=("Why this, why now", "A short, true answer in your own words"),
+                  say="Write your honest reasons in rough notes first. Then ask: shape this into a short answer to why are you changing careers, that sounds positive and true, not rehearsed."),
+             dict(card=("Face the hard question", "You have no experience in this field. Why you?"),
+                  say="Next, ask it to play a sceptical interviewer: you have never worked in this field, so why should we hire you? Answer, then ask which parts sounded vague or defensive."),
+             dict(card=("Bring your evidence", "Mention the project, the volunteering, the learning"),
+                  say="Your strongest answer points to proof: the weekend project, the volunteering, the course you finished. Ask for help linking each one to the job post in a sentence or two."),
+             dict(tip="Rehearse with AI before the interview. In the room, it is just you.",
+                  say="Rehearse as much as you like beforehand. In the real interview, the assistant stays switched off and you answer in your own words. That is what they want to hear."),
+         ]),
+    dict(kind="cards", num="★", title="Three rules",
+         beats=[
+             dict(say="Finally, three rules for anyone using AI to change careers. They keep your story honest, your plan grounded, and your big decisions where they belong, with you."),
+             dict(card=("1   Your record is true", "Reword real experience; never invent any"),
+                  say="Rule one: your record stays true. AI can describe real experience in a new field's language. It must never add jobs, skills, titles or results you do not have."),
+             dict(card=("2   Verify the claims", "Courses, certificates and job market: check them"),
+                  say="Rule two: verify the claims. What an assistant says about courses, certificates and job demand can be outdated or wrong. Check with providers, official sources, and people in the field."),
+             dict(card=("3   You make the call", "AI explores options; the decision stays yours"),
+                  say="Rule three: you make the call. AI can open doors and ask good questions. Decisions about leaving a job or about money need your own judgement and trusted advice."),
+         ]),
+    dict(kind="title", title="Take one small step", year="",
+         sub="One conversation, one project, or one new line on your CV.",
+         beats=[
+             dict(say="You do not have to decide your whole future this week. Pick one small step: explore one role, message one person, or plan a weekend project."),
+             dict(say="This channel is AI for Every Job. In every episode we take one kind of work and show what AI can really do for it. Subscribe, and tell us in the comments which job we should cover next."),
+         ]),
+]

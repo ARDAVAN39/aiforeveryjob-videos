@@ -2055,9 +2055,29 @@
     {
       "slug": "career-change",
       "title": "AI for Changing Careers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Cross-cutting: exploring roles, mapping transferable skills, learning plans, CV and interview prep. Be honest about experience; verify course and job claims; no financial advice.",
-      "claimed_at": "2026-12-07T21:21:07Z"
+      "claimed_at": "2026-12-07T21:21:07Z",
+      "episode_module": "career_change",
+      "file": "videos/AI-for-Changing-Careers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:30 See the real work",
+        "1:14 Map skills honestly",
+        "2:01 Talk to people in it",
+        "2:39 Test it small",
+        "3:22 Build a learning plan",
+        "4:01 Retell your story",
+        "4:45 Explain the switch",
+        "5:36 Three rules",
+        "6:21 Wrap-up"
+      ],
+      "tools": [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Microsoft Copilot"
+      ]
     },
     {
       "slug": "flight-attendants",
