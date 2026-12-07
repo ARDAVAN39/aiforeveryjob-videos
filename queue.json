@@ -1961,8 +1961,9 @@
     {
       "slug": "sports-coaches",
       "title": "AI for Sports Coaches in 2026",
-      "status": "todo",
-      "note": "Session plans, drills, team communication, video review workflow and admin. No medical or injury advice; safeguarding first; protect players' data, especially children's."
+      "status": "in_progress",
+      "note": "Session plans, drills, team communication, video review workflow and admin. No medical or injury advice; safeguarding first; protect players' data, especially children's.",
+      "claimed_at": "2026-12-07T16:50:00Z"
     },
     {
       "slug": "bakery-owners",
