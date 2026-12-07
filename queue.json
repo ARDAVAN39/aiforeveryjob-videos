@@ -1963,9 +1963,31 @@
     {
       "slug": "sports-coaches",
       "title": "AI for Sports Coaches in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Session plans, drills, team communication, video review workflow and admin. No medical or injury advice; safeguarding first; protect players' data, especially children's.",
-      "claimed_at": "2026-12-07T16:50:00Z"
+      "claimed_at": "2026-12-07T16:50:00Z",
+      "episode_module": "sports_coaches",
+      "file": "videos/AI-for-Sports-Coaches-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:32 Warm-up: plan the season",
+        "1:12 Skill drill: adapt it",
+        "1:49 Small-sided: messages",
+        "2:30 Match day: rotas",
+        "3:11 Film session: video",
+        "4:02 Time-out: AI on the bench",
+        "4:46 Cool-down: learn and grow",
+        "5:25 Three rules",
+        "6:07 Final whistle"
+      ],
+      "tools": [
+        "Claude Projects",
+        "ChatGPT (Data controls setting)",
+        "Google Docs Translate document",
+        "Spond (availability and reminders)",
+        "Veo basketball camera",
+        "Hudl Assist (human analysts)"
+      ]
     },
     {
       "slug": "bakery-owners",
