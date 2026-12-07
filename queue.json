@@ -2024,8 +2024,9 @@
     {
       "slug": "teaching-assistants",
       "title": "AI for Teaching Assistants in 2026",
-      "status": "todo",
-      "note": "Resource prep, differentiation ideas, reading support and admin. Follow school policy; never put pupils' personal data into unapproved tools; safeguarding first; the teacher leads."
+      "status": "in_progress",
+      "note": "Resource prep, differentiation ideas, reading support and admin. Follow school policy; never put pupils' personal data into unapproved tools; safeguarding first; the teacher leads.",
+      "claimed_at": "2026-12-07T18:19:41Z"
     },
     {
       "slug": "career-change",
