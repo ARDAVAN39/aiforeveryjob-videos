@@ -2026,9 +2026,29 @@
     {
       "slug": "teaching-assistants",
       "title": "AI for Teaching Assistants in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Resource prep, differentiation ideas, reading support and admin. Follow school policy; never put pupils' personal data into unapproved tools; safeguarding first; the teacher leads.",
-      "claimed_at": "2026-12-07T18:19:41Z"
+      "claimed_at": "2026-12-07T18:19:41Z",
+      "episode_module": "teaching_assistants",
+      "file": "videos/AI-for-Teaching-Assistants-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:37 Card 1: the teacher's plan",
+        "1:32 Card 2: resources",
+        "2:17 Card 3: three ways in",
+        "3:04 Card 4: reading support",
+        "4:03 Card 5: group admin",
+        "4:48 Card 6: my own learning",
+        "5:31 The back of the lanyard",
+        "6:16 Three rules",
+        "7:00 Start with one card"
+      ],
+      "tools": [
+        "Oak National Academy's Aila (free lesson assistant: plans, slides, quizzes)",
+        "Widgit Online (symbol resources, templates)",
+        "Immersive Reader in Word and OneNote",
+        "Gemini app on school Google Workspace for Education accounts"
+      ]
     },
     {
       "slug": "career-change",
