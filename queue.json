@@ -1724,7 +1724,7 @@
     {
       "slug": "childcare-workers",
       "title": "AI for Childcare and Nursery Workers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Activity ideas, parent updates, planning and admin only. Never put children's personal data or photos into unapproved tools; safeguarding and setting policy first.",
       "claimed_at": "2026-12-04T14:20:08Z",
       "episode_module": "childcare_workers",
@@ -1748,7 +1748,9 @@
         "brightwheel AI",
         "Copilot in Word",
         "EYFS (England) framework"
-      ]
+      ],
+      "youtube_id": "7m-aoy0EXqo",
+      "published": "2026-12-07"
     },
     {
       "slug": "musicians",
