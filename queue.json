@@ -1693,7 +1693,7 @@
     {
       "slug": "recruiters",
       "title": "AI for Recruiters in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Job ads, sourcing workflow, candidate communication and interview prep. Fair, unbiased hiring; humans make every decision; protect candidate data; no legal advice.",
       "claimed_at": "2026-12-04T13:20:30Z",
       "episode_module": "recruiters",
@@ -1717,7 +1717,9 @@
         "Calendly collective event types",
         "Metaview (AI interview notes, opt-out wording by location)",
         "Claude"
-      ]
+      ],
+      "youtube_id": "AyInsZWHOEI",
+      "published": "2026-12-07"
     },
     {
       "slug": "childcare-workers",
