@@ -1994,9 +1994,32 @@
     {
       "slug": "bakery-owners",
       "title": "AI for Bakery and Cafe Owners in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Menus, recipes scaling workflow, stock, rotas, social posts and admin. Allergen and food-safety information from labels and official guidance, never a chatbot; no legal or financial advice.",
-      "claimed_at": "2026-12-07T17:20:00Z"
+      "claimed_at": "2026-12-07T17:20:00Z",
+      "episode_module": "bakery_owners",
+      "file": "videos/AI-for-Bakery-and-Cafe-Owners-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:28 Weigh: scale the recipe",
+        "1:13 Mix: the winter menu",
+        "1:47 Rest: allergens & safety",
+        "2:29 Prove: stock and orders",
+        "3:06 Shape: the rota",
+        "3:48 Glaze: posts & reviews",
+        "4:25 Slice: the admin",
+        "5:03 Three rules",
+        "5:44 Out of the oven"
+      ],
+      "tools": [
+        "ChatGPT and Claude (general assistants)",
+        "Deputy auto-scheduling (on some plans)",
+        "Canva Magic Write",
+        "Google Business Profile (posts and review replies)",
+        "FSA allergen guidance and the 14 allergens",
+        "FSA prepacked for direct sale (Natasha's Law) guidance",
+        "FSA Safer food, better business"
+      ]
     },
     {
       "slug": "teaching-assistants",
