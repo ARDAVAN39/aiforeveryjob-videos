@@ -1626,7 +1626,7 @@
     {
       "slug": "plumbers",
       "title": "AI for Plumbers and Heating Engineers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Quotes, job notes, customer messages, scheduling and learning. Gas, water and electrical safety and regulations stay with qualified people and official standards; no legal advice.",
       "claimed_at": "2026-12-04T11:20:27Z",
       "episode_module": "plumbers",
@@ -1651,7 +1651,9 @@
         "Google Translate camera",
         "Google Business Profile review replies",
         "Gas Safe Register technical bulletins"
-      ]
+      ],
+      "youtube_id": "bSZ2Uk5HkTU",
+      "published": "2026-12-07"
     },
     {
       "slug": "content-creators",
