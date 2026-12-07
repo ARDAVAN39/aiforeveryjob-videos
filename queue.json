@@ -2053,8 +2053,9 @@
     {
       "slug": "career-change",
       "title": "AI for Changing Careers in 2026",
-      "status": "todo",
-      "note": "Cross-cutting: exploring roles, mapping transferable skills, learning plans, CV and interview prep. Be honest about experience; verify course and job claims; no financial advice."
+      "status": "in_progress",
+      "note": "Cross-cutting: exploring roles, mapping transferable skills, learning plans, CV and interview prep. Be honest about experience; verify course and job claims; no financial advice.",
+      "claimed_at": "2026-12-07T21:21:07Z"
     },
     {
       "slug": "flight-attendants",
