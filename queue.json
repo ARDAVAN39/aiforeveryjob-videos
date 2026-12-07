@@ -2082,8 +2082,9 @@
     {
       "slug": "flight-attendants",
       "title": "AI for Flight Attendants and Cabin Crew in 2026",
-      "status": "todo",
-      "note": "Study, language practice, roster admin, wellbeing routines and learning. Never a substitute for airline manuals, safety procedures or training; no medical or operational advice."
+      "status": "in_progress",
+      "note": "Study, language practice, roster admin, wellbeing routines and learning. Never a substitute for airline manuals, safety procedures or training; no medical or operational advice.",
+      "claimed_at": "2026-12-07T22:20:23Z"
     }
   ]
 }
