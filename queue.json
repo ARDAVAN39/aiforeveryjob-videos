@@ -1992,8 +1992,9 @@
     {
       "slug": "bakery-owners",
       "title": "AI for Bakery and Cafe Owners in 2026",
-      "status": "todo",
-      "note": "Menus, recipes scaling workflow, stock, rotas, social posts and admin. Allergen and food-safety information from labels and official guidance, never a chatbot; no legal or financial advice."
+      "status": "in_progress",
+      "note": "Menus, recipes scaling workflow, stock, rotas, social posts and admin. Allergen and food-safety information from labels and official guidance, never a chatbot; no legal or financial advice.",
+      "claimed_at": "2026-12-07T17:20:00Z"
     },
     {
       "slug": "teaching-assistants",
