@@ -1658,7 +1658,7 @@
     {
       "slug": "content-creators",
       "title": "AI for Content Creators and YouTubers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Ideas, scripting, editing workflow, captions, thumbnails and admin. Disclose AI where platforms require; respect copyright; no legal or tax advice.",
       "claimed_at": "2026-12-04T12:20:12Z",
       "episode_module": "content_creators",
@@ -1686,7 +1686,9 @@
         "ChatGPT (file uploads)",
         "Claude Projects",
         "OpusClip"
-      ]
+      ],
+      "youtube_id": "niP_egRk83I",
+      "published": "2026-12-07"
     },
     {
       "slug": "recruiters",
