@@ -2082,9 +2082,30 @@
     {
       "slug": "flight-attendants",
       "title": "AI for Flight Attendants and Cabin Crew in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Study, language practice, roster admin, wellbeing routines and learning. Never a substitute for airline manuals, safety procedures or training; no medical or operational advice.",
-      "claimed_at": "2026-12-07T22:20:23Z"
+      "claimed_at": "2026-12-07T22:20:23Z",
+      "episode_module": "flight_attendants",
+      "file": "videos/AI-for-Flight-Attendants-and-Cabin-Crew-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:35 Ten days out: recurrent",
+        "1:25 Commute: phrase practice",
+        "2:09 Night before: the bag",
+        "2:52 Layover in Lisbon",
+        "3:46 Home: roster admin",
+        "4:30 Days off: reset",
+        "5:11 Next step: senior crew",
+        "5:51 Three rules",
+        "6:41 Wrap-up"
+      ],
+      "tools": [
+        "Gemini Notebook, formerly NotebookLM (flashcards and quizzes from your own notes)",
+        "Google Translate Practice (limited beta, some languages)",
+        "ChatGPT Voice",
+        "Gemini app trip planning",
+        "Google Translate camera"
+      ]
     }
   ]
 }
