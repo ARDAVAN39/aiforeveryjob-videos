@@ -235,19 +235,15 @@ CABIN_CREW = dict(skin="#C68E64", skin_shade="#AB744C", hair="#2A1712", hair_lig
     outfit="#1E5E6E", outfit_shade="#164854", accent="#F07A5A", blouse="#F7F5F0", gold="#D9B45A",
     wall_top="#F1E6D6", wall_bot="#DCCAB2", room="layover_room", outfit_style="crew_jacket_scarf", hair_style="side_part_bun",
     glasses=False, earrings_stud="#F7F5F0")
-<<<<<<< Updated upstream
 FASHION_DESIGNER = dict(skin="#6E4530", skin_shade="#5A3624", hair="#16100D", hair_light="#4A3428", hair_dark="#0C0807",
     outfit="#2E4A7A", outfit_shade="#22385E", accent="#EE7A5C", teal="#2A9D8F", tee="#F4EFE6",
     wall_top="#EDE3D3", wall_bot="#D6C6AC", room="design_atelier", outfit_style="indigo_smock", hair_style="braided_top_bun",
     glasses=False, earrings="#D9B45A")
-PRESENTERS = {"fashion_designer": FASHION_DESIGNER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
-=======
 CARE_WORKER = dict(skin="#A86B45", skin_shade="#8E5636", hair="#1B1413", hair_light="#3E2E29", grey="#C9C4C0",
     outfit="#2E8C8A", outfit_shade="#236E6C", accent="#E9A23B", gilet="#26324A", gilet_shade="#1B2438", fern="#4E8B5A",
     wall_top="#DCE6D8", wall_bot="#B4C6B0", room="care_round_office", outfit_style="care_tunic_gilet", hair_style="side_plait",
     glasses=True, earrings_stud="#E9C46A")
-PRESENTERS = {"care_worker": CARE_WORKER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
->>>>>>> Stashed changes
+PRESENTERS = {"care_worker": CARE_WORKER, "fashion_designer": FASHION_DESIGNER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
 
 def _svg(body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW*2}" height="{PH*2}" viewBox="0 0 {PW} {PH}">{body}</svg>'
@@ -282,13 +278,10 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
-<<<<<<< Updated upstream
     if c["room"] == "design_atelier":
         return _design_atelier(c)
-=======
     if c["room"] == "care_round_office":
         return _care_round_office(c)
->>>>>>> Stashed changes
     if c["room"] == "layover_room":
         return _layover_room(c)
     if c["room"] == "crossroads_studio":
@@ -2868,13 +2861,10 @@ def backdrop(c):
     return b
 
 def body(c):
-<<<<<<< Updated upstream
     if c["outfit_style"] == "indigo_smock":
         return _indigo_smock(c)
-=======
     if c["outfit_style"] == "care_tunic_gilet":
         return _care_tunic_gilet(c)
->>>>>>> Stashed changes
     if c["outfit_style"] == "crew_jacket_scarf":
         return _crew_jacket_scarf(c)
     if c["outfit_style"] == "utility_overshirt":
@@ -4177,13 +4167,10 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-<<<<<<< Updated upstream
     if c["hair_style"] == "braided_top_bun":
         hair = _braided_top_bun(c)
-=======
-    if c["hair_style"] == "side_plait":
+    elif c["hair_style"] == "side_plait":
         hair = _side_plait(c)
->>>>>>> Stashed changes
     elif c["hair_style"] == "side_part_bun":
         hair = _side_part_bun(c)
     elif c["hair_style"] == "blunt_bangs_waves":
@@ -6805,7 +6792,6 @@ def _side_part_bun_back(c):
             f'<path d="M318 350 Q326 370 320 392" stroke="{a}" stroke-width="6" fill="none" stroke-linecap="round"/>')
 
 
-<<<<<<< Updated upstream
 def _wave(x, y, w, col, sw=2.4):
     return f'<path d="M{x} {y} q{w/4} -{w/8} {w/2} 0 t{w/2} 0" stroke="{col}" stroke-width="{sw}" fill="none" stroke-linecap="round"/>'
 
@@ -6950,7 +6936,6 @@ def _braided_top_bun_back(c):
         out += f'<path d="M{x0 + sgn*20} 444 l0 14" stroke="{c["accent"]}" stroke-width="5" stroke-linecap="round"/>'
     return out
 
-=======
 def _fern(x, y, k=1.0, col="#4E8B5A"):
     # a small fern frond: curved stem with paired leaflets shrinking to the tip
     s = f'<g transform="translate({x} {y}) scale({k})"><path d="M0 0 Q4 -16 0 -34 Q-3 -40 2 -44" stroke="{col}" stroke-width="2" fill="none" stroke-linecap="round"/>'
@@ -7079,7 +7064,6 @@ def _side_plait(c):
               f'<path d="M312 {ty+9} Q314 {ty+26} 320 {ty+30} Q326 {ty+26} 328 {ty+9} Z" fill="{h}"/>'
               f'<path d="M318 {ty+12} L319 {ty+26}" stroke="{hl}" stroke-width="1.5" opacity="0.6"/>')
     return top + plait
->>>>>>> Stashed changes
 
 class Presenter:
     def __init__(self, cfg=STUDENT):
