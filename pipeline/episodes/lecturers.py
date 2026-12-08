@@ -4,7 +4,7 @@ optional card (name, description) or tip (text) that appears when the beat start
 
 CHANNEL = "AI for Every Job"
 PRESENTER = "lecturer"
-VOICE = "af_nicole"
+VOICE = "af_heart"
 EPISODE = "AI for University Lecturers in 2026"
 
 SCENES = [
