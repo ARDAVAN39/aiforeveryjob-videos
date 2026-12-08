@@ -2224,8 +2224,9 @@
     {
       "slug": "lecturers",
       "title": "AI for University Lecturers in 2026",
-      "status": "todo",
-      "note": "Lecture prep, reading lists, seminar activities, feedback workflow, research admin. Follow the university's AI and academic integrity policy; no student data in unapproved tools; marking judgement stays with the lecturer."
+      "status": "in_progress",
+      "note": "Lecture prep, reading lists, seminar activities, feedback workflow, research admin. Follow the university's AI and academic integrity policy; no student data in unapproved tools; marking judgement stays with the lecturer.",
+      "claimed_at": "2026-12-08T15:20:09Z"
     },
     {
       "slug": "physiotherapists",
