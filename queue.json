@@ -2271,8 +2271,9 @@
     {
       "slug": "remote-work",
       "title": "AI for Working Remotely in 2026",
-      "status": "todo",
-      "note": "Cross-cutting: async updates, focus planning, written communication across time zones, onboarding remotely, keeping track of decisions. Approved tools only for company data; honest about limits."
+      "status": "in_progress",
+      "note": "Cross-cutting: async updates, focus planning, written communication across time zones, onboarding remotely, keeping track of decisions. Approved tools only for company data; honest about limits.",
+      "claimed_at": "2026-12-08T21:20:31Z"
     }
   ]
 }
