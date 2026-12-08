@@ -2250,8 +2250,9 @@
     {
       "slug": "school-leaders",
       "title": "AI for Headteachers and School Leaders in 2026",
-      "status": "todo",
-      "note": "Policy drafting, letters home, governor reports, timetabling and planning admin only. Safeguarding and staffing decisions stay with people; no pupil or staff personal data in unapproved tools; follow official education guidance."
+      "status": "in_progress",
+      "note": "Policy drafting, letters home, governor reports, timetabling and planning admin only. Safeguarding and staffing decisions stay with people; no pupil or staff personal data in unapproved tools; follow official education guidance.",
+      "claimed_at": "2026-12-08T18:20:13Z"
     },
     {
       "slug": "remote-work",
