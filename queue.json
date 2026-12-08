@@ -1794,7 +1794,7 @@
     {
       "slug": "landscapers",
       "title": "AI for Gardeners and Landscapers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Quotes, plant planning, customer messages, scheduling and learning. Check plant safety and local rules with reliable sources; no legal advice.",
       "claimed_at": "2026-12-04T23:20:42Z",
       "episode_module": "landscapers",
@@ -1821,7 +1821,9 @@
         "RHS Grow plant identifier (UK)",
         "RHS Find a Plant",
         "Google Business Profile review replies"
-      ]
+      ],
+      "youtube_id": "Mro4P_WjOd8",
+      "published": "2026-12-08"
     },
     {
       "slug": "paramedics",
