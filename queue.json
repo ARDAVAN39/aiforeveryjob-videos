@@ -1858,7 +1858,7 @@
     {
       "slug": "spreadsheets",
       "title": "AI for Spreadsheets at Work in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Cross-cutting: formulas, cleaning data, summaries and charts. Check every number; protect confidential data; no financial advice.",
       "claimed_at": "2026-12-05T01:21:00Z",
       "episode_module": "spreadsheets",
@@ -1883,7 +1883,9 @@
         "Google Sheets AI function (eligible plans)",
         "ChatGPT data analysis (file uploads)",
         "Claude (file uploads and charts)"
-      ]
+      ],
+      "youtube_id": "g_9GYAlkveM",
+      "published": "2026-12-08"
     },
     {
       "slug": "cleaning-business",
