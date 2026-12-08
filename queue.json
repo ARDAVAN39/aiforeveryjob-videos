@@ -2193,8 +2193,9 @@
     {
       "slug": "performance-review",
       "title": "AI for Your Performance Review in 2026",
-      "status": "todo",
-      "note": "Cross-cutting: gathering evidence, self-assessment drafts, preparing for the conversation, giving and receiving feedback, setting goals. Honest about limits; no pay negotiation advice; follow company policy on AI and confidential data."
+      "status": "in_progress",
+      "note": "Cross-cutting: gathering evidence, self-assessment drafts, preparing for the conversation, giving and receiving feedback, setting goals. Honest about limits; no pay negotiation advice; follow company policy on AI and confidential data.",
+      "claimed_at": "2026-12-08T14:20:30Z"
     },
     {
       "slug": "lecturers",
