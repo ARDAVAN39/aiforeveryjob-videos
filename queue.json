@@ -1755,7 +1755,7 @@
     {
       "slug": "musicians",
       "title": "AI for Musicians and Music Teachers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Practice plans, lesson prep, gig admin, promotion and learning theory. Your music stays yours; respect copyright and platform rules; no legal advice.",
       "claimed_at": "2026-12-04T21:57:00Z",
       "episode_module": "musicians",
@@ -1777,7 +1777,9 @@
         "Moises (stem separation, slow down without pitch change, key change, Chord Finder)",
         "Canva and Canva Magic Write (poster, captions and bios)",
         "YouTube altered or synthetic content disclosure"
-      ]
+      ],
+      "youtube_id": "U4vpTIH4QXY",
+      "published": "2026-12-08"
     },
     {
       "slug": "meetings",
