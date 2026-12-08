@@ -2271,9 +2271,31 @@
     {
       "slug": "remote-work",
       "title": "AI for Working Remotely in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Cross-cutting: async updates, focus planning, written communication across time zones, onboarding remotely, keeping track of decisions. Approved tools only for company data; honest about limits.",
-      "claimed_at": "2026-12-08T21:20:31Z"
+      "claimed_at": "2026-12-08T21:20:31Z",
+      "episode_module": "remote_work",
+      "file": "videos/AI-for-Working-Remotely-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:31 08:30 Overnight catch-up",
+        "1:10 09:15 Status update",
+        "1:50 10:00 Protect focus time",
+        "2:30 11:30 Write across zones",
+        "3:13 12:30 The call I missed",
+        "3:51 14:00 A new teammate",
+        "4:31 17:00 Decide, hand over",
+        "5:10 Three rules",
+        "5:49 Start with one habit"
+      ],
+      "tools": [
+        "Slack AI recaps, thread summaries and message translation (on some paid plans)",
+        "Loom AI titles, summaries and chapters (summaries and chapters on some plans)",
+        "Google Calendar focus time (eligible work accounts)",
+        "Google Calendar on the web: up to three time zones",
+        "Google Meet \"Take notes for me\" with Gemini",
+        "Notion AI Enterprise Search with cited sources (Business and Enterprise)"
+      ]
     }
   ]
 }
