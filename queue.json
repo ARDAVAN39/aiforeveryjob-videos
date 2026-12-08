@@ -2163,9 +2163,32 @@
     {
       "slug": "property-managers",
       "title": "AI for Property Managers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Tenant messages, maintenance logs, inspection notes, listings and admin. No legal or financial advice; tenancy law, deposits and safety certificates go to official guidance or a qualified adviser; tenant data only in approved tools.",
-      "claimed_at": "2026-12-08T13:20:17Z"
+      "claimed_at": "2026-12-08T13:20:17Z",
+      "episode_module": "property_managers",
+      "file": "videos/AI-for-Property-Managers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:38 Monday 8am: the inbox",
+        "1:34 Monday noon: the leak",
+        "2:21 Tuesday: inspection day",
+        "3:07 Wednesday: the empty flat",
+        "4:07 Thursday: the paperwork",
+        "4:54 Friday: the owners' report",
+        "5:37 Lines AI never crosses",
+        "6:25 Three rules",
+        "7:08 Try it on Monday"
+      ],
+      "tools": [
+        "Copilot in Outlook (thread summaries)",
+        "Google Translate (understanding messages; important notices need a proper translation)",
+        "Fixflo Aidenn (repair photo analysis and make-safe suggestions)",
+        "Aidenn Inspect (inspection photos with voice or typed notes)",
+        "AppFolio Realm-X (plain-language questions about portfolio data, bulk messages)",
+        "GOV.UK guidance for landlords (England)",
+        "HUD fair housing advertising guidance (US)"
+      ]
     },
     {
       "slug": "performance-review",
