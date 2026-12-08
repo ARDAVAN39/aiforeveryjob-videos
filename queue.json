@@ -2114,10 +2114,31 @@
     {
       "slug": "fashion-designers",
       "title": "AI for Fashion Designers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Mood boards, tech-pack drafts, trend research, product copy and admin. Your designs stay yours; respect other designers' work, image rights and brand rules; no legal advice on IP.",
       "claimed_at": "2026-12-08T11:14:49Z",
-      "episode_module": "fashion_designers"
+      "episode_module": "fashion_designers",
+      "file": "videos/AI-for-Fashion-Designers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:29 Sketch: the hand is mine",
+        "1:09 Mood board: concepts only",
+        "1:54 Toile: fit on real bodies",
+        "2:27 Tech pack: first draft",
+        "3:08 Colour and fabric",
+        "3:50 Sampling with the factory",
+        "4:36 Shoot and product copy",
+        "5:16 Launch, admin, learning",
+        "5:57 Three rules",
+        "6:44 Wrap-up"
+      ],
+      "tools": [
+        "ChatGPT and Claude (general assistants: briefs, fit notes, sample comments, product copy, launch plans)",
+        "Claude Projects (tech-pack drafts from your own template)",
+        "Adobe Firefly (mood-board concept images)",
+        "Illustrator Generative Recolor (colourways of your own vector flats)",
+        "CLO AI Texture Generator (fabric textures previewed on the 3D garment)"
+      ]
     },
     {
       "slug": "care-workers",
