@@ -261,7 +261,10 @@ PHYSIO = dict(skin="#C68B62", skin_shade="#AA714A", hair="#1E1612", hair_light="
 TOUR_GUIDE = dict(skin="#D9A57C", skin_shade="#BF8A61", hair="#2A1B14", hair_light="#4E3628", outfit="#B8423A", outfit_shade="#963229",
     accent="#2A8C82", hat="#E0A93B", hat_shade="#C48E26", wall_top="#8FB0CF", wall_bot="#F3D6B6", room="old_town_square", outfit_style="guide_raincoat",
     hair_style="bobble_hat_waves", glasses=False, earrings_stud="#E0A93B")
-PRESENTERS = {"tour_guide": TOUR_GUIDE, "physiotherapists": PHYSIO, "lecturer": LECTURER, "reviewee": REVIEWEE, "property_manager": PROPERTY_MANAGER, "firefighter": FIREFIGHTER, "care_worker": CARE_WORKER, "fashion_designer": FASHION_DESIGNER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
+HEADTEACHER = dict(skin="#5E3A28", skin_shade="#4A2C1E", hair="#1A1513", hair_light="#8E8A86", hair_grey="#C9C4BE", outfit="#2B3A55", outfit_shade="#202C42",
+    accent="#D9A43A", shirt="#E4EDF6", tie="#8E2F3C", wall_top="#E8E2D6", wall_bot="#C9BFAE", room="head_office", outfit_style="suit_knit_tie",
+    hair_style="salt_pepper_crop", glasses="half_rim", beard=True, beard_grey=True)
+PRESENTERS = {"school_leader": HEADTEACHER, "tour_guide": TOUR_GUIDE, "physiotherapists": PHYSIO, "lecturer": LECTURER, "reviewee": REVIEWEE, "property_manager": PROPERTY_MANAGER, "firefighter": FIREFIGHTER, "care_worker": CARE_WORKER, "fashion_designer": FASHION_DESIGNER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
 
 def _svg(body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW*2}" height="{PH*2}" viewBox="0 0 {PW} {PH}">{body}</svg>'
@@ -296,6 +299,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "head_office":
+        return _head_office(c)
     if c["room"] == "old_town_square":
         return _old_town_square(c)
     if c["room"] == "physio_clinic":
@@ -2891,6 +2896,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "suit_knit_tie":
+        return _suit_knit_tie(c)
     if c["outfit_style"] == "guide_raincoat":
         return _guide_raincoat(c)
     if c["outfit_style"] == "physio_polo":
@@ -4209,7 +4216,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "bobble_hat_waves":
+    if c["hair_style"] == "salt_pepper_crop":
+        hair = _salt_pepper_crop(c)
+    elif c["hair_style"] == "bobble_hat_waves":
         hair = _bobble_hat_waves(c)
     elif c["hair_style"] == "curly_crop":
         hair = _curly_crop(c)
@@ -7881,6 +7890,162 @@ def _bobble_hat_waves_back(c):
     side = (f'<path d="M126 250 C100 320 98 400 112 456 Q138 472 162 452 C152 390 150 320 156 262 Z" fill="{h}"/>'
             f'<path d="M118 320 C112 360 116 400 124 440 M138 300 C134 350 136 400 144 446" stroke="{hl}" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>')
     return side + f'<g transform="matrix(-1 0 0 1 440 0)">{side}</g>'
+
+
+def _tallow_crest(x, y, k=1.0, flame="#F2B84B", water="#FFFFFF"):
+    """Made-up Tallowmere emblem: a candle flame over two wavy lines of a mere."""
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<path d="M0 -14 C5 -8 6 -3 0 2 C-6 -3 -5 -8 0 -14 Z" fill="{flame}"/><path d="M0 -6 C2 -3 2 -1 0 1 C-2 -1 -2 -3 0 -6 Z" fill="#FFFFFF" opacity="0.7"/>'
+            f'<rect x="-2.5" y="2" width="5" height="5" fill="{water}"/>'
+            f'<path d="M-9 10 Q-4.5 7 0 10 Q4.5 13 9 10 M-9 14 Q-4.5 11 0 14 Q4.5 17 9 14" stroke="{water}" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>')
+
+
+def _head_office(c):
+    a = c["accent"]; o = c["outfit"]
+    glow = '<circle cx="220" cy="250" r="180" fill="#FFFFFF" opacity="0.2"/>'
+    # framed pupil painting of the school (top left)
+    art = ('<rect x="8" y="20" width="112" height="86" rx="3" fill="#2B3440"/><rect x="13" y="25" width="102" height="76" fill="#FFFDF6"/>'
+           '<circle cx="98" cy="40" r="9" fill="#F7C548"/>'
+           + ''.join(f'<path d="M98 40 L{98 + 15*math.cos(math.radians(t)):.1f} {40 + 15*math.sin(math.radians(t)):.1f}" stroke="#F7C548" stroke-width="1.6" stroke-linecap="round"/>' for t in range(0, 360, 45))
+           + '<path d="M22 92 L22 62 L48 44 L74 62 L74 92 Z" fill="#E2725B"/><path d="M18 64 L48 42 L78 64" stroke="#7A3A28" stroke-width="3" fill="none" stroke-linecap="round"/>'
+           '<rect x="42" y="74" width="12" height="18" fill="#5B6FB8"/><rect x="28" y="66" width="9" height="9" fill="#BFD9EA"/><rect x="59" y="66" width="9" height="9" fill="#BFD9EA"/>'
+           '<path d="M15 94 Q60 88 113 94 L113 99 L15 99 Z" fill="#7FB27A"/>'
+           + ''.join(f'<path d="M{x} 92 L{x} 84 M{x-3} 88 L{x+3} 88" stroke="#2B3440" stroke-width="1.2" stroke-linecap="round"/><circle cx="{x}" cy="81.5" r="2.4" fill="#2B3440"/>' for x in (86, 96))
+           + '<text x="100" y="72" font-family="Inter" font-weight="800" font-size="5" fill="#C8643E" text-anchor="middle" transform="rotate(-6 100 72)">OUR</text>'
+           '<text x="100" y="78" font-family="Inter" font-weight="800" font-size="5" fill="#3E86B8" text-anchor="middle" transform="rotate(-6 100 78)">SCHOOL</text>')
+    # shelf of labelled ring binders (left)
+    shelf = '<rect x="6" y="114" width="116" height="124" rx="3" fill="#7A5A3E"/><rect x="12" y="120" width="104" height="114" fill="#4A3628"/>'
+    shelf += '<rect x="12" y="176" width="104" height="4" fill="#7A5A3E"/>'
+    binders = (("POLICIES", "#2F6B78"), ("GOVERNORS", "#8E3B46"), ("SIP", "#D9A43A"), ("TIMETABLE", "#5B6FB8"))
+    for i, (lab, col) in enumerate(binders):
+        x = 16 + i * 25
+        shelf += (f'<rect x="{x}" y="124" width="22" height="52" rx="1.5" fill="{col}"/><rect x="{x+4}" y="130" width="14" height="40" rx="1" fill="#FFFFFF"/>'
+                  f'<circle cx="{x+11}" cy="166" r="2.6" fill="{col}"/>'
+                  f'<text x="0" y="0" font-family="Inter" font-weight="800" font-size="4.6" fill="#2B3440" text-anchor="middle" letter-spacing="0.3" transform="translate({x+12.6} 148) rotate(-90)">{lab}</text>')
+    # lower shelf: a locked grey box (safeguarding stays in its own locked system) and a stack of governor packs
+    shelf += ('<rect x="16" y="196" width="50" height="34" rx="2" fill="#6E7781"/><rect x="16" y="196" width="50" height="8" rx="2" fill="#5A626B"/>'
+              '<rect x="37" y="208" width="8" height="10" rx="1.5" fill="#D9B45A"/><path d="M38.5 208 L38.5 205 Q41 201 43.5 205 L43.5 208" stroke="#D9B45A" stroke-width="1.6" fill="none"/>'
+              '<rect x="20" y="221" width="42" height="7" fill="#FFFFFF"/>'
+              '<text x="41" y="226.6" font-family="Inter" font-weight="800" font-size="3.8" fill="#2B3440" text-anchor="middle" letter-spacing="0.2">PEOPLE ONLY</text>')
+    shelf += ''.join(f'<rect x="{72 + (i % 2) * 2}" y="{224 - i*6}" width="38" height="6" rx="1" fill="{"#FFFFFF" if i % 2 else "#EDE6D6"}" stroke="#B9AE98" stroke-width="0.5"/>' for i in range(5))
+    # school sign above the head, high and small
+    sign = (f'<rect x="160" y="20" width="120" height="28" rx="5" fill="{o}"/>'
+            + _tallow_crest(176, 34, 0.95, flame=a)
+            + '<text x="232" y="31" font-family="Inter" font-weight="800" font-size="6.6" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.2">TALLOWMERE</text>'
+            '<text x="232" y="42" font-family="Inter" font-weight="800" font-size="6.6" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.6">PRIMARY</text>'
+            '<text x="220" y="58" font-family="Inter" font-weight="700" font-size="5.4" fill="#3E4650" text-anchor="middle" letter-spacing="1.4">HEADTEACHER · OFFICE</text>')
+    # window onto a snowy playground (top right)
+    win = ('<rect x="318" y="20" width="116" height="104" rx="3" fill="#F4F1EA"/>'
+           '<defs><clipPath id="hwin"><rect x="324" y="26" width="104" height="92"/></clipPath></defs>'
+           '<g clip-path="url(#hwin)"><rect x="324" y="26" width="104" height="92" fill="#C9D3DC"/>'
+           '<path d="M324 84 Q360 78 428 82 L428 118 L324 118 Z" fill="#F7F9FB"/>'
+           '<path d="M324 70 L354 70 L354 84 L324 86 Z" fill="#A8553A"/><path d="M322 70 L340 58 L358 70 Z" fill="#7A3A28"/><path d="M322 70 L340 58 L358 70" stroke="#FFFFFF" stroke-width="2.4" fill="none"/>'
+           '<rect x="330" y="74" width="7" height="7" fill="#F2D27A"/><rect x="343" y="74" width="7" height="7" fill="#F2D27A"/>'
+           # climbing frame
+           '<path d="M372 100 L380 76 L388 100 M396 100 L404 76 L412 100 M380 76 L404 76" stroke="#D8432F" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+           '<path d="M378 82 L406 82 M376 90 L408 90" stroke="#3E86B8" stroke-width="1.8"/><path d="M378 75 L406 75" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>'
+           # bare tree
+           '<path d="M418 100 L418 62 M418 76 L410 66 M418 70 L426 60 M418 84 L426 78" stroke="#5A4A3E" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+           '<path d="M408 65 L412 66 M425 59 L428 60" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>'
+           # footprints and snowman
+           + ''.join(f'<ellipse cx="{x}" cy="{y}" rx="1.6" ry="1" fill="#C9D3DC"/>' for x, y in ((340, 112), (346, 108), (352, 112), (358, 108), (364, 112)))
+           + '<circle cx="364" cy="102" r="6" fill="#FFFFFF"/><circle cx="364" cy="93" r="4" fill="#FFFFFF"/><path d="M364 93 L368 94" stroke="#F28C28" stroke-width="1.4"/>'
+           + ''.join(f'<circle cx="{x}" cy="{y}" r="1.3" fill="#FFFFFF"/>' for x, y in ((330, 34), (346, 46), (362, 32), (380, 50), (394, 36), (410, 48), (424, 34), (370, 62), (402, 60), (338, 56), (418, 72)))
+           + '</g><path d="M376 20 L376 124 M318 72 L434 72" stroke="#F4F1EA" stroke-width="5"/>'
+           '<rect x="314" y="122" width="124" height="7" rx="2" fill="#E2D8C4"/>')
+    # whiteboard: this week's papers to sign, three ticked
+    board = ('<rect x="326" y="136" width="108" height="128" rx="3" fill="#A9B2BC"/><rect x="330" y="140" width="100" height="120" fill="#FFFFFF"/>'
+             f'<rect x="330" y="140" width="100" height="13" fill="{a}"/>'
+             '<text x="380" y="149" font-family="Inter" font-weight="800" font-size="5.6" fill="#2B3440" text-anchor="middle" letter-spacing="0.8">PAPERS TO SIGN</text>')
+    items = ("AI POLICY", "HOMEWORK", "SNOW-DAY LETTER", "GOVERNORS", "TIMETABLE", "IMPROVEMENT PLAN", "NEVER AI'S DESK")
+    for i, q in enumerate(items):
+        y = 164 + i * 9
+        board += f'<text x="336" y="{y}" font-family="Inter" font-weight="700" font-size="4.4" fill="{"#B5462E" if i == 6 else "#3E4650"}">{i+1}. {q}</text>'
+        if i < 3:
+            board += f'<path d="M414 {y-3} L416 {y-1} L420 {y-5}" stroke="#3E8E6E" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+    board += ('<g transform="rotate(3 380 235)"><rect x="350" y="224" width="60" height="22" fill="#F8D0C8"/>'
+              '<text x="380" y="233" font-family="Inter" font-weight="800" font-size="4.4" fill="#2B3440" text-anchor="middle">SAFEGUARDING?</text>'
+              '<text x="380" y="241" font-family="Inter" font-weight="800" font-size="4.4" fill="#B5462E" text-anchor="middle">TELL THE DSL NOW</text></g>'
+              f'<circle cx="380" cy="225" r="1.8" fill="{a}"/>')
+    # sticky note between the binders and the sign, clear of the head
+    notes = ('<g transform="rotate(-5 141 89)"><rect x="124" y="72" width="36" height="32" fill="#FFF3B0"/>'
+             '<text x="142" y="84" font-family="Inter" font-weight="800" font-size="4.4" fill="#2B3440" text-anchor="middle">AI DRAFTS</text>'
+             '<text x="142" y="93" font-family="Inter" font-weight="800" font-size="4.2" fill="#B5462E" text-anchor="middle">PEOPLE</text>'
+             '<text x="142" y="100" font-family="Inter" font-weight="800" font-size="4.2" fill="#B5462E" text-anchor="middle">DECIDE</text></g>')
+    desk = ('<path d="M-10 282 L450 282 L450 640 L-10 640 Z" fill="#8C6A4C"/>'
+            '<rect x="-10" y="276" width="460" height="10" fill="#6E5238"/>'
+            '<path d="M-10 296 L450 296" stroke="#7A5C40" stroke-width="1" opacity="0.6"/>')
+    # wire in-tray with papers flagged SIGN HERE, and a fountain pen (left of the desk)
+    tray = ('<path d="M16 280 L22 256 L104 256 L110 280 Z" fill="none" stroke="#5A626B" stroke-width="2.2"/>'
+            + ''.join(f'<rect x="{26 + (i % 2) * 2}" y="{258 - i*4}" width="76" height="5" rx="1" fill="{"#FFFFFF" if i % 2 else "#F1EEE6"}" stroke="#C9C2B4" stroke-width="0.5"/>' for i in range(4))
+            + '<rect x="30" y="236" width="68" height="10" rx="1" fill="#FFFFFF" stroke="#C9C2B4" stroke-width="0.5"/>'
+            '<text x="64" y="243" font-family="Inter" font-weight="800" font-size="4.6" fill="#5A6472" text-anchor="middle" letter-spacing="0.8">TO SIGN</text>'
+            '<path d="M90 236 L102 236 L102 228 L96 231 L90 228 Z" fill="#D8432F"/>'
+            '<path d="M16 280 L110 280" stroke="#5A626B" stroke-width="2.6"/>'
+            '<g transform="rotate(-8 140 272)"><rect x="112" y="269" width="44" height="6" rx="3" fill="#1E2A44"/><rect x="146" y="269" width="5" height="6" fill="#D9B45A"/>'
+            '<path d="M112 269 L104 272 L112 275 Z" fill="#D9B45A"/></g>')
+    # mug and a snow globe (right of the desk)
+    right = (f'<rect x="396" y="252" width="24" height="28" rx="4" fill="{a}"/><path d="M420 258 Q431 260 429 267 Q427 274 420 272" stroke="{a}" stroke-width="4" fill="none"/>'
+             + _tallow_crest(408, 265, 0.55, flame="#FFFFFF", water="#FFFFFF")
+             + '<rect x="349" y="272" width="22" height="8" rx="2" fill="#6E5238"/><circle cx="360" cy="263" r="11" fill="#D8E8F2" opacity="0.9"/>'
+             '<path d="M350 267 Q360 264 370 267 L370 271 L350 271 Z" fill="#FFFFFF"/><path d="M360 258 L355 266 L365 266 Z" fill="#4E8B5A"/>'
+             + ''.join(f'<circle cx="{x}" cy="{y}" r="0.9" fill="#FFFFFF"/>' for x, y in ((354, 259), (366, 258), (360, 254), (364, 262)))
+             + '<path d="M353 256 Q356 253 360 254" stroke="#FFFFFF" stroke-width="1.3" fill="none" opacity="0.8"/>')
+    return f"""<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/><stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient></defs>
+        <rect width="{PW}" height="{PH}" fill="url(#w)"/>{glow}{art}{shelf}{sign}{win}{board}{notes}{desk}{tray}{right}"""
+
+
+def _suit_knit_tie(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; a = c["accent"]; sht = c["shirt"]; tie = c["tie"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    return f"""
+    <defs><clipPath id="skT"><path d="{torso}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <g clip-path="url(#skT)">
+      <path d="M172 446 Q220 470 268 446 L256 640 L184 640 Z" fill="{sht}"/>
+      <path d="M220 640 L220 640" />
+      <path d="M92 500 C88 560 90 600 96 640 M348 500 C352 560 350 600 344 640" stroke="{sh}" stroke-width="3" fill="none"/>
+    </g>
+    <path d="M196 450 L220 476 L244 450 L238 444 L220 462 L202 444 Z" fill="{sht}" stroke="#B9C6D6" stroke-width="1"/>
+    <path d="M211 466 L229 466 L226 480 L214 480 Z" fill="{tie}"/>
+    <path d="M214 480 L226 480 L234 600 L220 616 L206 600 Z" fill="{tie}"/>
+    {''.join(f'<path d="M{213 - (y-484)*0.06:.1f} {y} L{227 + (y-484)*0.06:.1f} {y}" stroke="#000000" stroke-width="1" opacity="0.18"/>' for y in range(488, 604, 6))}
+    <rect x="206" y="540" width="28" height="3.5" rx="1.5" fill="#C9CED6"/>
+    <path d="M176 446 L206 540 L186 640 L150 640 L148 560 L136 520 L160 508 L150 484 Z" fill="{o}"/>
+    <path d="M264 446 L234 540 L254 640 L290 640 L292 560 L304 520 L280 508 L290 484 Z" fill="{o}"/>
+    <path d="M176 446 L150 484 L160 508 L136 520 L196 600 M264 446 L290 484 L280 508 L304 520 L244 600" stroke="{sh}" stroke-width="3" fill="none" stroke-linejoin="round"/>
+    <path d="M150 484 L160 508 L136 520 Z M290 484 L280 508 L304 520 Z" fill="{sh}" opacity="0.6"/>
+    <circle cx="214" cy="612" r="4" fill="{sh}"/><circle cx="214" cy="636" r="4" fill="{sh}"/>
+    <path d="M300 556 L336 556" stroke="{sh}" stroke-width="2.5"/>
+    <path d="M304 556 L310 544 L316 552 L322 542 L328 556 Z" fill="{a}"/>
+    <g transform="translate(156 530)"><circle r="9" fill="#F4F1EA" stroke="{a}" stroke-width="1.6"/></g>
+    {_tallow_crest(156, 531, 0.48, flame=a, water="#2F6B78")}
+    <rect x="300" y="580" width="66" height="28" rx="4" fill="#FFFFFF" stroke="#9AA6B2" stroke-width="1"/>
+    <rect x="300" y="580" width="66" height="8" rx="4" fill="{a}"/>
+    <text x="333" y="599" font-family="Inter" font-weight="800" font-size="7" fill="#2B3440" text-anchor="middle">MR ADEYEMI</text>
+    <text x="333" y="605.5" font-family="Inter" font-weight="700" font-size="4.2" fill="#5A6472" text-anchor="middle" letter-spacing="0.4">HEADTEACHER</text>"""
+
+
+def _salt_pepper_crop(c):
+    h = c["hair"]; g = c["hair_grey"]
+    # close-cropped coily hair, gently receding at the temples, greying through and at the sides
+    base = (f'<path d="M132 268 C126 214 150 170 196 156 C212 152 228 152 244 156 C290 170 314 214 308 268 '
+            f'C304 250 298 236 288 226 C282 214 274 204 262 200 C246 196 232 200 220 200 C208 200 194 196 178 200 C166 204 158 214 152 226 C142 236 136 250 132 268 Z" fill="{h}"/>')
+    sides = (f'<path d="M132 268 C131 280 132 290 134 298 L139 297 C138 286 138 276 140 262 Z" fill="{g}" opacity="0.75"/>'
+             f'<path d="M308 268 C309 280 308 290 306 298 L301 297 C302 286 302 276 300 262 Z" fill="{g}" opacity="0.75"/>')
+    flecks = ''
+    for i in range(70):
+        x = 146 + (i * 37) % 150; y = 164 + (i * 23) % 52
+        # keep flecks inside the hair shape (above the hairline curve)
+        lim = 200 + abs(x - 220) * 0.28 if abs(x - 220) < 60 else 214 + (abs(x - 220) - 60) * 0.5
+        if y > lim - 4: continue
+        if abs(x - 220) > 76 and y < 190: continue
+        col = g if i % 3 else c["hair_light"]
+        flecks += f'<circle cx="{x}" cy="{y}" r="{1.6 + (i % 3) * 0.4:.1f}" fill="{col}" opacity="0.85"/>'
+    clip = ('<defs><clipPath id="sppC"><path d="M132 268 C126 214 150 170 196 156 C212 152 228 152 244 156 C290 170 314 214 308 268 '
+            'C304 250 298 236 288 226 C282 214 274 204 262 200 C246 196 232 200 220 200 C208 200 194 196 178 200 C166 204 158 214 152 226 C142 236 136 250 132 268 Z"/></clipPath></defs>')
+    return base + sides + clip + f'<g clip-path="url(#sppC)">{flecks}</g>'
 
 
 class Presenter:

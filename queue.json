@@ -2250,9 +2250,23 @@
     {
       "slug": "school-leaders",
       "title": "AI for Headteachers and School Leaders in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Policy drafting, letters home, governor reports, timetabling and planning admin only. Safeguarding and staffing decisions stay with people; no pupil or staff personal data in unapproved tools; follow official education guidance.",
-      "claimed_at": "2026-12-08T18:20:13Z"
+      "claimed_at": "2026-12-08T18:20:13Z",
+      "episode_module": "school_leaders",
+      "file": "videos/AI-for-Headteachers-and-School-Leaders-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:32 Our own AI policy",
+        "1:18 The homework policy",
+        "1:59 Letter home: snow day",
+        "2:44 Report to governors",
+        "3:22 The timetable puzzle",
+        "4:00 The improvement plan",
+        "4:39 Never on AI's desk",
+        "5:34 Three rules",
+        "6:13 Sign off one paper"
+      ]
     },
     {
       "slug": "remote-work",
