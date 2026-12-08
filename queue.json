@@ -2234,8 +2234,9 @@
     {
       "slug": "physiotherapists",
       "title": "AI for Physiotherapists in 2026",
-      "status": "todo",
-      "note": "Admin, letters, exercise-sheet formatting, CPD and patient-information drafts only. No clinical advice or diagnosis; no patient data in unapproved tools; professional body and employer policy first."
+      "status": "in_progress",
+      "note": "Admin, letters, exercise-sheet formatting, CPD and patient-information drafts only. No clinical advice or diagnosis; no patient data in unapproved tools; professional body and employer policy first.",
+      "claimed_at": "2026-12-08T16:35:00Z"
     },
     {
       "slug": "tour-guides",
