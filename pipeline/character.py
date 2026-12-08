@@ -243,7 +243,10 @@ CARE_WORKER = dict(skin="#A86B45", skin_shade="#8E5636", hair="#1B1413", hair_li
     outfit="#2E8C8A", outfit_shade="#236E6C", accent="#E9A23B", gilet="#26324A", gilet_shade="#1B2438", fern="#4E8B5A",
     wall_top="#DCE6D8", wall_bot="#B4C6B0", room="care_round_office", outfit_style="care_tunic_gilet", hair_style="side_plait",
     glasses=True, earrings_stud="#E9C46A")
-PRESENTERS = {"care_worker": CARE_WORKER, "fashion_designer": FASHION_DESIGNER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
+FIREFIGHTER = dict(skin="#7A4B32", skin_shade="#633A25", hair="#16110F", hair_light="#3A2E2A", outfit="#1F2B45", outfit_shade="#151E33",
+    accent="#D8432F", tee="#F2F0EA", flame="#F29A2E", wall_top="#EDE6DA", wall_bot="#C9BBA6", room="fire_station_mess",
+    outfit_style="station_fleece", hair_style="buzz_lineup", glasses=False, stubble=True, mustache=True)
+PRESENTERS = {"firefighter": FIREFIGHTER, "care_worker": CARE_WORKER, "fashion_designer": FASHION_DESIGNER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
 
 def _svg(body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW*2}" height="{PH*2}" viewBox="0 0 {PW} {PH}">{body}</svg>'
@@ -280,6 +283,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
 def backdrop(c):
     if c["room"] == "design_atelier":
         return _design_atelier(c)
+    if c["room"] == "fire_station_mess":
+        return _fire_station_mess(c)
     if c["room"] == "care_round_office":
         return _care_round_office(c)
     if c["room"] == "layover_room":
@@ -2863,6 +2868,8 @@ def backdrop(c):
 def body(c):
     if c["outfit_style"] == "indigo_smock":
         return _indigo_smock(c)
+    if c["outfit_style"] == "station_fleece":
+        return _station_fleece(c)
     if c["outfit_style"] == "care_tunic_gilet":
         return _care_tunic_gilet(c)
     if c["outfit_style"] == "crew_jacket_scarf":
@@ -4167,7 +4174,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "braided_top_bun":
+    if c["hair_style"] == "buzz_lineup":
+        hair = _buzz_lineup(c)
+    elif c["hair_style"] == "braided_top_bun":
         hair = _braided_top_bun(c)
     elif c["hair_style"] == "side_plait":
         hair = _side_plait(c)
@@ -7064,6 +7073,124 @@ def _side_plait(c):
               f'<path d="M312 {ty+9} Q314 {ty+26} 320 {ty+30} Q326 {ty+26} 328 {ty+9} Z" fill="{h}"/>'
               f'<path d="M318 {ty+12} L319 {ty+26}" stroke="{hl}" stroke-width="1.5" opacity="0.6"/>')
     return top + plait
+
+
+def _flame(x, y, k=1.0, col="#F29A2E", core="#F7D154"):
+    """Small stylised flame icon, base centred at x, y."""
+    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M0 0 C-12 0 -14 -12 -8 -20 C-6 -14 -2 -14 -2 -18 C-2 -26 4 -30 2 -38 C12 -30 14 -18 10 -10 C12 -12 13 -14 13 -16 C18 -8 12 0 0 0 Z" fill="{col}"/>'
+            f'<path d="M0 0 C-6 0 -7 -6 -3 -11 C-2 -8 1 -8 1 -11 C6 -7 6 0 0 0 Z" fill="{core}"/></g>')
+
+
+def _fire_station_mess(c):
+    a = c["accent"]; o = c["outfit"]; fl = c["flame"]
+    glow = '<circle cx="220" cy="250" r="180" fill="#FFFFFF" opacity="0.16"/>'
+    # internal window onto the appliance bay: an unbranded red fire engine in front of a roller door (top left)
+    win = ('<rect x="6" y="20" width="150" height="150" rx="4" fill="#FFFFFF"/>'
+           '<defs><clipPath id="fsW"><rect x="12" y="26" width="138" height="138" rx="2"/></clipPath></defs>'
+           '<g clip-path="url(#fsW)"><rect x="12" y="26" width="138" height="138" fill="#C9CFD6"/>'
+           + ''.join(f'<path d="M12 {y} L150 {y}" stroke="#AEB6C0" stroke-width="2"/>' for y in range(32, 120, 7)) +
+           '<rect x="12" y="120" width="138" height="44" fill="#8E949C"/><path d="M12 150 L150 150" stroke="#F2C94C" stroke-width="3" stroke-dasharray="10 8"/>'
+           # engine: body, cab on the right, ladder on the roof, lockers, wheels
+           f'<rect x="18" y="84" width="96" height="50" rx="3" fill="{a}"/>'
+           f'<path d="M114 134 L114 90 Q114 84 120 84 L136 84 Q146 86 148 100 L150 134 Z" fill="{a}"/>'
+           '<path d="M122 90 L138 90 Q143 92 144 104 L122 104 Z" fill="#D8ECF4"/>'
+           '<rect x="18" y="120" width="132" height="5" fill="#F2F0EA"/>'
+           + ''.join(f'<rect x="{x}" y="92" width="20" height="24" rx="2" fill="#B8352A"/><path d="M{x+3} {96+i%2} L{x+17} {96+i%2}" stroke="#E9E4DA" stroke-width="1" opacity="0.6"/>' for i, x in enumerate((24, 47, 70, 93 - 1)) if x < 110) +
+           '<rect x="20" y="74" width="92" height="6" rx="2" fill="#C9CED4"/>'
+           + ''.join(f'<path d="M{x} 74 L{x} 80" stroke="#8E949C" stroke-width="1.5"/>' for x in range(26, 112, 9)) +
+           '<rect x="118" y="78" width="22" height="6" rx="2" fill="#3B6FD9"/>'
+           '<circle cx="40" cy="136" r="9" fill="#2B2F36"/><circle cx="40" cy="136" r="3.5" fill="#9AA0A8"/>'
+           '<circle cx="128" cy="136" r="9" fill="#2B2F36"/><circle cx="128" cy="136" r="3.5" fill="#9AA0A8"/></g>'
+           '<rect x="0" y="166" width="162" height="8" rx="2" fill="#B9AC96"/>')
+    # station sign above the head, kept high and small
+    sign = (f'<rect x="170" y="22" width="132" height="26" rx="5" fill="{a}"/>' + _flame(186, 44, 0.5, fl, "#F7D154") +
+            '<text x="244" y="39" font-family="Inter" font-weight="800" font-size="8" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.2">FALLOWMERE</text>'
+            '<text x="236" y="58" font-family="Inter" font-weight="700" font-size="6" fill="#4A3F36" text-anchor="middle" letter-spacing="1.5">FIRE STATION · BLUE WATCH</text>')
+    # watch board for the day shift (top right): the episode's slots, three done
+    board = ('<rect x="316" y="22" width="118" height="140" rx="4" fill="#FFFFFF" stroke="#A9B2B8" stroke-width="3"/>'
+             '<rect x="316" y="22" width="118" height="16" rx="4" fill="#2F5DA8"/>'
+             '<text x="375" y="33.5" font-family="Inter" font-weight="800" font-size="7" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">BLUE WATCH · DAY</text>')
+    for i, (t, done) in enumerate((("ROLL CALL", True), ("DRILL YARD", True), ("MESS ROOM", True), ("SCHOOL VISIT", False), ("LEAFLETS", False), ("OFFICE", False), ("NIGHT WATCH", False))):
+        y = 54 + i * 14.5
+        board += (f'<circle cx="331" cy="{y-2.5}" r="5" fill="{o if done else "#FFFFFF"}" stroke="{o}" stroke-width="1.5"/>'
+                  f'<text x="331" y="{y}" font-family="Inter" font-weight="800" font-size="5.4" fill="{"#FFFFFF" if done else o}" text-anchor="middle">{i+1}</text>'
+                  f'<text x="341" y="{y}" font-family="Inter" font-weight="700" font-size="6.3" fill="#2B3440">{t}</text>')
+        if done:
+            board += f'<path d="M412 {y-4} L415 {y-1} L421 {y-8}" stroke="#3E8E6E" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+    # cork board under the watch board: AI rules notes
+    notice = ('<rect x="344" y="170" width="90" height="70" rx="3" fill="#C99C6B"/><rect x="349" y="175" width="80" height="60" fill="#D9B48A"/>'
+              '<rect x="354" y="179" width="70" height="30" fill="#FFF3B0" transform="rotate(-2 389 194)"/>'
+              '<text x="389" y="189" font-family="Inter" font-weight="800" font-size="5.2" fill="#2B3440" text-anchor="middle" transform="rotate(-2 389 194)">AI = ADMIN</text>'
+              '<text x="389" y="197.5" font-family="Inter" font-weight="800" font-size="5.2" fill="#2B3440" text-anchor="middle" transform="rotate(-2 389 194)">&amp; STUDY</text>'
+              f'<text x="389" y="205.5" font-family="Inter" font-weight="800" font-size="4.6" fill="{a}" text-anchor="middle" transform="rotate(-2 389 194)">NEVER INCIDENTS</text>'
+              '<rect x="360" y="212" width="56" height="19" fill="#CDE8F5" transform="rotate(3 388 221)"/>'
+              '<text x="388" y="220" font-family="Inter" font-weight="800" font-size="4.6" fill="#2B3440" text-anchor="middle" transform="rotate(3 388 221)">NO INCIDENT</text>'
+              '<text x="388" y="227.5" font-family="Inter" font-weight="800" font-size="4.6" fill="#2B3440" text-anchor="middle" transform="rotate(3 388 221)">DATA IN CHATBOTS</text>'
+              f'<circle cx="389" cy="179" r="2.5" fill="{a}"/><circle cx="388" cy="212" r="2.2" fill="#2F5DA8"/>')
+    # school-visit poster on the left wall under the window
+    poster = ('<rect x="14" y="180" width="84" height="54" rx="3" fill="#FFFFFF" stroke="#C9BBA6" stroke-width="2"/>'
+              '<circle cx="34" cy="202" r="12" fill="#EDEFF2" stroke="#9AA3AE" stroke-width="2"/><circle cx="34" cy="202" r="4" fill="#D8432F"/>'
+              '<text x="70" y="196" font-family="Inter" font-weight="800" font-size="6" fill="#2B3440" text-anchor="middle">TEST</text>'
+              '<text x="70" y="204" font-family="Inter" font-weight="800" font-size="6" fill="#2B3440" text-anchor="middle">YOUR</text>'
+              f'<text x="70" y="212" font-family="Inter" font-weight="800" font-size="6" fill="{a}" text-anchor="middle">ALARM</text>'
+              '<text x="56" y="227" font-family="Inter" font-weight="700" font-size="4.6" fill="#5A6472" text-anchor="middle" letter-spacing="0.6">SCHOOL VISIT · YEAR 2</text>')
+    desk = ('<path d="M-10 282 L450 282 L450 640 L-10 640 Z" fill="#CFC3AE"/>'
+            '<rect x="-10" y="276" width="460" height="10" fill="#B3A68F"/>')
+    # on the desk: a generic white helmet (left), study notebook, mug and phone (right)
+    stuff = ('<path d="M22 276 C22 250 44 240 62 240 C80 240 102 250 102 276 Z" fill="#F4F2EC"/>'
+             '<path d="M14 276 Q62 270 110 276 L110 282 Q62 276 14 282 Z" fill="#E2DED4"/>'
+             '<path d="M62 242 L62 272" stroke="#D9D4C8" stroke-width="4"/>'
+             '<path d="M32 262 Q62 254 92 262" stroke="#C9CED4" stroke-width="4" fill="none"/>'
+             f'<path d="M32 262 Q62 254 92 262" stroke="{c["flame"]}" stroke-width="1.6" fill="none" opacity="0.9"/>'
+             '<g transform="rotate(6 172 266)"><rect x="140" y="250" width="56" height="34" rx="3" fill="#2F5DA8"/>'
+             '<text x="168" y="262" font-family="Inter" font-weight="800" font-size="5" fill="#FFFFFF" text-anchor="middle">PROMOTION</text>'
+             '<text x="168" y="270" font-family="Inter" font-weight="800" font-size="5" fill="#FFFFFF" text-anchor="middle">STUDY</text>'
+             '<text x="168" y="278" font-family="Inter" font-weight="700" font-size="4.2" fill="#CDE8F5" text-anchor="middle">MY NOTES</text></g>'
+             f'<rect x="352" y="250" width="26" height="30" rx="4" fill="{a}"/><path d="M378 256 Q390 258 388 268 Q386 276 378 274" stroke="{a}" stroke-width="4" fill="none"/>'
+             + _flame(365, 274, 0.3, "#FFFFFF", "#FFFFFF") +
+             '<path d="M358 244 Q360 236 356 230 M368 244 Q370 236 366 230" stroke="#FFFFFF" stroke-width="2" fill="none" opacity="0.7" stroke-linecap="round"/>'
+             '<rect x="398" y="256" width="20" height="34" rx="4" fill="#2B3440" transform="rotate(12 408 273)"/>'
+             '<rect x="401" y="260" width="14" height="24" rx="2" fill="#B9DCEB" transform="rotate(12 408 273)"/>')
+    return f"""<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/><stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient></defs>
+        <rect width="{PW}" height="{PH}" fill="url(#w)"/><rect x="0" y="262" width="{PW}" height="8" fill="{a}" opacity="0.55"/>{glow}{win}{sign}{board}{notice}{poster}{desk}{stuff}"""
+
+
+def _station_fleece(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; a = c["accent"]; t = c["tee"]; fl = c["flame"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    return f"""
+    <defs><clipPath id="sfT"><path d="{torso}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <g clip-path="url(#sfT)">
+      <path d="M40 520 Q110 478 172 470 M400 520 Q330 478 268 470" stroke="{a}" stroke-width="5" fill="none" opacity="0.9"/>
+      <path d="M60 600 L60 640 M380 600 L380 640" stroke="{sh}" stroke-width="3"/>
+      <path d="M100 530 Q104 600 100 640 M340 530 Q336 600 340 640" stroke="{sh}" stroke-width="3" fill="none" opacity="0.7"/>
+    </g>
+    <path d="M190 446 L220 486 L250 446 Z" fill="{t}"/>
+    <path d="M168 446 Q178 432 200 440 L220 488 L240 440 Q262 432 272 446 L262 470 L240 456 L220 500 L200 456 L178 470 Z" fill="{sh}"/>
+    <path d="M220 488 L220 560" stroke="#C9CED4" stroke-width="3"/>
+    <rect x="216" y="552" width="8" height="16" rx="2" fill="#C9CED4"/>
+    <rect x="98" y="500" width="70" height="24" rx="4" fill="{a}"/>
+    <text x="133" y="516.5" font-family="Inter" font-weight="800" font-size="11" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">RHYS</text>
+    <path d="M296 494 L338 494 L338 522 Q338 540 317 548 Q296 540 296 522 Z" fill="{sh}" stroke="#C9CED4" stroke-width="2"/>
+    {_flame(317, 536, 0.5, fl, "#F7D154")}
+    <text x="317" y="505" font-family="Inter" font-weight="800" font-size="4.3" fill="#E9E4DA" text-anchor="middle" letter-spacing="0.3">FALLOWMERE</text>
+    <rect x="60" y="560" width="30" height="40" rx="4" fill="{sh}" transform="rotate(-10 75 580)"/>
+    <rect x="68" y="546" width="5" height="20" rx="2" fill="#F2F0EA" transform="rotate(-10 75 580)"/>
+    <rect x="77" y="550" width="5" height="16" rx="2" fill="{fl}" transform="rotate(-10 75 580)"/>"""
+
+
+def _buzz_lineup(c):
+    h = c["hair"]; hl = c["hair_light"]
+    # very short buzz with a crisp line-up at the forehead and temples, a faded lower edge and a shaved side-part line
+    top = (f'<path d="M126 282 C112 196 164 152 222 150 C282 152 332 196 314 282 C312 262 306 246 298 236 L294 220 '
+           f'C288 210 276 204 262 202 L178 202 C164 204 152 210 146 220 L142 236 C134 246 128 262 126 282 Z" fill="{h}"/>'
+           f'<path d="M126 282 C124 262 126 246 132 232 L142 236 C134 250 130 266 130 284 Z M314 282 C316 262 314 246 308 232 L298 236 C306 250 310 266 310 284 Z" fill="{hl}" opacity="0.7"/>'
+           f'<path d="M168 168 Q176 184 180 200" stroke="{c["skin_shade"]}" stroke-width="2.5" fill="none" opacity="0.9" stroke-linecap="round"/>'
+           + ''.join(f'<circle cx="{x}" cy="{y}" r="1.4" fill="{hl}" opacity="0.8"/>' for x, y in ((196, 170), (214, 164), (232, 166), (250, 172), (268, 180), (206, 186), (226, 182), (246, 188), (186, 180), (280, 192)))
+           + f'<path d="M200 160 C214 156 236 156 252 162" stroke="#FFFFFF" stroke-width="3" fill="none" opacity="0.12" stroke-linecap="round"/>')
+    return top
 
 class Presenter:
     def __init__(self, cfg=STUDENT):

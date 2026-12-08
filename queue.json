@@ -2153,9 +2153,10 @@
     {
       "slug": "firefighters",
       "title": "AI for Firefighters in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Study, training admin, community fire-safety talks, station admin and reports only. Never operational or incident decisions; follow service procedures and official guidance; no confidential incident data in unapproved tools.",
-      "claimed_at": "2026-12-08T12:19:53Z"
+      "claimed_at": "2026-12-08T12:19:53Z",
+      "file": "videos/AI-for-Firefighters-in-2026.mp4"
     },
     {
       "slug": "property-managers",
