@@ -235,11 +235,19 @@ CABIN_CREW = dict(skin="#C68E64", skin_shade="#AB744C", hair="#2A1712", hair_lig
     outfit="#1E5E6E", outfit_shade="#164854", accent="#F07A5A", blouse="#F7F5F0", gold="#D9B45A",
     wall_top="#F1E6D6", wall_bot="#DCCAB2", room="layover_room", outfit_style="crew_jacket_scarf", hair_style="side_part_bun",
     glasses=False, earrings_stud="#F7F5F0")
+<<<<<<< Updated upstream
 FASHION_DESIGNER = dict(skin="#6E4530", skin_shade="#5A3624", hair="#16100D", hair_light="#4A3428", hair_dark="#0C0807",
     outfit="#2E4A7A", outfit_shade="#22385E", accent="#EE7A5C", teal="#2A9D8F", tee="#F4EFE6",
     wall_top="#EDE3D3", wall_bot="#D6C6AC", room="design_atelier", outfit_style="indigo_smock", hair_style="braided_top_bun",
     glasses=False, earrings="#D9B45A")
 PRESENTERS = {"fashion_designer": FASHION_DESIGNER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
+=======
+CARE_WORKER = dict(skin="#A86B45", skin_shade="#8E5636", hair="#1B1413", hair_light="#3E2E29", grey="#C9C4C0",
+    outfit="#2E8C8A", outfit_shade="#236E6C", accent="#E9A23B", gilet="#26324A", gilet_shade="#1B2438", fern="#4E8B5A",
+    wall_top="#DCE6D8", wall_bot="#B4C6B0", room="care_round_office", outfit_style="care_tunic_gilet", hair_style="side_plait",
+    glasses=True, earrings_stud="#E9C46A")
+PRESENTERS = {"care_worker": CARE_WORKER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
+>>>>>>> Stashed changes
 
 def _svg(body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW*2}" height="{PH*2}" viewBox="0 0 {PW} {PH}">{body}</svg>'
@@ -274,8 +282,13 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+<<<<<<< Updated upstream
     if c["room"] == "design_atelier":
         return _design_atelier(c)
+=======
+    if c["room"] == "care_round_office":
+        return _care_round_office(c)
+>>>>>>> Stashed changes
     if c["room"] == "layover_room":
         return _layover_room(c)
     if c["room"] == "crossroads_studio":
@@ -2855,8 +2868,13 @@ def backdrop(c):
     return b
 
 def body(c):
+<<<<<<< Updated upstream
     if c["outfit_style"] == "indigo_smock":
         return _indigo_smock(c)
+=======
+    if c["outfit_style"] == "care_tunic_gilet":
+        return _care_tunic_gilet(c)
+>>>>>>> Stashed changes
     if c["outfit_style"] == "crew_jacket_scarf":
         return _crew_jacket_scarf(c)
     if c["outfit_style"] == "utility_overshirt":
@@ -4159,8 +4177,13 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
+<<<<<<< Updated upstream
     if c["hair_style"] == "braided_top_bun":
         hair = _braided_top_bun(c)
+=======
+    if c["hair_style"] == "side_plait":
+        hair = _side_plait(c)
+>>>>>>> Stashed changes
     elif c["hair_style"] == "side_part_bun":
         hair = _side_part_bun(c)
     elif c["hair_style"] == "blunt_bangs_waves":
@@ -6782,6 +6805,7 @@ def _side_part_bun_back(c):
             f'<path d="M318 350 Q326 370 320 392" stroke="{a}" stroke-width="6" fill="none" stroke-linecap="round"/>')
 
 
+<<<<<<< Updated upstream
 def _wave(x, y, w, col, sw=2.4):
     return f'<path d="M{x} {y} q{w/4} -{w/8} {w/2} 0 t{w/2} 0" stroke="{col}" stroke-width="{sw}" fill="none" stroke-linecap="round"/>'
 
@@ -6926,6 +6950,136 @@ def _braided_top_bun_back(c):
         out += f'<path d="M{x0 + sgn*20} 444 l0 14" stroke="{c["accent"]}" stroke-width="5" stroke-linecap="round"/>'
     return out
 
+=======
+def _fern(x, y, k=1.0, col="#4E8B5A"):
+    # a small fern frond: curved stem with paired leaflets shrinking to the tip
+    s = f'<g transform="translate({x} {y}) scale({k})"><path d="M0 0 Q4 -16 0 -34 Q-3 -40 2 -44" stroke="{col}" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    for i in range(6):
+        yy = -5 - i * 6.2; L = 10 - i * 1.3
+        s += (f'<ellipse cx="{-L/2-0.5:.1f}" cy="{yy:.1f}" rx="{L/2:.1f}" ry="2.2" fill="{col}" transform="rotate(-24 0 {yy:.1f})"/>'
+              f'<ellipse cx="{L/2+1.5:.1f}" cy="{yy:.1f}" rx="{L/2:.1f}" ry="2.2" fill="{col}" transform="rotate(24 0 {yy:.1f})"/>')
+    return s + '</g>'
+
+
+def _care_round_office(c):
+    a = c["accent"]; o = c["outfit"]; f = c["fern"]
+    glow = '<circle cx="220" cy="250" r="180" fill="#FFFFFF" opacity="0.16"/>'
+    # window onto a made-up terraced street with a small fern-green hatchback (top left)
+    win = ('<rect x="6" y="20" width="150" height="150" rx="4" fill="#FFFFFF"/>'
+           '<defs><clipPath id="crW"><rect x="12" y="26" width="138" height="138" rx="2"/></clipPath></defs>'
+           '<g clip-path="url(#crW)"><rect x="12" y="26" width="138" height="138" fill="#B9DCEB"/>'
+           '<ellipse cx="54" cy="46" rx="22" ry="7" fill="#FFFFFF" opacity="0.8"/>')
+    for i, col in enumerate(("#C8735A", "#D99A6C", "#B9644E", "#D08A62")):
+        x = 6 + i * 38
+        win += (f'<rect x="{x}" y="64" width="38" height="70" fill="{col}"/><path d="M{x} 64 L{x+19} 52 L{x+38} 64 Z" fill="#5E5A66"/>'
+                f'<rect x="{x+6}" y="74" width="10" height="12" fill="#EAF4F8"/><rect x="{x+22}" y="74" width="10" height="12" fill="#EAF4F8"/>'
+                f'<rect x="{x+14}" y="106" width="10" height="28" fill="#3E4A5C"/>')
+    win += ('<rect x="12" y="134" width="138" height="30" fill="#9AA3AE"/><rect x="12" y="134" width="138" height="5" fill="#C9CED4"/>'
+            f'<path d="M58 152 L62 140 Q66 136 76 136 L96 136 Q104 136 108 144 L114 146 Q118 148 118 152 Z" fill="{f}"/>'
+            '<rect x="68" y="139" width="12" height="7" rx="1" fill="#DDEFF7"/><rect x="83" y="139" width="12" height="7" rx="1" fill="#DDEFF7"/>'
+            '<circle cx="70" cy="153" r="5" fill="#2B3440"/><circle cx="106" cy="153" r="5" fill="#2B3440"/>'
+            '<path d="M134 164 L134 98" stroke="#2B3440" stroke-width="2.5"/><rect x="128" y="92" width="12" height="7" rx="2" fill="#2B3440"/></g>'
+            '<path d="M81 26 L81 164" stroke="#FFFFFF" stroke-width="4"/>'
+            '<rect x="0" y="166" width="162" height="8" rx="2" fill="#C9C1B0"/>')
+    # provider sign above the head, kept high and small
+    sign = (f'<rect x="170" y="22" width="132" height="26" rx="5" fill="{f}"/>' + _fern(186, 44, 0.48, "#FFFFFF") +
+            '<text x="242" y="39" font-family="Inter" font-weight="800" font-size="8.4" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.2">QUILLFERN</text>'
+            '<text x="242" y="58" font-family="Inter" font-weight="700" font-size="6" fill="#3E4A40" text-anchor="middle" letter-spacing="1.5">HOME CARE · THE OFFICE</text>')
+    # TODAY'S ROUND whiteboard (top right)
+    board = ('<rect x="316" y="22" width="118" height="140" rx="4" fill="#FFFFFF" stroke="#A9B2B8" stroke-width="3"/>'
+             f'<text x="375" y="40" font-family="Inter" font-weight="800" font-size="7.4" fill="{o}" text-anchor="middle" letter-spacing="1">TODAY\'S ROUND</text>'
+             f'<path d="M330 46 L420 46" stroke="{a}" stroke-width="2"/>')
+    for i, (t, done) in enumerate((("OFFICE", True), ("ROTA", True), ("HANDOVER", True), ("THE HOUSE", False), ("WORDS", False), ("CAR PARK", False), ("KITCHEN", False))):
+        y = 58 + i * 14.5
+        board += (f'<circle cx="332" cy="{y-2.5}" r="5" fill="{o if done else "#FFFFFF"}" stroke="{o}" stroke-width="1.5"/>'
+                  f'<text x="332" y="{y}" font-family="Inter" font-weight="800" font-size="5.4" fill="{"#FFFFFF" if done else o}" text-anchor="middle">{i+1}</text>'
+                  f'<text x="342" y="{y}" font-family="Inter" font-weight="700" font-size="6.4" fill="#2B3440">{t}</text>')
+        if done:
+            board += f'<path d="M410 {y-4} L413 {y-1} L419 {y-8}" stroke="#3E8E6E" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+    board += '<path d="M330 158 Q372 146 404 156" stroke="#5B6FB8" stroke-width="1.4" fill="none"/>'
+    # noticeboard on the right (below whiteboard): safeguarding and AI policy notes, kept above the mug
+    notice = ('<rect x="344" y="170" width="90" height="70" rx="3" fill="#C99C6B"/><rect x="349" y="175" width="80" height="60" fill="#D9B48A"/>'
+              f'<rect x="354" y="179" width="70" height="30" fill="#FFFFFF" transform="rotate(-2 389 194)"/>'
+              f'<rect x="354" y="179" width="70" height="8" fill="{a}" transform="rotate(-2 389 194)"/>'
+              '<text x="389" y="185.6" font-family="Inter" font-weight="800" font-size="5" fill="#2B3440" text-anchor="middle" transform="rotate(-2 389 194)">SAFEGUARDING</text>'
+              '<text x="389" y="196" font-family="Inter" font-weight="700" font-size="4.8" fill="#2B3440" text-anchor="middle" transform="rotate(-2 389 194)">A WORRY?</text>'
+              '<text x="389" y="204.5" font-family="Inter" font-weight="800" font-size="4.8" fill="#B23A3A" text-anchor="middle" transform="rotate(-2 389 194)">TELL THE LEAD</text>'
+              '<rect x="362" y="212" width="52" height="19" fill="#CDE8F5" transform="rotate(3 388 221)"/>'
+              '<text x="388" y="220" font-family="Inter" font-weight="800" font-size="4.8" fill="#2B3440" text-anchor="middle" transform="rotate(3 388 221)">AI POLICY</text>'
+              '<text x="388" y="227.5" font-family="Inter" font-weight="700" font-size="4.4" fill="#2B3440" text-anchor="middle" transform="rotate(3 388 221)">ASK NIA</text>'
+              f'<circle cx="389" cy="179" r="2.5" fill="#B23A3A"/><circle cx="388" cy="212" r="2.2" fill="{o}"/>')
+    # desk
+    desk = ('<path d="M-10 282 L450 282 L450 640 L-10 640 Z" fill="#D8CCB8"/>'
+            '<rect x="-10" y="276" width="460" height="10" fill="#B9AC96"/>')
+    # on desk: handover book, tea mug, car keys with a fern keyring, phone
+    stuff = ('<g transform="rotate(-5 78 262)"><rect x="22" y="242" width="104" height="46" rx="3" fill="#FFFFFF" stroke="#B9AC96" stroke-width="1.5"/>'
+             f'<rect x="22" y="242" width="104" height="10" rx="3" fill="{f}"/>'
+             '<text x="74" y="250" font-family="Inter" font-weight="800" font-size="5.2" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.8">HANDOVER</text>'
+             + ''.join(f'<rect x="30" y="{258+i*7}" width="{78-i*12}" height="3" rx="1.5" fill="#9AA6B2"/>' for i in range(3)) +
+             f'<text x="120" y="284" font-family="Inter" font-weight="800" font-size="4.6" fill="{o}" text-anchor="end">CHECK · APPROVE</text></g>'
+             f'<rect x="352" y="250" width="26" height="30" rx="4" fill="{o}"/><path d="M378 256 Q390 258 388 268 Q386 276 378 274" stroke="{o}" stroke-width="4" fill="none"/>'
+             '<path d="M358 244 Q360 236 356 230 M368 244 Q370 236 366 230" stroke="#FFFFFF" stroke-width="2" fill="none" opacity="0.7" stroke-linecap="round"/>'
+             '<circle cx="150" cy="276" r="7" fill="none" stroke="#8A8F96" stroke-width="2"/><path d="M155 280 L170 290 L168 293 L163 290 L161 293 L153 284" fill="#B8BEC6"/>'
+             + _fern(142, 290, 0.38, f) +
+             '<rect x="398" y="256" width="20" height="34" rx="4" fill="#2B3440" transform="rotate(12 408 273)"/>'
+             '<rect x="401" y="260" width="14" height="24" rx="2" fill="#B9DCEB" transform="rotate(12 408 273)"/>')
+    return f"""<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/><stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient></defs>
+        <rect width="{PW}" height="{PH}" fill="url(#w)"/>{glow}{win}{sign}{board}{notice}{desk}{stuff}"""
+
+
+def _care_tunic_gilet(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; gi = c["gilet"]; gs = c["gilet_shade"]; a = c["accent"]; f = c["fern"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    return f"""
+    <defs><clipPath id="ctT"><path d="{torso}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <path d="M186 448 L220 500 L254 448 Z" fill="{c["skin_shade"]}"/>
+    <path d="M182 446 L220 504 L258 446" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linejoin="round"/>
+    <path d="M220 504 L220 640" stroke="{sh}" stroke-width="2.5"/>
+    <g clip-path="url(#ctT)">
+      <path d="M20 640 L20 520 C40 480 100 456 162 446 L184 476 L188 640 Z" fill="{gi}"/>
+      <path d="M420 640 L420 520 C400 480 340 456 278 446 L256 476 L252 640 Z" fill="{gi}"/>
+      <path d="M162 446 L184 476 L188 640" stroke="{gs}" stroke-width="4" fill="none"/>
+      <path d="M278 446 L256 476 L252 640" stroke="{gs}" stroke-width="4" fill="none"/>
+      <path d="M190 480 L190 640 M250 480 L250 640" stroke="#8A93A6" stroke-width="2" stroke-dasharray="2 3"/>
+      <path d="M40 560 Q100 548 172 560 M268 560 Q340 548 400 560" stroke="{gs}" stroke-width="2.5" fill="none" opacity="0.8"/>
+    </g>
+    <path d="M162 446 Q170 440 184 444 L188 456 Z M278 446 Q270 440 256 444 L252 456 Z" fill="{gs}"/>
+    <path d="M104 470 L150 590" stroke="{a}" stroke-width="6" stroke-linecap="round"/>
+    <rect x="118" y="566" width="62" height="40" rx="4" fill="#FFFFFF" transform="rotate(-6 149 586)"/>
+    <g transform="rotate(-6 149 586)">
+      <rect x="118" y="566" width="62" height="11" rx="4" fill="{f}"/><rect x="118" y="572" width="62" height="5" fill="{f}"/>
+      <text x="149" y="574.5" font-family="Inter" font-weight="800" font-size="6" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">QUILLFERN</text>
+      <text x="149" y="589" font-family="Inter" font-weight="800" font-size="9" fill="#2B3440" text-anchor="middle" letter-spacing="1">BEA</text>
+      <text x="149" y="599" font-family="Inter" font-weight="700" font-size="4.8" fill="#5A6472" text-anchor="middle" letter-spacing="0.6">CARE &amp; SUPPORT</text>
+    </g>
+    <rect x="344" y="540" width="46" height="34" rx="4" fill="{gs}"/>
+    <rect x="356" y="524" width="6" height="24" rx="2" fill="{a}"/><rect x="367" y="528" width="5" height="20" rx="2" fill="#FFFFFF"/>
+    {_fern(372, 520, 0.5, f)}"""
+
+
+def _side_plait(c):
+    h = c["hair"]; hl = c["hair_light"]; g = c["grey"]; a = c["accent"]
+    # centre-parted hair drawn smoothly back, a silver streak from the parting, one plait over the right shoulder
+    top = (f'<path d="M124 302 C110 200 160 140 220 138 C280 140 330 200 316 302 C312 262 300 230 278 210 '
+           f'C260 198 238 190 220 186 C202 190 180 198 162 210 C140 230 128 262 124 302 Z" fill="{h}"/>'
+           f'<path d="M220 140 L220 186" stroke="{c["skin_shade"]}" stroke-width="2" opacity="0.8"/>'
+           f'<path d="M224 144 C250 150 284 176 304 232 C310 250 314 272 315 296" stroke="{g}" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.95"/>'
+           f'<path d="M214 146 C186 154 158 180 142 222" stroke="{hl}" stroke-width="4" fill="none" opacity="0.6" stroke-linecap="round"/>'
+           f'<path d="M226 190 C252 198 278 212 294 232" stroke="{hl}" stroke-width="2.5" fill="none" opacity="0.5" stroke-linecap="round"/>')
+    plait = f'<path d="M300 290 Q322 300 324 336" stroke="{h}" stroke-width="22" fill="none" stroke-linecap="round"/>'
+    for i in range(8):
+        y = 340 + i * 21; x = 326 + (5 if i % 2 else -5) - i * 0.6; w = 17 - i * 0.8
+        rot = -28 if i % 2 else 28
+        plait += (f'<ellipse cx="{x:.1f}" cy="{y}" rx="{w:.1f}" ry="14" fill="{h}" transform="rotate({rot} {x:.1f} {y})"/>'
+                  f'<path d="M{x-w*0.6:.1f} {y-4} Q{x:.1f} {y+3} {x+w*0.6:.1f} {y-4}" stroke="{hl}" stroke-width="2.2" fill="none" opacity="0.6" transform="rotate({rot} {x:.1f} {y})"/>')
+    ty = 340 + 8 * 21 - 6
+    plait += (f'<rect x="309" y="{ty}" width="22" height="9" rx="4" fill="{a}"/>'
+              f'<path d="M312 {ty+9} Q314 {ty+26} 320 {ty+30} Q326 {ty+26} 328 {ty+9} Z" fill="{h}"/>'
+              f'<path d="M318 {ty+12} L319 {ty+26}" stroke="{hl}" stroke-width="1.5" opacity="0.6"/>')
+    return top + plait
+>>>>>>> Stashed changes
 
 class Presenter:
     def __init__(self, cfg=STUDENT):
