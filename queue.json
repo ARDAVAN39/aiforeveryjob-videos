@@ -2120,8 +2120,9 @@
     {
       "slug": "care-workers",
       "title": "AI for Care and Support Workers in 2026",
-      "status": "todo",
-      "note": "Rotas, handover notes, activity ideas, training and admin only. No clinical or medication advice; never put people's personal or health details into unapproved tools; safeguarding and the care provider's policy first."
+      "status": "in_progress",
+      "note": "Rotas, handover notes, activity ideas, training and admin only. No clinical or medication advice; never put people's personal or health details into unapproved tools; safeguarding and the care provider's policy first.",
+      "claimed_at": "2026-12-08T11:19:52Z"
     },
     {
       "slug": "firefighters",
