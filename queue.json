@@ -2108,6 +2108,68 @@
         "Gemini app trip planning",
         "Google Translate camera"
       ]
+    },
+    {
+      "slug": "fashion-designers",
+      "title": "AI for Fashion Designers in 2026",
+      "status": "in_progress",
+      "note": "Mood boards, tech-pack drafts, trend research, product copy and admin. Your designs stay yours; respect other designers' work, image rights and brand rules; no legal advice on IP.",
+      "claimed_at": "2026-12-08T11:14:49Z",
+      "episode_module": "fashion_designers"
+    },
+    {
+      "slug": "care-workers",
+      "title": "AI for Care and Support Workers in 2026",
+      "status": "todo",
+      "note": "Rotas, handover notes, activity ideas, training and admin only. No clinical or medication advice; never put people's personal or health details into unapproved tools; safeguarding and the care provider's policy first."
+    },
+    {
+      "slug": "firefighters",
+      "title": "AI for Firefighters in 2026",
+      "status": "todo",
+      "note": "Study, training admin, community fire-safety talks, station admin and reports only. Never operational or incident decisions; follow service procedures and official guidance; no confidential incident data in unapproved tools."
+    },
+    {
+      "slug": "property-managers",
+      "title": "AI for Property Managers in 2026",
+      "status": "todo",
+      "note": "Tenant messages, maintenance logs, inspection notes, listings and admin. No legal or financial advice; tenancy law, deposits and safety certificates go to official guidance or a qualified adviser; tenant data only in approved tools."
+    },
+    {
+      "slug": "performance-review",
+      "title": "AI for Your Performance Review in 2026",
+      "status": "todo",
+      "note": "Cross-cutting: gathering evidence, self-assessment drafts, preparing for the conversation, giving and receiving feedback, setting goals. Honest about limits; no pay negotiation advice; follow company policy on AI and confidential data."
+    },
+    {
+      "slug": "lecturers",
+      "title": "AI for University Lecturers in 2026",
+      "status": "todo",
+      "note": "Lecture prep, reading lists, seminar activities, feedback workflow, research admin. Follow the university's AI and academic integrity policy; no student data in unapproved tools; marking judgement stays with the lecturer."
+    },
+    {
+      "slug": "physiotherapists",
+      "title": "AI for Physiotherapists in 2026",
+      "status": "todo",
+      "note": "Admin, letters, exercise-sheet formatting, CPD and patient-information drafts only. No clinical advice or diagnosis; no patient data in unapproved tools; professional body and employer policy first."
+    },
+    {
+      "slug": "tour-guides",
+      "title": "AI for Tour Guides in 2026",
+      "status": "todo",
+      "note": "Route research, story scripts, multilingual phrases, bookings admin and reviews. Check every historical fact against reliable sources; safety and permits from official sources; customer data only in trusted tools."
+    },
+    {
+      "slug": "school-leaders",
+      "title": "AI for Headteachers and School Leaders in 2026",
+      "status": "todo",
+      "note": "Policy drafting, letters home, governor reports, timetabling and planning admin only. Safeguarding and staffing decisions stay with people; no pupil or staff personal data in unapproved tools; follow official education guidance."
+    },
+    {
+      "slug": "remote-work",
+      "title": "AI for Working Remotely in 2026",
+      "status": "todo",
+      "note": "Cross-cutting: async updates, focus planning, written communication across time zones, onboarding remotely, keeping track of decisions. Approved tools only for company data; honest about limits."
     }
   ]
 }
