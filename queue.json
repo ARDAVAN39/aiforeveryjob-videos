@@ -2242,8 +2242,9 @@
     {
       "slug": "tour-guides",
       "title": "AI for Tour Guides in 2026",
-      "status": "todo",
-      "note": "Route research, story scripts, multilingual phrases, bookings admin and reviews. Check every historical fact against reliable sources; safety and permits from official sources; customer data only in trusted tools."
+      "status": "in_progress",
+      "note": "Route research, story scripts, multilingual phrases, bookings admin and reviews. Check every historical fact against reliable sources; safety and permits from official sources; customer data only in trusted tools.",
+      "claimed_at": "2026-12-08T17:20:05Z"
     },
     {
       "slug": "school-leaders",
