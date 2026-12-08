@@ -2161,8 +2161,9 @@
     {
       "slug": "property-managers",
       "title": "AI for Property Managers in 2026",
-      "status": "todo",
-      "note": "Tenant messages, maintenance logs, inspection notes, listings and admin. No legal or financial advice; tenancy law, deposits and safety certificates go to official guidance or a qualified adviser; tenant data only in approved tools."
+      "status": "in_progress",
+      "note": "Tenant messages, maintenance logs, inspection notes, listings and admin. No legal or financial advice; tenancy law, deposits and safety certificates go to official guidance or a qualified adviser; tenant data only in approved tools.",
+      "claimed_at": "2026-12-08T13:20:17Z"
     },
     {
       "slug": "performance-review",
