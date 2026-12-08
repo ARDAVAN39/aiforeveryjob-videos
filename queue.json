@@ -2151,8 +2151,9 @@
     {
       "slug": "firefighters",
       "title": "AI for Firefighters in 2026",
-      "status": "todo",
-      "note": "Study, training admin, community fire-safety talks, station admin and reports only. Never operational or incident decisions; follow service procedures and official guidance; no confidential incident data in unapproved tools."
+      "status": "in_progress",
+      "note": "Study, training admin, community fire-safety talks, station admin and reports only. Never operational or incident decisions; follow service procedures and official guidance; no confidential incident data in unapproved tools.",
+      "claimed_at": "2026-12-08T12:19:53Z"
     },
     {
       "slug": "property-managers",
