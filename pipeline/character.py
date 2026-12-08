@@ -249,7 +249,10 @@ FIREFIGHTER = dict(skin="#7A4B32", skin_shade="#633A25", hair="#16110F", hair_li
 PROPERTY_MANAGER = dict(skin="#C99772", skin_shade="#AE7D59", hair="#2A211D", hair_light="#4A3C35", hair_grey="#B8B2AC", outfit="#2E5547", outfit_shade="#22413A",
     accent="#E0A030", shirt="#CFE0F0", collar="#B98B55", wall_top="#E4E7EA", wall_bot="#B9C2CB", room="lettings_office",
     outfit_style="quilted_jacket_keys", hair_style="textured_quiff_grey", glasses="browline", beard=True, beard_grey=True)
-PRESENTERS = {"property_manager": PROPERTY_MANAGER, "firefighter": FIREFIGHTER, "care_worker": CARE_WORKER, "fashion_designer": FASHION_DESIGNER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
+REVIEWEE = dict(skin="#C08A5E", skin_shade="#A5714A", hair="#141113", hair_light="#3A3238", outfit="#B5573A", outfit_shade="#97452D",
+    accent="#3E7C8C", knot_band="#E8B04A", wall_top="#E5ECE1", wall_bot="#C2D0BD", room="review_nook", outfit_style="knit_polo",
+    hair_style="top_knot_undercut", glasses="thin_black")
+PRESENTERS = {"reviewee": REVIEWEE, "property_manager": PROPERTY_MANAGER, "firefighter": FIREFIGHTER, "care_worker": CARE_WORKER, "fashion_designer": FASHION_DESIGNER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
 
 def _svg(body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW*2}" height="{PH*2}" viewBox="0 0 {PW} {PH}">{body}</svg>'
@@ -284,6 +287,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "review_nook":
+        return _review_nook(c)
     if c["room"] == "design_atelier":
         return _design_atelier(c)
     if c["room"] == "lettings_office":
@@ -2871,6 +2876,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "knit_polo":
+        return _knit_polo(c)
     if c["outfit_style"] == "indigo_smock":
         return _indigo_smock(c)
     if c["outfit_style"] == "quilted_jacket_keys":
@@ -4181,7 +4188,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "textured_quiff_grey":
+    if c["hair_style"] == "top_knot_undercut":
+        hair = _top_knot_undercut(c)
+    elif c["hair_style"] == "textured_quiff_grey":
         hair = _textured_quiff_grey(c)
     elif c["hair_style"] == "buzz_lineup":
         hair = _buzz_lineup(c)
@@ -7327,6 +7336,124 @@ def _textured_quiff_grey(c):
     greys = ''.join(f'<path d="{d}" stroke="{gr}" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85"/>' for d in (
         "M190 182 C198 164 214 152 232 148", "M256 172 C270 170 286 178 298 194", "M222 192 C232 176 248 166 264 164"))
     return top + temples + strands + greys
+
+
+def _vase(x, y, k=1.0, col="#3E7C8C", sprig="#6E9460"):
+    """Small ceramic vase with a sprig (Tessendale homeware motif), base centred at x, y."""
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<path d="M0 -30 L-4 -44 M0 -30 L6 -42 M0 -30 L1 -48" stroke="{sprig}" stroke-width="2" stroke-linecap="round"/>'
+            f'<circle cx="-4" cy="-44" r="3" fill="{sprig}"/><circle cx="6" cy="-42" r="3" fill="{sprig}"/><circle cx="1" cy="-48" r="3" fill="{sprig}"/>'
+            f'<path d="M-5 -30 L5 -30 L6 -24 Q14 -16 12 -6 Q10 0 0 0 Q-10 0 -12 -6 Q-14 -16 -6 -24 Z" fill="{col}"/>'
+            f'<path d="M-9 -12 Q0 -8 9 -12" stroke="#FFFFFF" stroke-width="1.4" fill="none" opacity="0.6"/></g>')
+
+
+def _review_nook(c):
+    a = c["accent"]; o = c["outfit"]
+    glow = '<circle cx="220" cy="250" r="180" fill="#FFFFFF" opacity="0.2"/>'
+    # FRIDAY WINS corkboard (top left): one sticky note per week, all made up
+    cork = ('<rect x="6" y="20" width="150" height="148" rx="4" fill="#8A6A4A"/><rect x="12" y="26" width="138" height="136" rx="2" fill="#D2AE7E"/>'
+            + ''.join(f'<circle cx="{x}" cy="{y}" r="1.2" fill="#B8925F"/>' for x, y in ((20, 60), (60, 34), (140, 70), (30, 150), (120, 150), (90, 100), (16, 110)))
+            + '<rect x="30" y="30" width="102" height="16" rx="2" fill="#FFFFFF"/>'
+            '<text x="81" y="41.5" font-family="Inter" font-weight="800" font-size="7.4" fill="#2B3440" text-anchor="middle" letter-spacing="1.2">FRIDAY WINS</text>')
+    stickies = (("#FFF3B0", 18, 54, -4, ("RETURNS", "GUIDE LIVE")), ("#CDE8F5", 82, 54, 3, ("TRAINED", "TWO NEW")),
+                ("#F8D0C8", 18, 104, 2, ("WEEKEND", "COVER FIX")), ("#D6EED0", 82, 104, -3, ("MACROS", "TIDIED")))
+    for col, x, y, r, (l1, l2) in stickies:
+        cx = x + 28; cy = y + 22
+        cork += (f'<g transform="rotate({r} {cx} {cy})"><rect x="{x}" y="{y}" width="56" height="44" fill="{col}"/>'
+                 f'<text x="{cx}" y="{y+11}" font-family="Inter" font-weight="700" font-size="4.4" fill="#5A6472" text-anchor="middle">FRI</text>'
+                 f'<text x="{cx}" y="{y+24}" font-family="Inter" font-weight="800" font-size="6" fill="#2B3440" text-anchor="middle">{l1}</text>'
+                 f'<text x="{cx}" y="{y+33}" font-family="Inter" font-weight="800" font-size="6" fill="#2B3440" text-anchor="middle">{l2}</text></g>'
+                 f'<circle cx="{cx}" cy="{y+3}" r="2.4" fill="{o}"/>')
+    # company sign above the head, high and small
+    sign = (f'<rect x="170" y="22" width="132" height="26" rx="5" fill="{a}"/>' + _vase(186, 44, 0.42, "#F2E6D0", "#F2E6D0") +
+            '<text x="246" y="39" font-family="Inter" font-weight="800" font-size="8.5" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.4">TESSENDALE</text>'
+            '<text x="236" y="58" font-family="Inter" font-weight="700" font-size="6" fill="#3E4650" text-anchor="middle" letter-spacing="1.6">CUSTOMER OPERATIONS</text>')
+    # the review folder's index card (top right): the episode's tabs, three done
+    card = ('<rect x="316" y="22" width="118" height="140" rx="4" fill="#FFFFFF" stroke="#9AA6B2" stroke-width="3"/>'
+            f'<rect x="316" y="22" width="118" height="16" rx="4" fill="{o}"/>'
+            '<text x="375" y="33.5" font-family="Inter" font-weight="800" font-size="6.6" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.8">MY REVIEW FOLDER</text>')
+    tabcols = ("#E8B04A", "#3E7C8C", "#B5573A", "#7A5EA8", "#4E8B5A", "#2F5DA8")
+    for i, (t, done) in enumerate((("WINS", True), ("EVIDENCE", True), ("SELF-REVIEW", True), ("REHEARSE", False), ("FEEDBACK", False), ("GOALS", False))):
+        y = 56 + i * 17
+        card += (f'<rect x="322" y="{y-8}" width="16" height="11" rx="2" fill="{tabcols[i]}"/>'
+                 f'<text x="330" y="{y}" font-family="Inter" font-weight="800" font-size="6" fill="#FFFFFF" text-anchor="middle">{i+1}</text>'
+                 f'<text x="344" y="{y}" font-family="Inter" font-weight="700" font-size="6.4" fill="#2B3440">{t}</text>')
+        if done:
+            card += f'<path d="M418 {y-4} L421 {y-1} L427 {y-8}" stroke="#3E8E6E" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+    # wall calendar with the review day ringed (right, under the card)
+    cal = ('<rect x="344" y="172" width="90" height="74" rx="3" fill="#FFFFFF" stroke="#9AA6B2" stroke-width="2"/>'
+           f'<rect x="344" y="172" width="90" height="14" rx="3" fill="{a}"/>'
+           '<text x="389" y="182" font-family="Inter" font-weight="800" font-size="6" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">REVIEW MONTH</text>')
+    for r in range(3):
+        for k in range(6):
+            x = 352 + k * 14; y = 196 + r * 12
+            cal += f'<rect x="{x-4}" y="{y-5}" width="8" height="7" rx="1" fill="#E6EAEE"/>'
+    cal += (f'<circle cx="380" cy="208" r="7" fill="none" stroke="{o}" stroke-width="2"/>'
+            f'<text x="389" y="236" font-family="Inter" font-weight="800" font-size="4.6" fill="{o}" text-anchor="middle">TALK WITH MARISOL</text>')
+    # sticky notes on the left wall under the corkboard
+    notes = ('<rect x="10" y="180" width="54" height="34" fill="#FFF3B0" transform="rotate(-3 37 197)"/>'
+             '<text x="37" y="193" font-family="Inter" font-weight="800" font-size="5" fill="#2B3440" text-anchor="middle" transform="rotate(-3 37 197)">FACTS,</text>'
+             '<text x="37" y="203" font-family="Inter" font-weight="800" font-size="5" fill="#B5462E" text-anchor="middle" transform="rotate(-3 37 197)">NOT FLUFF</text>'
+             '<rect x="70" y="182" width="50" height="32" fill="#CDE8F5" transform="rotate(4 95 198)"/>'
+             '<text x="95" y="194" font-family="Inter" font-weight="800" font-size="4.8" fill="#2B3440" text-anchor="middle" transform="rotate(4 95 198)">AI POLICY?</text>'
+             '<text x="95" y="204" font-family="Inter" font-weight="800" font-size="4.6" fill="#2B3440" text-anchor="middle" transform="rotate(4 95 198)">CHECK FIRST</text>'
+             f'<circle cx="37" cy="183" r="2.4" fill="{o}"/><circle cx="95" cy="185" r="2.2" fill="#2F5DA8"/>')
+    desk = ('<path d="M-10 282 L450 282 L450 640 L-10 640 Z" fill="#CDBBA2"/>'
+            '<rect x="-10" y="276" width="460" height="10" fill="#AD9A82"/>')
+    # on the desk: the review binder with coloured tab dividers (left); vase and mug (right)
+    binder = ('<g transform="rotate(-4 70 258)"><rect x="28" y="232" width="84" height="52" rx="4" fill="#2B3440"/>'
+              '<rect x="34" y="236" width="74" height="46" rx="2" fill="#3A4656"/>'
+              + ''.join(f'<rect x="{40 + i*11}" y="226" width="9" height="12" rx="2" fill="{col}"/>' for i, col in enumerate(tabcols))
+              + '<rect x="44" y="248" width="54" height="20" rx="2" fill="#FFFFFF"/>'
+              '<text x="71" y="256.5" font-family="Inter" font-weight="800" font-size="5" fill="#2B3440" text-anchor="middle" letter-spacing="0.6">REVIEW</text>'
+              '<text x="71" y="264.5" font-family="Inter" font-weight="800" font-size="5" fill="#2B3440" text-anchor="middle" letter-spacing="0.6">FOLDER</text></g>')
+    right = (_vase(416, 284, 0.9, a) +
+             f'<rect x="350" y="256" width="24" height="28" rx="4" fill="#F2E6D0"/><path d="M374 262 Q385 264 383 272 Q381 280 374 278" stroke="#F2E6D0" stroke-width="4" fill="none"/>'
+             f'<rect x="350" y="266" width="24" height="4" fill="{o}"/>')
+    return f"""<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/><stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient></defs>
+        <rect width="{PW}" height="{PH}" fill="url(#w)"/><rect x="0" y="262" width="{PW}" height="8" fill="{a}" opacity="0.45"/>{glow}{cork}{sign}{card}{cal}{notes}{desk}{binder}{right}"""
+
+
+def _knit_polo(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; a = c["accent"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    ribs = ''.join(f'<path d="M0 {y} L440 {y}" stroke="{sh}" stroke-width="1.6" opacity="0.55"/>' for y in range(452, 640, 7))
+    return f"""
+    <defs><clipPath id="kpT"><path d="{torso}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <g clip-path="url(#kpT)">{ribs}
+      <path d="M34 612 L406 612" stroke="{sh}" stroke-width="10"/>
+      <path d="M200 452 L200 536 L240 536 L240 452 Z" fill="{sh}" opacity="0.6"/>
+    </g>
+    <path d="M196 450 L220 500 L244 450 Z" fill="{c["skin_shade"]}"/>
+    <path d="M204 452 L220 486 L236 452" fill="{c["skin"]}" opacity="0.6"/>
+    <path d="M168 444 Q190 436 206 448 L222 500 L196 478 L170 488 Z" fill="{sh}"/>
+    <path d="M272 444 Q250 436 234 448 L218 500 L244 478 L270 488 Z" fill="{sh}"/>
+    <path d="M172 450 L198 472 M268 450 L242 472" stroke="{o}" stroke-width="1.4" opacity="0.8"/>
+    {''.join(f'<circle cx="220" cy="{y}" r="3.4" fill="#F2E6D0"/><circle cx="220" cy="{y}" r="1" fill="{sh}"/>' for y in (508, 522))}
+    <circle cx="140" cy="512" r="13" fill="#F2E6D0"/><circle cx="140" cy="512" r="10" fill="{a}"/>
+    <text x="140" y="516" font-family="Inter" font-weight="800" font-size="10" fill="#FFFFFF" text-anchor="middle">T</text>
+    <rect x="284" y="524" width="52" height="40" rx="3" fill="{sh}"/><path d="M284 532 L336 532" stroke="{o}" stroke-width="2"/>
+    <rect x="296" y="508" width="6" height="26" rx="2" fill="#2B3440"/><rect x="296" y="508" width="6" height="5" rx="1" fill="#C9CED4"/>
+    <rect x="308" y="512" width="12" height="22" rx="1.5" fill="{c["knot_band"]}"/>
+    <path d="M310 518 L318 518 M310 523 L318 523 M310 528 L316 528" stroke="#FFFFFF" stroke-width="1.2" opacity="0.8"/>"""
+
+
+def _top_knot_undercut(c):
+    h = c["hair"]; hl = c["hair_light"]; band = c["knot_band"]
+    # short faded undercut sides; longer top swept straight back into a small knot on the crown
+    fade = (f'<path d="M128 276 C122 254 122 230 132 212 C142 222 142 250 140 278 Z M312 276 C318 254 318 230 308 212 C298 222 298 250 300 278 Z" fill="{h}" opacity="0.85"/>'
+            + ''.join(f'<circle cx="{x}" cy="{y}" r="1.3" fill="{hl}" opacity="0.9"/>' for x, y in ((132, 230), (135, 246), (133, 262), (308, 230), (305, 246), (307, 262))))
+    knot = (f'<ellipse cx="222" cy="132" rx="30" ry="24" fill="{h}"/>'
+            f'<path d="M200 128 Q222 112 244 128 M204 140 Q222 128 240 140" stroke="{hl}" stroke-width="3" fill="none" opacity="0.8" stroke-linecap="round"/>'
+            f'<rect x="200" y="148" width="44" height="9" rx="4" fill="{band}"/>')
+    top = (f'<path d="M134 236 C128 186 170 150 222 150 C274 150 316 186 306 236 C298 220 286 212 270 208 '
+           f'C252 204 236 204 222 206 C206 204 188 204 170 208 C154 212 142 220 134 236 Z" fill="{h}"/>')
+    strands = ''.join(f'<path d="{d}" stroke="{hl}" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.75"/>' for d in (
+        "M170 206 C176 184 196 164 214 156", "M200 204 C204 184 212 166 220 156", "M244 204 C240 184 232 166 226 156",
+        "M274 206 C268 184 250 166 232 156", "M152 220 C156 200 170 182 190 170", "M292 220 C288 200 274 182 254 170"))
+    return fade + knot + top + strands
 
 
 class Presenter:

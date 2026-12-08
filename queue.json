@@ -2195,9 +2195,31 @@
     {
       "slug": "performance-review",
       "title": "AI for Your Performance Review in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Cross-cutting: gathering evidence, self-assessment drafts, preparing for the conversation, giving and receiving feedback, setting goals. Honest about limits; no pay negotiation advice; follow company policy on AI and confidential data.",
-      "claimed_at": "2026-12-08T14:20:30Z"
+      "claimed_at": "2026-12-08T14:20:30Z",
+      "episode_module": "performance_review",
+      "file": "videos/AI-for-Your-Performance-Review-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:29 Tab 1: Wins, as they land",
+        "1:06 Tab 2: Find the evidence",
+        "1:47 Tab 3: The self-review",
+        "2:29 Tab 4: Rehearse the talk",
+        "3:16 Tab 5: Feedback for others",
+        "4:03 Tab 6: Next year's goals",
+        "4:39 If it goes badly",
+        "5:16 Three rules",
+        "5:53 Wrap-up"
+      ],
+      "tools": [
+        "Microsoft Copilot Chat with work data (if your company provides it)",
+        "Gemini in Gmail (eligible Workspace plans)",
+        "ChatGPT",
+        "Claude",
+        "Claude voice mode",
+        "Lattice evidence-based review drafts (if your admin enables them)"
+      ]
     },
     {
       "slug": "lecturers",
