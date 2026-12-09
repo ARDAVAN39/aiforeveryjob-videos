@@ -2296,6 +2296,67 @@
         "Google Meet \"Take notes for me\" with Gemini",
         "Notion AI Enterprise Search with cited sources (Business and Enterprise)"
       ]
+    },
+    {
+      "slug": "receptionists",
+      "title": "AI for Receptionists and Front Desk Staff in 2026",
+      "status": "in_progress",
+      "note": "Visitor and caller messages, appointment and booking admin, FAQs, signage, handovers and learning. Follow employer policy; no personal, patient or client details in unapproved tools; emergencies and security concerns go to people and procedures.",
+      "claimed_at": "2026-12-09T22:31:16Z"
+    },
+    {
+      "slug": "civil-servants",
+      "title": "AI for Civil Servants and Public Sector Workers in 2026",
+      "status": "todo",
+      "note": "Drafting, summarising consultations, plain-English letters, briefings and learning. Follow departmental AI guidance; no sensitive or personal data in unapproved tools; decisions about people stay with officials; no legal advice."
+    },
+    {
+      "slug": "museum-staff",
+      "title": "AI for Museum and Gallery Staff in 2026",
+      "status": "todo",
+      "note": "Labels, visitor information, learning resources, accessibility, collections admin and events. Check every historical fact against the collection record and sources; respect image rights and lenders' terms; protect visitor data."
+    },
+    {
+      "slug": "welders",
+      "title": "AI for Welders and Fabricators in 2026",
+      "status": "todo",
+      "note": "Quotes, cutting lists, job sheets, customer messages and study for qualifications. Weld procedures, codes and safety stay with qualified people, manufacturer instructions and official standards; no legal advice."
+    },
+    {
+      "slug": "game-developers",
+      "title": "AI for Game Developers in 2026",
+      "status": "todo",
+      "note": "Prototyping ideas, code review, design docs, playtest notes, localisation drafts and admin. Respect licences, IP and platform rules; disclose AI content where stores require it; protect player data; no legal advice."
+    },
+    {
+      "slug": "insurance-agents",
+      "title": "AI for Insurance Brokers and Agents in 2026",
+      "status": "todo",
+      "note": "Client emails, meeting notes, policy-document summaries for staff, renewals admin and learning. No financial or legal advice; recommendations and suitability stay with licensed people; client data only in approved tools; follow the regulator's rules."
+    },
+    {
+      "slug": "security-officers",
+      "title": "AI for Security Officers in 2026",
+      "status": "todo",
+      "note": "Shift reports, handover notes, patrol logs, training study and site admin only. Never decisions about people or incidents; follow site procedures, licensing rules and the law; no personal data or footage in unapproved tools."
+    },
+    {
+      "slug": "florists",
+      "title": "AI for Florists in 2026",
+      "status": "todo",
+      "note": "Wedding and event briefs, quotes, care cards, social posts, stock and admin. Plant safety and toxicity information from official sources, never a chatbot; respect image rights; no legal or financial advice."
+    },
+    {
+      "slug": "writing-reports",
+      "title": "AI for Writing Reports at Work in 2026",
+      "status": "todo",
+      "note": "Cross-cutting: structuring a report, summarising sources, plain English, charts and executive summaries. Check every fact and figure against the source; protect confidential data; you own the conclusions."
+    },
+    {
+      "slug": "learning-software",
+      "title": "AI for Learning New Software at Work in 2026",
+      "status": "todo",
+      "note": "Cross-cutting: getting started in a new tool, help docs, practice tasks, shortcuts, formulas and troubleshooting. Use official documentation; follow IT policy; never paste credentials or company data into unapproved tools."
     }
   ]
 }
