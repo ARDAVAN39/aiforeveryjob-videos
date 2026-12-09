@@ -2302,9 +2302,31 @@
     {
       "slug": "receptionists",
       "title": "AI for Receptionists and Front Desk Staff in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Visitor and caller messages, appointment and booking admin, FAQs, signage, handovers and learning. Follow employer policy; no personal, patient or client details in unapproved tools; emergencies and security concerns go to people and procedures.",
-      "claimed_at": "2026-12-09T22:31:16Z"
+      "claimed_at": "2026-12-09T22:31:16Z",
+      "episode_module": "receptionists",
+      "file": "videos/AI-for-Receptionists-and-Front-Desk-Staff-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:28 Can I leave a message?",
+        "1:12 Sorry, I'm running late",
+        "1:52 Is there parking?",
+        "2:35 Open on the bank holiday?",
+        "3:18 I've forgotten my pass",
+        "4:15 Can you cover Friday?",
+        "4:56 Can you show me how?",
+        "5:43 Three rules",
+        "6:25 Wrap-up"
+      ],
+      "tools": [
+        "Copilot in Outlook (Draft with Copilot)",
+        "Claude Projects",
+        "Canva Magic Write",
+        "Microsoft 365 Copilot Chat (work account, enterprise data protection)",
+        "Gemini Notebook, formerly NotebookLM (flashcards and quizzes)",
+        "Google Translate conversation mode"
+      ]
     },
     {
       "slug": "civil-servants",
