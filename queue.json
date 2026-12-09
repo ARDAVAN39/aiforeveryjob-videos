@@ -1900,7 +1900,7 @@
     {
       "slug": "it-support",
       "title": "AI for IT Support and Help Desk Staff in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Ticket triage, knowledge-base articles, user communications, scripting with review and learning. Follow security policy; never paste credentials, secrets or personal data into unapproved tools; test changes safely; nothing on bypassing security.",
       "claimed_at": "2026-12-05T03:22:00Z",
       "episode_module": "it_support",
@@ -1924,7 +1924,9 @@
         "ServiceNow Now Assist for ITSM",
         "Copilot in Intune",
         "PowerShell -WhatIf"
-      ]
+      ],
+      "youtube_id": "mQnucwAAAwQ",
+      "published": "2026-12-09"
     },
     {
       "slug": "presentations",
