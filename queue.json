@@ -2331,8 +2331,9 @@
     {
       "slug": "civil-servants",
       "title": "AI for Civil Servants and Public Sector Workers in 2026",
-      "status": "todo",
-      "note": "Drafting, summarising consultations, plain-English letters, briefings and learning. Follow departmental AI guidance; no sensitive or personal data in unapproved tools; decisions about people stay with officials; no legal advice."
+      "status": "in_progress",
+      "note": "Drafting, summarising consultations, plain-English letters, briefings and learning. Follow departmental AI guidance; no sensitive or personal data in unapproved tools; decisions about people stay with officials; no legal advice.",
+      "claimed_at": "2026-12-09T23:19:47Z"
     },
     {
       "slug": "museum-staff",
