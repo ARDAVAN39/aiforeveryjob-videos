@@ -2499,8 +2499,9 @@
     {
       "slug": "florists",
       "title": "AI for Florists in 2026",
-      "status": "todo",
-      "note": "Wedding and event briefs, quotes, care cards, social posts, stock and admin. Plant safety and toxicity information from official sources, never a chatbot; respect image rights; no legal or financial advice."
+      "status": "in_progress",
+      "note": "Wedding and event briefs, quotes, care cards, social posts, stock and admin. Plant safety and toxicity information from official sources, never a chatbot; respect image rights; no legal or financial advice.",
+      "claimed_at": "2026-12-10T16:19:48Z"
     },
     {
       "slug": "writing-reports",
