@@ -2375,9 +2375,10 @@
     {
       "slug": "museum-staff",
       "title": "AI for Museum and Gallery Staff in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Labels, visitor information, learning resources, accessibility, collections admin and events. Check every historical fact against the collection record and sources; respect image rights and lenders' terms; protect visitor data.",
-      "claimed_at": "2026-12-10T11:19:54Z"
+      "claimed_at": "2026-12-10T11:19:54Z",
+      "file": "videos/AI-for-Museum-and-Gallery-Staff-in-2026.mp4"
     },
     {
       "slug": "welders",
