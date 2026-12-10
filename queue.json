@@ -2066,7 +2066,7 @@
     {
       "slug": "teaching-assistants",
       "title": "AI for Teaching Assistants in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Resource prep, differentiation ideas, reading support and admin. Follow school policy; never put pupils' personal data into unapproved tools; safeguarding first; the teacher leads.",
       "claimed_at": "2026-12-07T18:19:41Z",
       "episode_module": "teaching_assistants",
@@ -2088,7 +2088,9 @@
         "Widgit Online (symbol resources, templates)",
         "Immersive Reader in Word and OneNote",
         "Gemini app on school Google Workspace for Education accounts"
-      ]
+      ],
+      "youtube_id": "PeSwf7fxzrk",
+      "published": "2026-12-10"
     },
     {
       "slug": "career-change",
@@ -2499,9 +2501,34 @@
     {
       "slug": "florists",
       "title": "AI for Florists in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Wedding and event briefs, quotes, care cards, social posts, stock and admin. Plant safety and toxicity information from official sources, never a chatbot; respect image rights; no legal or financial advice.",
-      "claimed_at": "2026-12-10T16:19:48Z"
+      "claimed_at": "2026-12-10T16:19:48Z",
+      "episode_module": "florists",
+      "file": "videos/AI-for-Florists-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:29 February: Valentine's",
+        "1:10 March: the wedding brief",
+        "1:53 April: the wedding quote",
+        "2:32 June: care cards & safety",
+        "3:14 October: sympathy flowers",
+        "3:53 December: the workshop",
+        "4:35 January: the quiet month",
+        "5:17 Three rules",
+        "5:55 Circle one date"
+      ],
+      "tools": [
+        "Copilot in Excel",
+        "Canva AI image generator (concepts, labelled as AI)",
+        "Canva Magic Write",
+        "Canva Magic Switch",
+        "Gmail Help me write",
+        "ChatGPT study mode",
+        "Gemini Notebook, formerly NotebookLM (flashcards)",
+        "ASPCA toxic and non-toxic plants list",
+        "RHS potentially harmful garden plants"
+      ]
     },
     {
       "slug": "writing-reports",
