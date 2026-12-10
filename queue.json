@@ -1953,10 +1953,12 @@
     {
       "slug": "carpenters",
       "title": "AI for Carpenters and Joiners in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Quotes, cutting lists, customer messages, scheduling and learning. Structural, tool and site safety stay with qualified people, manufacturer instructions and official standards; no legal advice.",
       "claimed_at": "2026-12-05T05:20:37Z",
-      "file": "videos/AI-for-Carpenters-and-Joiners-in-2026.mp4"
+      "file": "videos/AI-for-Carpenters-and-Joiners-in-2026.mp4",
+      "youtube_id": "caF3U_G_PAs",
+      "published": "2026-12-10"
     },
     {
       "slug": "travel-agents",
