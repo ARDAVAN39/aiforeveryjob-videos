@@ -2411,8 +2411,9 @@
     {
       "slug": "game-developers",
       "title": "AI for Game Developers in 2026",
-      "status": "todo",
-      "note": "Prototyping ideas, code review, design docs, playtest notes, localisation drafts and admin. Respect licences, IP and platform rules; disclose AI content where stores require it; protect player data; no legal advice."
+      "status": "in_progress",
+      "note": "Prototyping ideas, code review, design docs, playtest notes, localisation drafts and admin. Respect licences, IP and platform rules; disclose AI content where stores require it; protect player data; no legal advice.",
+      "claimed_at": "2026-12-10T13:19:50Z"
     },
     {
       "slug": "insurance-agents",
