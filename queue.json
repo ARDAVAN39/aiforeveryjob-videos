@@ -2440,8 +2440,9 @@
     {
       "slug": "insurance-agents",
       "title": "AI for Insurance Brokers and Agents in 2026",
-      "status": "todo",
-      "note": "Client emails, meeting notes, policy-document summaries for staff, renewals admin and learning. No financial or legal advice; recommendations and suitability stay with licensed people; client data only in approved tools; follow the regulator's rules."
+      "status": "in_progress",
+      "note": "Client emails, meeting notes, policy-document summaries for staff, renewals admin and learning. No financial or legal advice; recommendations and suitability stay with licensed people; client data only in approved tools; follow the regulator's rules.",
+      "claimed_at": "2026-12-10T14:19:51Z"
     },
     {
       "slug": "security-officers",
