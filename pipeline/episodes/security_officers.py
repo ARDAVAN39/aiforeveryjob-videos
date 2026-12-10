@@ -2,18 +2,18 @@
 Each scene: kind, number, title, beats. Each beat: say (narration), optional tts (pronunciation override),
 optional card (name, description) or tip (text) that appears when the beat starts."""
 
-# Angle: one night patrol, checkpoint by checkpoint. Made-up security officer Kwame (fifties) works nights
+# Angle: one night patrol, checkpoint by checkpoint. Made-up security officer Abena (forties) works nights
 #   for a made-up contract firm, Corvane Security, at a made-up warehouse, Quillmere Distribution Centre.
-#   Each chapter is a checkpoint on his round, and each checkpoint is one piece of paperwork: 1 Gatehouse
-#   (the handover he receives), 2 Loading bay (patrol log entries after a fire door is found propped
-#   open), 3 The report (an incident report tidied with the report tool his employer uses), 4 Camera room
+#   Each chapter is a checkpoint on her round, and each checkpoint is one piece of paperwork: 1 Gatehouse
+#   (the handover she receives), 2 Loading bay (patrol log entries after a fire door is found propped
+#   open), 3 The report (an incident report tidied with the report tool her employer uses), 4 Camera room
 #   (a deliberate "hands off" chapter with no AI use: footage, faces, decisions about people, law),
 #   5 Control room (site admin: a maintenance request and a staff notice), 6 Break room (licence training
-#   study), 7 Gatehouse again (the handover he writes for the morning, drafted in Copilot in Word from his
+#   study), 7 Gatehouse again (the handover she writes for the morning, drafted in Copilot in Word from her
 #   patrol log). Location by location rather than clock by clock. Seven card scenes.
 #   Name check: web searches for "Corvane Security" and "Quillmere" (2026-12-10) returned no security firm
 #   or site of those names (only unrelated firms such as Corvus, Corven and Corps Security).
-#   All people are made up: Kwame, Priya (day officer), Marta (supervisor), Dan (morning officer).
+#   All people are made up: Abena, Priya (day officer), Marta (supervisor), Dan (morning officer).
 #   Different from police_officers.py (one neighbourhood problem; Axon Draft One, Copilot Chat, Copilot in
 #   PowerPoint, ChatGPT, Gemini Guided Learning). Here: patrol checkpoints, Copilot in Word drafting from a
 #   referenced file, TrackTik ReportPro AI, ChatGPT study mode, Gemini Notebook Audio Overview.
@@ -52,7 +52,7 @@ optional card (name, description) or tip (text) that appears when the beat start
 
 CHANNEL = "AI for Every Job"
 PRESENTER = "security_officer"
-VOICE = "am_michael"
+VOICE = "af_bella"
 EPISODE = "AI for Security Officers in 2026"
 
 SCENES = [
@@ -60,7 +60,7 @@ SCENES = [
          sub="One night patrol. Seven checkpoints. Seven pieces of paperwork.",
          beats=[
              dict(say="If you work in security, you know the job isn't only watching and walking. It's writing: logs, reports, handovers and emails. That writing is where AI can help."),
-             dict(say="I'm Kwame. I work nights for Corvane Security at Quillmere Distribution Centre, a big warehouse. Both are made up. Tonight we follow my patrol round, checkpoint by checkpoint."),
+             dict(say="I'm Abena. I work nights for Corvane Security at Quillmere Distribution Centre, a big warehouse. Both are made up. Tonight we follow my patrol round, checkpoint by checkpoint."),
              dict(say="At every checkpoint there is one piece of paperwork. And one firm line: AI helps with words. It never decides anything about people or incidents. Site procedures and the law come first."),
          ]),
     dict(kind="cards", num="01", title="Checkpoint 1: Gatehouse",

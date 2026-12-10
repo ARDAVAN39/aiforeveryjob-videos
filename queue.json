@@ -2471,9 +2471,30 @@
     {
       "slug": "security-officers",
       "title": "AI for Security Officers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Shift reports, handover notes, patrol logs, training study and site admin only. Never decisions about people or incidents; follow site procedures, licensing rules and the law; no personal data or footage in unapproved tools.",
-      "claimed_at": "2026-12-10T15:20:06Z"
+      "claimed_at": "2026-12-10T15:20:06Z",
+      "episode_module": "security_officers",
+      "file": "videos/AI-for-Security-Officers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:36 Checkpoint 1: Gatehouse",
+        "1:18 Checkpoint 2: Loading bay",
+        "2:03 Checkpoint 3: The report",
+        "2:48 Checkpoint 4: Hands off",
+        "3:31 Checkpoint 5: Control room",
+        "4:14 Checkpoint 6: Break room",
+        "5:00 Checkpoint 7: Handover",
+        "5:45 Three rules",
+        "6:28 Start at one checkpoint"
+      ],
+      "tools": [
+        "Copilot in Word (draft from a file with /)",
+        "TrackTik ReportPro AI (Trackforce, where clients opt in)",
+        "ChatGPT study mode",
+        "Gemini Notebook Audio Overview",
+        "UK SIA licence training guidance (gov.uk)"
+      ]
     },
     {
       "slug": "florists",
