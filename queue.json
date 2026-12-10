@@ -2345,9 +2345,30 @@
     {
       "slug": "civil-servants",
       "title": "AI for Civil Servants and Public Sector Workers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Drafting, summarising consultations, plain-English letters, briefings and learning. Follow departmental AI guidance; no sensitive or personal data in unapproved tools; decisions about people stay with officials; no legal advice.",
-      "claimed_at": "2026-12-10T10:19:44Z"
+      "claimed_at": "2026-12-10T10:19:44Z",
+      "episode_module": "civil_servants",
+      "file": "videos/AI-for-Civil-Servants-and-Public-Sector-Workers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:36 Draft the consultation",
+        "1:24 Plain English for all",
+        "2:13 Read every response",
+        "3:02 Check the themes",
+        "3:48 The briefing note",
+        "4:34 Replies to the public",
+        "5:21 Learn and hand over",
+        "6:04 Three rules",
+        "6:50 Wrap-up"
+      ],
+      "tools": [
+        "Microsoft 365 Copilot Chat",
+        "Copilot in Word (Rewrite)",
+        "Gemini in Google Docs (Refine)",
+        "Consult (i.AI, Humphrey suite)",
+        "Civil Service Learning AI courses"
+      ]
     },
     {
       "slug": "museum-staff",
