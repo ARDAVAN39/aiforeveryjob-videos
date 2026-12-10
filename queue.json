@@ -1931,10 +1931,24 @@
     {
       "slug": "presentations",
       "title": "AI for Making Presentations at Work in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Cross-cutting: outlining, slides, speaker notes and rehearsal. Check every fact and figure; respect image rights; protect confidential data.",
       "claimed_at": "2026-12-05T04:21:24Z",
-      "file": "videos/AI-for-Making-Presentations-at-Work-in-2026.mp4"
+      "file": "videos/AI-for-Making-Presentations-at-Work-in-2026.mp4",
+      "youtube_id": "2i0Rz8M-DeE",
+      "published": "2026-12-10",
+      "chapters": [
+        "0:00 Intro",
+        "0:34 Day 7: The brief",
+        "1:17 Day 6: The outline",
+        "1:56 Day 5: First draft slides",
+        "2:51 Day 4: Pictures and rights",
+        "3:47 Day 3: Notes and numbers",
+        "4:30 Day 2: Rehearse and Q&A",
+        "5:16 Talk day and the day after",
+        "6:01 Three rules",
+        "6:46 Wrap-up"
+      ]
     },
     {
       "slug": "carpenters",
