@@ -1973,7 +1973,7 @@
     {
       "slug": "interior-designers",
       "title": "AI for Interior Designers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Mood boards, client briefs, concept visuals, proposals and admin. Respect image rights; building regulations and fire safety stay with qualified professionals; no legal advice.",
       "claimed_at": "2026-12-06T00:21:04Z",
       "episode_module": "interior_designers",
@@ -1996,7 +1996,9 @@
         "Photoshop Generative Fill",
         "ChatGPT (measuring checklist)",
         "Claude Projects"
-      ]
+      ],
+      "youtube_id": "tt6YFu-5DVM",
+      "published": "2026-12-10"
     },
     {
       "slug": "sports-coaches",
