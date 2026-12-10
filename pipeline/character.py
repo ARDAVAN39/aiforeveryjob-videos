@@ -330,6 +330,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "pool_office":
+        return _pool_office(c)
     if c["room"] == "flower_shop":
         return _flower_shop(c)
     if c["room"] == "night_gatehouse":
@@ -2945,6 +2947,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "ribbed_cardigan_pendant":
+        return _ribbed_cardigan_pendant(c)
     if c["outfit_style"] == "chambray_waxed_apron":
         return _chambray_waxed_apron(c)
     if c["outfit_style"] == "security_jumper_hivis":
@@ -4283,7 +4287,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "salt_pepper_waves_back":
+    if c["hair_style"] == "long_straight_pearl_pins":
+        hair = _long_straight_pearl_pins(c)
+    elif c["hair_style"] == "salt_pepper_waves_back":
         hair = _salt_pepper_waves_back(c)
     elif c["hair_style"] == "shoulder_locs":
         hair = _shoulder_locs(c)
@@ -4943,6 +4949,8 @@ def head(c, mouth, blink):
         back = _silver_streak_layers_back(c)
     if c["hair_style"] == "shoulder_locs":
         back = _shoulder_locs_back(c)
+    if c["hair_style"] == "long_straight_pearl_pins":
+        back = _long_straight_pearl_pins_back(c)
     if c["hair_style"] == "low_chignon":
         h = c["hair"]
         back = (f'<ellipse cx="318" cy="376" rx="34" ry="28" fill="{h}"/>'
@@ -9510,6 +9518,147 @@ def _readers_on_head(c):
             f'<path d="M203 184 Q220 178 237 184" stroke="{fr}" stroke-width="3.5" fill="none"/>'
             f'<path d="M165 188 L150 196 M275 188 L290 196" stroke="{fr}" stroke-width="3.5" stroke-linecap="round"/>'
             '<path d="M172 182 L178 179 M244 182 L250 179" stroke="#FFFFFF" stroke-width="2" opacity="0.5" stroke-linecap="round"/>')
+
+
+
+def _fernmoor_mark(x, y, k=1.0, col="#F2B84B", ink="#FFFFFF"):
+    # made-up Fernmoor emblem: a fern frond curling over two water waves
+    fr = ''.join(f'<path d="M{-2 + i * 2.2:.1f} {-4 - i * 3.2:.1f} l-5 -3 M{-2 + i * 2.2:.1f} {-4 - i * 3.2:.1f} l5 -2" stroke="{col}" stroke-width="1.4" stroke-linecap="round"/>' for i in range(4))
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<path d="M-4 2 C-2 -6 2 -14 8 -18" stroke="{col}" stroke-width="1.6" fill="none" stroke-linecap="round"/>{fr}'
+            f'<path d="M-12 6 q4 -4 8 0 t8 0 t8 0" stroke="{ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+            f'<path d="M-12 11 q4 -4 8 0 t8 0 t8 0" stroke="{ink}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.7"/></g>')
+
+
+def _pool_office(c):
+    a = c["accent"]; g = c["sign"]; wt = c["water"]
+    wall = (f'<defs><linearGradient id="poW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/>'
+            f'<stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient>'
+            f'<linearGradient id="poP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{wt}"/><stop offset="1" stop-color="#1F7FA8"/></linearGradient></defs>'
+            f'<rect width="{PW}" height="{PH}" fill="url(#poW)"/>')
+    # interior window onto the pool hall (behind the presenter, centre-right)
+    lanes = ''.join(f'<path d="M150 {y} L430 {y}" stroke="{col}" stroke-width="2.4" stroke-dasharray="5 3"/>' for y, col in ((178, "#E94F4F"), (204, "#F2D04B"), (230, "#E94F4F")))
+    ripples = ''.join(f'<path d="M{x} {y} q6 -3 12 0" stroke="#FFFFFF" stroke-width="1.2" fill="none" opacity="0.45"/>' for x, y in ((170, 190), (230, 216), (300, 192), (360, 220), (400, 242), (196, 244), (340, 170)))
+    flags = ''.join(f'<path d="M{x} 128 L{x + 8} 140 L{x + 16} 128" fill="{col}"/>' for x, col in zip(range(150, 430, 16), ["#E94F4F", "#FFFFFF", "#2F6FB5"] * 6))
+    window = ('<rect x="140" y="108" width="296" height="150" fill="#DCEFF5"/>'
+              '<rect x="140" y="150" width="296" height="108" fill="url(#poP)"/>'
+              '<rect x="140" y="138" width="296" height="12" fill="#E8E2D2"/>'
+              f'{lanes}{ripples}'
+              '<path d="M140 126 L436 126" stroke="#8A97A3" stroke-width="1"/>' + flags +
+              # pace clock on the far wall of the pool hall
+              '<circle cx="404" cy="120" r="11" fill="#FFFFFF" stroke="#2E3440" stroke-width="2"/><path d="M404 120 L404 112 M404 120 L410 123" stroke="#E94F4F" stroke-width="1.6" stroke-linecap="round"/>'
+              '<rect x="140" y="108" width="296" height="150" fill="none" stroke="#7C8894" stroke-width="5"/>'
+              '<path d="M288 108 L288 258" stroke="#7C8894" stroke-width="4"/>'
+              '<path d="M160 116 L200 250 M300 116 L330 210" stroke="#FFFFFF" stroke-width="5" opacity="0.18"/>')
+    glow = '<circle cx="220" cy="250" r="180" fill="#FFFFFF" opacity="0.12"/>'
+    sign = (f'<rect x="138" y="10" width="164" height="52" rx="6" fill="{g}"/><rect x="142" y="14" width="156" height="44" rx="4" fill="none" stroke="{a}" stroke-width="0.9"/>'
+            + _fernmoor_mark(162, 38, 1.0, col=a, ink="#BFE6F2")
+            + '<text x="236" y="29" font-family="Inter" font-weight="800" font-size="10.5" fill="#F4F1EA" text-anchor="middle" letter-spacing="1.4">FERNMOOR</text>'
+            f'<text x="236" y="40" font-family="Inter" font-weight="800" font-size="5.6" fill="{a}" text-anchor="middle" letter-spacing="1.6">LEISURE TRUST</text>'
+            '<text x="236" y="51" font-family="Inter" font-weight="700" font-size="4.4" fill="#BFE6F2" text-anchor="middle" letter-spacing="0.6">POOLS · GYMS · OPERATIONS</text>')
+    # whiteboard: the seven questions the reader will ask, three ticked (top left)
+    qs = ("WHO IS IT FOR?", "WHAT DID WE FIND?", "WHERE'S IT FROM?", "TRUST THE NUMBER?", "WHAT'S THE CHART?", "PLAIN ENGLISH?", "SO WHAT?")
+    rows = ''
+    for i, t in enumerate(qs):
+        y = 44 + i * 11.5
+        rows += f'<text x="16" y="{y:.1f}" font-family="Inter" font-weight="800" font-size="5" fill="#2F6FB5">{i + 1}</text>'
+        rows += f'<text x="24" y="{y:.1f}" font-family="Inter" font-weight="700" font-size="4.9" fill="#2E3440">{t}</text>'
+        if i < 3:
+            rows += f'<path d="M106 {y - 3:.1f} L108.5 {y:.1f} L113 {y - 6:.1f}" stroke="#2E8B57" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
+    board = ('<rect x="6" y="14" width="118" height="114" rx="3" fill="#B9C2CB"/><rect x="9" y="17" width="112" height="108" rx="2" fill="#FFFFFF"/>'
+             '<text x="65" y="27" font-family="Inter" font-weight="800" font-size="5.6" fill="#2E3440" text-anchor="middle" letter-spacing="0.6">BOARD REPORT</text>'
+             f'<text x="65" y="34.5" font-family="Inter" font-weight="800" font-size="4.6" fill="{g}" text-anchor="middle" letter-spacing="0.6">EARLY SWIMS · 7 QUESTIONS</text>'
+             + rows + '<rect x="40" y="125" width="50" height="4" rx="1" fill="#9AA3AD"/><rect x="46" y="122" width="8" height="3" rx="1" fill="#2F6FB5"/><rect x="58" y="122" width="8" height="3" rx="1" fill="#E94F4F"/>')
+
+    def note(x, y, rot, fill, lines):
+        out = f'<g transform="rotate({rot} {x + 21} {y + 18})"><rect x="{x}" y="{y}" width="42" height="36" fill="{fill}"/>'
+        for i, (t, col) in enumerate(lines):
+            out += f'<text x="{x + 21}" y="{y + 11 + i * 8}" font-family="Inter" font-weight="800" font-size="4.5" fill="{col}" text-anchor="middle">{t}</text>'
+        return out + '</g>'
+    notes = (note(8, 140, -4, "#FFF3B0", (("EVERY", "#2E3440"), ("NUMBER", "#2E3440"), ("→ A CELL", "#C8323E"))) +
+             note(58, 146, 5, "#D7F0E4", (("NO MEMBER", "#2E3440"), ("NAMES", "#2E3440"), ("IN AI", "#C8323E"))))
+    # printed chart pinned up: one message per chart (left, lower)
+    bars = ''.join(f'<rect x="{18 + i * 14}" y="{238 - h}" width="9" height="{h}" fill="{"#2F6FB5" if i != 3 else a}"/>' for i, h in enumerate((14, 18, 16, 30, 20)))
+    chart = ('<rect x="10" y="190" width="84" height="58" fill="#FFFFFF" stroke="#C9CED4" stroke-width="0.8"/>'
+             '<circle cx="52" cy="192" r="2.2" fill="#C8323E"/>'
+             '<text x="52" y="201" font-family="Inter" font-weight="800" font-size="4.4" fill="#2E3440" text-anchor="middle">EARLY SWIMS: WHO COMES?</text>'
+             '<path d="M15 238 L90 238 M15 238 L15 206" stroke="#5A6472" stroke-width="0.8"/>' + bars)
+    # desk with laptop, printed draft, mug
+    desk = ('<rect x="-10" y="272" width="460" height="14" fill="#C9B79A"/><rect x="-10" y="272" width="460" height="3" fill="#E0D2B8"/>'
+            '<path d="M-10 286 L450 286 L450 640 L-10 640 Z" fill="#A8977C"/>'
+            f'<rect x="-10" y="286" width="460" height="5" fill="{g}"/>')
+    draft = ('<g transform="rotate(-6 60 262)"><rect x="34" y="246" width="50" height="28" fill="#FFFFFF" stroke="#C9CED4" stroke-width="0.8"/>'
+             '<text x="59" y="255" font-family="Inter" font-weight="800" font-size="4.6" fill="#2E3440" text-anchor="middle">DRAFT v3</text>'
+             + ''.join(f'<rect x="38" y="{259 + i * 4}" width="{40 - (i % 2) * 10}" height="1.6" fill="#AEB6BF"/>' for i in range(3))
+             + f'<path d="M72 262 l3 3 l6 -7" stroke="#2E8B57" stroke-width="1.4" fill="none"/></g>')
+    laptop = ('<path d="M352 238 L420 238 L424 272 L348 272 Z" fill="#3A4250"/><rect x="356" y="242" width="64" height="26" fill="#E9F1F7"/>'
+              + ''.join(f'<rect x="360" y="{246 + i * 5}" width="{48 - i * 6}" height="2" fill="{"#2F6FB5" if i == 0 else "#9AA6B2"}"/>' for i in range(4))
+              + '<path d="M340 272 L432 272 L428 277 L344 277 Z" fill="#59616E"/>')
+    mug = (f'<rect x="318" y="254" width="20" height="22" rx="4" fill="{a}"/><path d="M338 259 Q346 261 344 268 Q342 273 338 271" stroke="{a}" stroke-width="3.2" fill="none"/>'
+           + _fernmoor_mark(328, 268, 0.4, col="#FFFFFF", ink="#FFFFFF"))
+    return f"""{wall}{window}{glow}{sign}{board}{notes}{chart}{desk}{draft}{laptop}"""
+
+
+def _ribbed_cardigan_pendant(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; tee = c["tee"]; a = c["accent"]; g = c["sign"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    rib = ''.join(f'<path d="M{x} 456 L{x + (x - 220) * 0.04:.1f} 640" stroke="{sh}" stroke-width="1.6" opacity="0.45"/>' for x in range(44, 400, 8))
+    buttons = ''.join(f'<circle cx="220" cy="{y}" r="4.2" fill="#E9D9B0" stroke="#A88A4E" stroke-width="1"/><circle cx="219" cy="{y - 1}" r="1.2" fill="#FFFFFF" opacity="0.6"/>' for y in (566, 598, 630))
+    return f"""
+    <defs><clipPath id="rcT"><path d="{torso}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <g clip-path="url(#rcT)">{rib}
+      <path d="M92 500 C88 560 90 600 96 640 M348 500 C352 560 350 600 344 640" stroke="{sh}" stroke-width="3.5" fill="none"/>
+    </g>
+    <!-- white tee in a deep V neckline -->
+    <path d="M178 448 Q220 474 262 448 L220 552 Z" fill="{tee}"/>
+    <path d="M184 452 Q220 476 256 452" stroke="#D8D3C8" stroke-width="2.4" fill="none"/>
+    <!-- fine gold chain with a small wave pendant -->
+    <path d="M196 458 Q220 506 244 458" stroke="#C9A24A" stroke-width="1.4" fill="none"/>
+    <circle cx="220" cy="486" r="5" fill="#C9A24A"/><path d="M216.5 486 q1.8 -2 3.5 0 t3.5 0" stroke="#FFFFFF" stroke-width="1" fill="none"/>
+    <!-- ribbed button band edges of the cardigan -->
+    <path d="M172 446 L220 556 L220 640 L206 640 L206 560 L164 452 Z" fill="{sh}"/>
+    <path d="M268 446 L220 556 L220 640 L234 640 L234 560 L276 452 Z" fill="{sh}"/>
+    {''.join(f'<path d="M{172 + i * 4.4:.1f} {448 + i * 10} l-8 3" stroke="{o}" stroke-width="1" opacity="0.6"/>' for i in range(10))}
+    {buttons}
+    <!-- lanyard and badge -->
+    <path d="M190 456 C188 500 192 540 198 570 M250 456 C252 500 250 540 244 570" stroke="{g}" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <rect x="192" y="566" width="12" height="8" rx="2" fill="#9AA3AD"/><rect x="238" y="566" width="12" height="8" rx="2" fill="#9AA3AD"/>
+    <rect x="180" y="572" width="82" height="42" rx="4" fill="#FFFFFF" stroke="#9AA6B2" stroke-width="1"/>
+    <rect x="180" y="572" width="82" height="10" rx="4" fill="{g}"/><rect x="180" y="578" width="82" height="4" fill="{g}"/>
+    <text x="221" y="579.6" font-family="Inter" font-weight="800" font-size="4.4" fill="{a}" text-anchor="middle" letter-spacing="0.6">FERNMOOR</text>
+    <text x="221" y="597" font-family="Inter" font-weight="800" font-size="8.6" fill="#2B3440" text-anchor="middle">TALA</text>
+    <text x="221" y="607" font-family="Inter" font-weight="700" font-size="3.9" fill="#5A6472" text-anchor="middle" letter-spacing="0.3">OPERATIONS ANALYST</text>
+    <circle cx="128" cy="540" r="11" fill="{g}" stroke="{a}" stroke-width="1.2"/>
+    {_fernmoor_mark(128, 544, 0.55, col=a, ink="#BFE6F2")}"""
+
+
+def _long_straight_pearl_pins(c):
+    h = c["hair"]; hl = c["hair_light"]
+    # long straight glossy hair with a centre part, framing the face and falling over the shoulders
+    crown = (f'<path d="M120 300 C102 190 156 126 220 126 C284 126 338 190 320 300 C314 262 300 230 282 214 '
+             f'C262 200 238 192 220 190 C202 192 178 200 158 214 C140 230 126 262 120 300 Z" fill="{h}"/>')
+    sides = (f'<path d="M128 240 C110 300 108 380 116 450 L132 458 L146 452 L158 458 C150 380 146 310 154 250 Z" fill="{h}"/>'
+             f'<path d="M312 240 C330 300 332 380 324 450 L308 458 L294 452 L282 458 C290 380 294 310 286 250 Z" fill="{h}"/>')
+    shine = ''.join(f'<path d="{d}" stroke="{hl}" stroke-width="3.2" fill="none" opacity="0.8" stroke-linecap="round"/>' for d in (
+        "M200 146 C176 158 156 180 144 210", "M240 146 C264 158 284 180 296 210",
+        "M130 300 C126 350 128 400 134 440", "M310 300 C314 350 312 400 306 440"))
+    part = '<path d="M220 128 L220 192" stroke="#000000" stroke-width="2.2" opacity="0.35" stroke-linecap="round"/>'
+    pins = ''.join(f'<circle cx="{x}" cy="{y}" r="4.2" fill="#F6F1E7" stroke="#D9CFBE" stroke-width="0.8"/><circle cx="{x - 1.2}" cy="{y - 1.2}" r="1.3" fill="#FFFFFF"/>' for x, y in ((168, 190), (158, 202), (150, 216)))
+    return crown + sides + shine + part + pins
+
+
+def _long_straight_pearl_pins_back(c):
+    hd = c["hair_dark"]
+    return (f'<path d="M122 236 C98 300 96 400 104 476 L124 484 L138 474 L152 482 L160 300 Z" fill="{hd}"/>'
+            f'<path d="M318 236 C342 300 344 400 336 476 L316 484 L302 474 L288 482 L280 300 Z" fill="{hd}"/>')
+
+REPORT_WRITER = dict(skin="#C99A72", skin_shade="#AE7F58", hair="#17131A", hair_light="#4A4250", hair_dark="#0D0A10",
+    outfit="#E0A63A", outfit_shade="#C48C26", tee="#FBF8F2", accent="#F2B84B", sign="#1F5E73", water="#5CC3DE",
+    wall_top="#EEF1EE", wall_bot="#D6DDD8", room="pool_office", outfit_style="ribbed_cardigan_pendant",
+    hair_style="long_straight_pearl_pins", glasses="thin")
+PRESENTERS["writing_reports"] = REPORT_WRITER
 
 
 class Presenter:

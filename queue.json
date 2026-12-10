@@ -2533,9 +2533,10 @@
     {
       "slug": "writing-reports",
       "title": "AI for Writing Reports at Work in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Cross-cutting: structuring a report, summarising sources, plain English, charts and executive summaries. Check every fact and figure against the source; protect confidential data; you own the conclusions.",
-      "claimed_at": "2026-12-10T17:19:54Z"
+      "claimed_at": "2026-12-10T17:19:54Z",
+      "file": "videos/AI-for-Writing-Reports-at-Work-in-2026.mp4"
     },
     {
       "slug": "learning-software",
