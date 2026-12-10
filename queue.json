@@ -2003,7 +2003,7 @@
     {
       "slug": "sports-coaches",
       "title": "AI for Sports Coaches in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Session plans, drills, team communication, video review workflow and admin. No medical or injury advice; safeguarding first; protect players' data, especially children's.",
       "claimed_at": "2026-12-07T16:50:00Z",
       "episode_module": "sports_coaches",
@@ -2027,7 +2027,9 @@
         "Spond (availability and reminders)",
         "Veo basketball camera",
         "Hudl Assist (human analysts)"
-      ]
+      ],
+      "youtube_id": "Ygxh2NTt-4c",
+      "published": "2026-12-10"
     },
     {
       "slug": "bakery-owners",
