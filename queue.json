@@ -2442,9 +2442,29 @@
     {
       "slug": "insurance-agents",
       "title": "AI for Insurance Brokers and Agents in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Client emails, meeting notes, policy-document summaries for staff, renewals admin and learning. No financial or legal advice; recommendations and suitability stay with licensed people; client data only in approved tools; follow the regulator's rules.",
-      "claimed_at": "2026-12-10T14:19:51Z"
+      "claimed_at": "2026-12-10T14:19:51Z",
+      "episode_module": "insurance_agents",
+      "file": "videos/AI-for-Insurance-Brokers-and-Agents-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:32 Tab 1: The enquiry",
+        "1:10 Tab 2: The fact-find",
+        "1:50 Tab 3: Wording for Kit",
+        "2:31 Tab 4: Renewal season",
+        "3:12 Tab 5: The claim call",
+        "3:51 Tab 6: Care and complaints",
+        "4:41 Tab 7: Learning and CPD",
+        "5:21 Three rules",
+        "6:02 Wrap-up"
+      ],
+      "tools": [
+        "Copilot in Outlook (Summary by Copilot, drafting)",
+        "Copilot in Teams meetings",
+        "Copilot in Word",
+        "ChatGPT study mode"
+      ]
     },
     {
       "slug": "security-officers",
