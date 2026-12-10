@@ -2385,9 +2385,28 @@
     {
       "slug": "welders",
       "title": "AI for Welders and Fabricators in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Quotes, cutting lists, job sheets, customer messages and study for qualifications. Weld procedures, codes and safety stay with qualified people, manufacturer instructions and official standards; no legal advice.",
-      "claimed_at": "2026-12-10T12:19:41Z"
+      "claimed_at": "2026-12-10T12:19:41Z",
+      "episode_module": "welders",
+      "file": "videos/AI-for-Welders-and-Fabricators-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:33 Prep: the enquiry",
+        "1:13 Tack: the site visit",
+        "1:51 Root: the quote",
+        "2:32 Fill: the cutting list",
+        "3:10 The line AI won't cross",
+        "4:01 Cap: sheet and handover",
+        "4:41 Inspect: study time",
+        "5:22 Three rules",
+        "6:03 Start with one pass"
+      ],
+      "tools": [
+        "ChatGPT (add photos or files: coating datasheet to a care note, checked against the original)",
+        "Gemini Notebook, formerly NotebookLM (flashcards and quizzes from your own notes)",
+        "HSE welding fume safety alert and welding risks guidance (Great Britain)"
+      ]
     },
     {
       "slug": "game-developers",

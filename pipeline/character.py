@@ -278,7 +278,11 @@ MUSEUM_OFFICER = dict(skin="#EBC2A6", skin_shade="#D4A487", hair="#D6D2CC", hair
     outfit="#4A5A6E", outfit_shade="#38465A", fleck="#8C9AAC", accent="#C9A040", shirt="#FFFFFF", check="#7FA6D1", tie="#2F5A44",
     silk="#A3302F", silk_shade="#7E2223", gold="#D9B45A", wall_top="#E6E2D8", wall_bot="#C9C2B2", room="museum_workroom",
     outfit_style="tweed_jacket_knit_tie", hair_style="silver_swept_back", glasses="wire_round", beard=True, freckles=True)
-PRESENTERS = {"museum_staff": MUSEUM_OFFICER, "civil_servant": CIVIL_SERVANT, "receptionist": RECEPTIONIST, "remote_worker": REMOTE_WORKER, "school_leader": HEADTEACHER, "tour_guide": TOUR_GUIDE, "physiotherapists": PHYSIO, "lecturer": LECTURER, "reviewee": REVIEWEE, "property_manager": PROPERTY_MANAGER, "firefighter": FIREFIGHTER, "care_worker": CARE_WORKER, "fashion_designer": FASHION_DESIGNER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
+WELDER = dict(skin="#D6A07A", skin_shade="#BC8560", hair="#A4472A", hair_light="#CC6E43", hair_dark="#7A321D",
+    outfit="#3A4048", outfit_shade="#2A2F36", leather="#B9824E", leather_shade="#93633A", accent="#E8A23A", sign="#2F4A3A",
+    cap="#1F3A5A", cap_shade="#142840", cap_print="#E8A23A", cap_under="#D9583A", wall_top="#BCC7CF", wall_bot="#9EABB5",
+    room="fab_shop", outfit_style="fr_shirt_leather_apron", hair_style="welding_cap_plait", glasses=False, earrings_stud="#C9CED4")
+PRESENTERS = {"welder": WELDER, "museum_staff": MUSEUM_OFFICER, "civil_servant": CIVIL_SERVANT, "receptionist": RECEPTIONIST, "remote_worker": REMOTE_WORKER, "school_leader": HEADTEACHER, "tour_guide": TOUR_GUIDE, "physiotherapists": PHYSIO, "lecturer": LECTURER, "reviewee": REVIEWEE, "property_manager": PROPERTY_MANAGER, "firefighter": FIREFIGHTER, "care_worker": CARE_WORKER, "fashion_designer": FASHION_DESIGNER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
 
 def _svg(body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW*2}" height="{PH*2}" viewBox="0 0 {PW} {PH}">{body}</svg>'
@@ -313,6 +317,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "fab_shop":
+        return _fab_shop(c)
     if c["room"] == "museum_workroom":
         return _museum_workroom(c)
     if c["room"] == "council_policy_office":
@@ -2918,6 +2924,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "fr_shirt_leather_apron":
+        return _fr_shirt_leather_apron(c)
     if c["outfit_style"] == "tweed_jacket_knit_tie":
         return _tweed_jacket_knit_tie(c)
     if c["outfit_style"] == "plum_collarless_blazer":
@@ -4246,7 +4254,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "silver_swept_back":
+    if c["hair_style"] == "welding_cap_plait":
+        hair = _welding_cap_plait(c)
+    elif c["hair_style"] == "silver_swept_back":
         hair = _silver_swept_back(c)
     elif c["hair_style"] == "silver_streak_layers":
         hair = _silver_streak_layers(c)
@@ -4886,6 +4896,8 @@ def head(c, mouth, blink):
         back = _braided_top_bun_back(c)
     if c["hair_style"] == "bobble_hat_waves":
         back = _bobble_hat_waves_back(c)
+    if c["hair_style"] == "welding_cap_plait":
+        back = _welding_cap_plait_back(c)
     if c["hair_style"] == "finger_wave_bob":
         back = _finger_wave_bob_back(c)
     if c["hair_style"] == "silver_streak_layers":
@@ -8658,6 +8670,167 @@ def _silver_swept_back(c):
         ("M256 206 C268 190 284 184 300 196", hl, 2.5), ("M152 232 C156 206 168 186 186 172", hd, 2), ("M212 204 C220 184 236 168 262 160", hd, 1.8),
         ("M244 206 C254 190 268 180 288 178", hd, 1.6)))
     return top + sides + combs
+
+
+def _larch_cone(x, y, k=1.0, col="#C98A3E", ink="#2F4A3A"):
+    # made-up Larchmoor emblem: a small larch cone on a twig with a needle tuft
+    scales = ''.join(f'<ellipse cx="{dx}" cy="{dy}" rx="4.2" ry="3.2" fill="{col}" stroke="{ink}" stroke-width="0.7"/>'
+                     for dx, dy in ((-3, 6), (3, 6), (0, 2), (-3.5, -1), (3.5, -1), (0, -4.5)))
+    tuft = ''.join(f'<path d="M0 -9 L{dx} {dy}" stroke="{ink}" stroke-width="1.1" stroke-linecap="round"/>'
+                   for dx, dy in ((-7, -14), (-3.5, -16), (0, -17), (3.5, -16), (7, -14)))
+    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-12 -9 L12 -9" stroke="{ink}" stroke-width="1.4" stroke-linecap="round"/>'
+            f'{tuft}{scales}</g>')
+
+
+def _fab_shop(c):
+    a = c["accent"]; gr = c["sign"]; o = c["outfit"]
+    ribs = ''.join(f'<rect x="{x}" y="0" width="6" height="276" fill="#000000" opacity="0.06"/><rect x="{x + 6}" y="0" width="2" height="276" fill="#FFFFFF" opacity="0.12"/>'
+                   for x in range(0, 440, 22))
+    wall = (f'<defs><linearGradient id="fbW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/>'
+            f'<stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient></defs><rect width="{PW}" height="{PH}" fill="url(#fbW)"/>{ribs}')
+    glow = '<circle cx="220" cy="250" r="190" fill="#FFFFFF" opacity="0.18"/>'
+    sign = (f'<rect x="140" y="10" width="160" height="50" rx="3" fill="{gr}"/><rect x="144" y="14" width="152" height="42" rx="2" fill="none" stroke="{a}" stroke-width="0.9"/>'
+            + _larch_cone(163, 37, 0.85, col=a, ink="#F4EEE4")
+            + '<text x="232" y="28" font-family="Inter" font-weight="800" font-size="10" fill="#F4EEE4" text-anchor="middle" letter-spacing="1.2">LARCHMOOR</text>'
+            '<text x="232" y="38.5" font-family="Inter" font-weight="700" font-size="5.4" fill="#F4EEE4" text-anchor="middle" letter-spacing="1.4">FABRICATION</text>'
+            f'<text x="232" y="50" font-family="Inter" font-weight="800" font-size="4.6" fill="{a}" text-anchor="middle" letter-spacing="0.6">GATES · RAILINGS · REPAIRS</text>')
+    # whiteboard with the job and the seven steps (top left)
+    steps = ("PREP", "TACK", "ROOT", "FILL", "THE LINE", "CAP", "INSPECT")
+    rows = ''
+    for i, s in enumerate(steps):
+        y = 52 + i * 11
+        rows += f'<rect x="16" y="{y - 6}" width="7" height="7" fill="none" stroke="#2E3440" stroke-width="0.8"/>'
+        if i < 3:
+            rows += f'<path d="M17 {y - 3} L19.5 {y} L24 {y - 8}" stroke="#2E8B57" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+        rows += f'<text x="28" y="{y}" font-family="Inter" font-weight="800" font-size="6" fill="{"#B5462E" if s == "THE LINE" else "#2E3440"}">{s}</text>'
+    board = ('<rect x="6" y="12" width="114" height="134" rx="3" fill="#9AA3AD"/><rect x="10" y="16" width="106" height="126" fill="#FBFBF8"/>'
+             '<text x="63" y="28" font-family="Inter" font-weight="800" font-size="6.2" fill="#2B5DA8" text-anchor="middle">SUNITA · GATE</text>'
+             '<text x="63" y="37" font-family="Inter" font-weight="700" font-size="5" fill="#2B5DA8" text-anchor="middle">+ 2 RAILING PANELS</text>'
+             + rows +
+             # little gate sketch in marker
+             '<g stroke="#2E3440" stroke-width="1" fill="none"><rect x="78" y="58" width="32" height="40"/>'
+             + ''.join(f'<path d="M{x} 58 L{x} 98"/>' for x in (86, 94, 102))
+             + '<path d="M78 70 L110 70 M78 88 L110 88"/><path d="M86 56 L86 52 M94 56 L94 52 M102 56 L102 52"/></g>'
+             '<text x="94" y="106" font-family="Inter" font-weight="700" font-size="4" fill="#5D6872" text-anchor="middle">SIZES: MY TAPE</text>'
+             '<rect x="18" y="138" width="22" height="3" rx="1.5" fill="#2B5DA8"/><rect x="44" y="138" width="22" height="3" rx="1.5" fill="#D9534F"/>')
+    def note(x, y, rot, fill, lines):
+        out = f'<g transform="rotate({rot} {x + 19} {y + 18})"><rect x="{x}" y="{y}" width="38" height="36" fill="{fill}"/>'
+        for i, (t, col) in enumerate(lines):
+            out += f'<text x="{x + 19}" y="{y + 12 + i * 8}" font-family="Inter" font-weight="800" font-size="4.6" fill="{col}" text-anchor="middle">{t}</text>'
+        return out + '</g>'
+    notes = (note(126, 76, -5, "#FFF3B0", (("CHECK IT", "#2E3440"), ("LIKE", "#2E3440"), ("A WELD", "#B5462E")))
+             + note(276, 76, 5, "#FFD3B8", (("WPS?", "#B5462E"), ("NOT A", "#2E3440"), ("CHATBOT", "#2E3440"))))
+    # steel bar stock on a wall rack (left, under the board)
+    rack = ('<rect x="10" y="160" width="6" height="104" fill="#4A525C"/><rect x="108" y="160" width="6" height="104" fill="#4A525C"/>'
+            + ''.join(f'<rect x="6" y="{y}" width="112" height="3" fill="#3A414A"/>' for y in (184, 222, 260))
+            + ''.join(f'<rect x="{2 + j * 3}" y="{y - h}" width="118" height="{h}" rx="1" fill="{col}"/>'
+                      for y, bars in ((184, ((5, "#7E8790"), (4, "#69727C"), (6, "#8D96A0"))), (222, ((8, "#5E666F"), (5, "#7E8790"), (4, "#9AA3AD"))), (260, ((10, "#6E767F"), (6, "#848D97"))))
+                      for j, (h, col) in enumerate(bars) for _ in [0] if True)
+            + '<rect x="40" y="190" width="44" height="12" fill="#F4EEE4"/><text x="62" y="198.5" font-family="Inter" font-weight="800" font-size="5" fill="#2E3440" text-anchor="middle">FLAT BAR</text>')
+    # extraction arm and hood, welding helmet on a hook (right)
+    right = ('<circle cx="430" cy="22" r="7" fill="#3A414A"/>'
+             '<path d="M430 22 L388 70 L404 128" stroke="#E8B530" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/>'
+             '<path d="M430 22 L388 70 L404 128" stroke="#2E3440" stroke-width="12" fill="none" stroke-dasharray="2 6" opacity="0.35"/>'
+             '<circle cx="388" cy="70" r="7" fill="#3A414A"/>'
+             '<path d="M384 128 L424 128 L436 160 L372 160 Z" fill="#E8B530" stroke="#B88A1E" stroke-width="1.2"/>'
+             '<ellipse cx="404" cy="160" rx="32" ry="5" fill="#2E3440"/>'
+             '<text x="404" y="148" font-family="Inter" font-weight="800" font-size="5" fill="#2E3440" text-anchor="middle">EXTRACTION</text>'
+             # helmet
+             '<circle cx="356" cy="182" r="3" fill="#3A414A"/>'
+             '<path d="M336 196 C336 180 376 180 376 196 L378 236 C378 250 334 250 334 236 Z" fill="#2B3038"/>'
+             '<rect x="342" y="204" width="28" height="12" rx="2" fill="#2E6B5E" stroke="#11151A" stroke-width="2"/>'
+             '<rect x="345" y="206" width="9" height="3" fill="#FFFFFF" opacity="0.35"/>'
+             f'<circle cx="345" cy="230" r="5" fill="{a}"/>' + _larch_cone(345, 231, 0.3, col="#F4EEE4", ink="#2F4A3A")
+             # leather gloves hanging
+             + '<circle cx="410" cy="182" r="2.5" fill="#3A414A"/>'
+             '<path d="M402 186 L418 186 L422 214 L426 238 L420 240 L416 222 L414 244 L408 244 L406 222 L402 240 L397 238 L400 214 Z" fill="#C28A52" stroke="#8E5E32" stroke-width="1"/>'
+             '<rect x="400" y="186" width="20" height="14" fill="#A8743E"/>')
+    bench = ('<rect x="-10" y="274" width="460" height="14" fill="#5A626B"/><rect x="-10" y="274" width="460" height="3" fill="#8A939C"/>'
+             '<path d="M-10 288 L450 288 L450 640 L-10 640 Z" fill="#8E98A1"/>'
+             f'<rect x="-10" y="288" width="460" height="5" fill="{gr}"/>')
+    # cutting-list clipboard and a soapstone marker (left of bench)
+    left = ('<g transform="rotate(-6 50 258)"><rect x="22" y="232" width="56" height="46" rx="3" fill="#8C6A44"/><rect x="26" y="238" width="48" height="38" fill="#FFFFFF"/>'
+            '<rect x="40" y="228" width="20" height="8" rx="2" fill="#9AA3AD"/>'
+            '<text x="50" y="245" font-family="Inter" font-weight="800" font-size="4.4" fill="#2E3440" text-anchor="middle">CUT LIST</text>'
+            + ''.join(f'<rect x="30" y="{250 + i * 5}" width="{22 - (i % 2) * 6}" height="1.6" fill="#9AA3AD"/><rect x="58" y="{250 + i * 5}" width="10" height="1.6" fill="#2E3440"/>'
+                      + f'<path d="M70 {249 + i * 5} l1.5 2 l3 -4" stroke="#2E8B57" stroke-width="0.9" fill="none"/>' for i in range(5))
+            + '</g>'
+            '<rect x="88" y="268" width="26" height="5" rx="1" fill="#F2F0EA" transform="rotate(-10 100 270)"/>')
+    # tape measure and mug (right of bench)
+    right2 = ('<rect x="336" y="252" width="28" height="24" rx="6" fill="#F2C230" stroke="#B8901A" stroke-width="1.2"/><circle cx="350" cy="264" r="6" fill="#2E3440"/>'
+              '<path d="M364 270 L390 272" stroke="#F2E7A0" stroke-width="3"/>'
+              f'<rect x="398" y="250" width="22" height="26" rx="4" fill="{o}"/><path d="M420 256 Q429 258 427 265 Q425 271 420 269" stroke="{o}" stroke-width="3.5" fill="none"/>'
+              + _larch_cone(409, 264, 0.45, col=a, ink="#F4EEE4"))
+    return f"""{wall}{glow}{sign}{board}{notes}{rack}{right}{bench}{left}{right2}"""
+
+
+def _fr_shirt_leather_apron(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; lt = c["leather"]; ls = c["leather_shade"]; a = c["accent"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    apron = "M150 520 C160 512 280 512 290 520 L300 640 L140 640 Z"
+    return f"""
+    <defs><clipPath id="frT"><path d="{torso}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <g clip-path="url(#frT)">
+      <path d="M92 500 C88 560 90 600 96 640 M348 500 C352 560 350 600 344 640" stroke="{sh}" stroke-width="3" fill="none"/>
+      <path d="M220 470 L220 640" stroke="{sh}" stroke-width="2.5"/>
+      {''.join(f'<circle cx="226" cy="{y}" r="3" fill="{sh}"/>' for y in (488, 512))}
+      <rect x="104" y="496" width="44" height="44" rx="3" fill="{sh}" opacity="0.55"/><path d="M102 494 L150 494 L148 508 L104 508 Z" fill="{sh}"/>
+      <rect x="292" y="496" width="44" height="44" rx="3" fill="{sh}" opacity="0.55"/><path d="M290 494 L338 494 L336 508 L292 508 Z" fill="{sh}"/>
+      <rect x="306" y="474" width="7" height="26" rx="2" fill="#F2F0EA" transform="rotate(-6 309 486)"/>
+      <rect x="318" y="480" width="4" height="22" rx="1.5" fill="#C9CED4"/>
+    </g>
+    <path d="M196 450 L220 478 L244 450 L250 456 L222 492 L218 492 L190 456 Z" fill="{sh}"/>
+    <path d="M172 446 L196 450 L214 486 L186 478 Z M268 446 L244 450 L226 486 L254 478 Z" fill="{o}" stroke="{sh}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M160 520 C166 490 172 470 180 452 M280 520 C274 490 268 470 260 452" stroke="{ls}" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="{apron}" fill="{lt}"/>
+    <path d="M150 520 C160 512 280 512 290 520 L291 530 C280 522 160 522 149 530 Z" fill="{ls}"/>
+    {''.join(f'<path d="M{x} 534 C{x + 3} 570 {x - 2} 600 {x + 2} 640" stroke="{ls}" stroke-width="1.2" fill="none" opacity="0.6"/>' for x in (176, 214, 252))}
+    {''.join(f'<circle cx="{x}" cy="526" r="2.4" fill="#C9CED4"/>' for x in (158, 282))}
+    <path d="M170 560 L270 560 M170 560 L172 604 L268 604 L270 560" stroke="{ls}" stroke-width="2" fill="none" stroke-dasharray="3 3"/>
+    <g transform="translate(256 548)"><circle r="10" fill="{c["sign"]}" stroke="{a}" stroke-width="1.4"/></g>
+    {_larch_cone(256, 550, 0.42, col=a, ink="#F4EEE4")}
+    <rect x="300" y="580" width="74" height="30" rx="4" fill="#FFFFFF" stroke="#9AA6B2" stroke-width="1"/>
+    <rect x="300" y="580" width="74" height="9" rx="4" fill="{c["sign"]}"/><rect x="300" y="585" width="74" height="4" fill="{c["sign"]}"/>
+    <text x="337" y="587" font-family="Inter" font-weight="800" font-size="4.4" fill="{a}" text-anchor="middle" letter-spacing="0.6">LARCHMOOR</text>
+    <text x="337" y="599" font-family="Inter" font-weight="800" font-size="7.4" fill="#2B3440" text-anchor="middle">FFION</text>
+    <text x="337" y="606" font-family="Inter" font-weight="700" font-size="4" fill="#5A6472" text-anchor="middle" letter-spacing="0.4">FABRICATOR</text>"""
+
+
+def _welding_cap_plait(c):
+    h = c["hair"]; hl = c["hair_light"]; cp = c["cap"]; cs = c["cap_shade"]; ac = c["cap_print"]
+    # wisps of copper hair at the temples, below the cap
+    wisps = (f'<path d="M128 236 C120 262 124 292 132 312 C138 296 140 272 146 246 Z" fill="{h}"/>'
+             f'<path d="M312 236 C320 262 316 292 308 312 C302 296 300 272 294 246 Z" fill="{h}"/>'
+             f'<path d="M134 250 C130 270 132 288 136 300 M306 250 C310 270 308 288 304 300" stroke="{hl}" stroke-width="2" fill="none" opacity="0.7"/>')
+    crown = "M124 250 C114 178 166 134 222 134 C278 134 330 178 316 250 C298 232 266 222 220 222 C174 222 142 232 124 250 Z"
+    stars = ''.join(f'<path d="M{x} {y - 4} L{x + 1.2} {y - 1.2} L{x + 4} {y} L{x + 1.2} {y + 1.2} L{x} {y + 4} L{x - 1.2} {y + 1.2} L{x - 4} {y} L{x - 1.2} {y - 1.2} Z" fill="{ac}"/>'
+                    for x, y in ((160, 176), (196, 156), (240, 152), (280, 170), (300, 204), (140, 212), (178, 204), (218, 188), (258, 200), (206, 166)))
+    cap = (f'<defs><clipPath id="wcC"><path d="{crown}"/></clipPath></defs>'
+           f'<path d="{crown}" fill="{cp}"/>'
+           f'<g clip-path="url(#wcC)">{stars}<path d="M222 134 L220 222 M170 146 C160 180 158 206 162 228 M274 146 C284 180 286 206 282 228" stroke="{cs}" stroke-width="2" fill="none" opacity="0.8"/></g>'
+           # short brim flipped up at the front, showing the lighter underside
+           f'<path d="M168 226 C190 214 250 214 272 226 L268 206 C248 196 192 196 172 206 Z" fill="{c["cap_under"]}" stroke="{cs}" stroke-width="2" stroke-linejoin="round"/>'
+           f'<path d="M180 212 C200 204 240 204 260 212" stroke="{cs}" stroke-width="1" fill="none" stroke-dasharray="2 2"/>'
+           f'<path d="M124 250 C142 232 174 222 220 222 C266 222 298 232 316 250" stroke="{cs}" stroke-width="3" fill="none"/>')
+    return wisps + cap
+
+
+def _welding_cap_plait_back(c):
+    h = c["hair"]; hd = c["hair_dark"]; hl = c["hair_light"]
+    # thick plait over her right shoulder (viewer's left), ending in a band
+    segs = ''
+    for i in range(8):
+        y = 300 + i * 22
+        x = 112 - i * 2
+        segs += (f'<ellipse cx="{x - 5}" cy="{y}" rx="13" ry="14" fill="{h}" transform="rotate(-25 {x - 5} {y})"/>'
+                 f'<ellipse cx="{x + 7}" cy="{y + 11}" rx="13" ry="14" fill="{hd}" transform="rotate(25 {x + 7} {y + 11})"/>'
+                 f'<path d="M{x - 12} {y - 4} Q{x - 4} {y + 4} {x + 2} {y + 8}" stroke="{hl}" stroke-width="2" fill="none" opacity="0.6"/>')
+    tail = (f'<rect x="88" y="474" width="26" height="8" rx="3" fill="{c["cap"]}"/>'
+            f'<path d="M90 482 C86 498 92 508 100 514 C108 508 116 498 112 482 Z" fill="{h}"/>')
+    return f'<path d="M124 260 C112 280 108 296 110 306 L140 312 L138 262 Z" fill="{hd}"/>' + segs + tail
+
 
 class Presenter:
     def __init__(self, cfg=STUDENT):
