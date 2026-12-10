@@ -2383,8 +2383,9 @@
     {
       "slug": "welders",
       "title": "AI for Welders and Fabricators in 2026",
-      "status": "todo",
-      "note": "Quotes, cutting lists, job sheets, customer messages and study for qualifications. Weld procedures, codes and safety stay with qualified people, manufacturer instructions and official standards; no legal advice."
+      "status": "in_progress",
+      "note": "Quotes, cutting lists, job sheets, customer messages and study for qualifications. Weld procedures, codes and safety stay with qualified people, manufacturer instructions and official standards; no legal advice.",
+      "claimed_at": "2026-12-10T12:19:41Z"
     },
     {
       "slug": "game-developers",
