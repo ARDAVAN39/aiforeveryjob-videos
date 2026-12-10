@@ -2034,7 +2034,7 @@
     {
       "slug": "bakery-owners",
       "title": "AI for Bakery and Cafe Owners in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Menus, recipes scaling workflow, stock, rotas, social posts and admin. Allergen and food-safety information from labels and official guidance, never a chatbot; no legal or financial advice.",
       "claimed_at": "2026-12-07T17:20:00Z",
       "episode_module": "bakery_owners",
@@ -2059,7 +2059,9 @@
         "FSA allergen guidance and the 14 allergens",
         "FSA prepacked for direct sale (Natasha's Law) guidance",
         "FSA Safer food, better business"
-      ]
+      ],
+      "youtube_id": "v8UovPkK3EU",
+      "published": "2026-12-10"
     },
     {
       "slug": "teaching-assistants",
