@@ -282,7 +282,10 @@ WELDER = dict(skin="#D6A07A", skin_shade="#BC8560", hair="#A4472A", hair_light="
     outfit="#3A4048", outfit_shade="#2A2F36", leather="#B9824E", leather_shade="#93633A", accent="#E8A23A", sign="#2F4A3A",
     cap="#1F3A5A", cap_shade="#142840", cap_print="#E8A23A", cap_under="#D9583A", wall_top="#BCC7CF", wall_bot="#9EABB5",
     room="fab_shop", outfit_style="fr_shirt_leather_apron", hair_style="welding_cap_plait", glasses=False, earrings_stud="#C9CED4")
-PRESENTERS = {"welder": WELDER, "museum_staff": MUSEUM_OFFICER, "civil_servant": CIVIL_SERVANT, "receptionist": RECEPTIONIST, "remote_worker": REMOTE_WORKER, "school_leader": HEADTEACHER, "tour_guide": TOUR_GUIDE, "physiotherapists": PHYSIO, "lecturer": LECTURER, "reviewee": REVIEWEE, "property_manager": PROPERTY_MANAGER, "firefighter": FIREFIGHTER, "care_worker": CARE_WORKER, "fashion_designer": FASHION_DESIGNER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
+GAME_DEV = dict(skin="#6B4330", skin_shade="#553322", hair="#151112", hair_light="#4A3A34", outfit="#D8673F", outfit_shade="#B04F2E",
+    print="#F6E7C8", tee="#F4F1EA", teal="#3FB5A8", accent="#E8774A", wall_top="#E4ECE8", wall_bot="#C2D3CD",
+    room="indie_game_studio", outfit_style="camp_collar_wave_shirt", hair_style="twist_high_top", glasses="round_thick", beard=True)
+PRESENTERS = {"game_developer": GAME_DEV, "welder": WELDER, "museum_staff": MUSEUM_OFFICER, "civil_servant": CIVIL_SERVANT, "receptionist": RECEPTIONIST, "remote_worker": REMOTE_WORKER, "school_leader": HEADTEACHER, "tour_guide": TOUR_GUIDE, "physiotherapists": PHYSIO, "lecturer": LECTURER, "reviewee": REVIEWEE, "property_manager": PROPERTY_MANAGER, "firefighter": FIREFIGHTER, "care_worker": CARE_WORKER, "fashion_designer": FASHION_DESIGNER, "flight_attendant": CABIN_CREW, "career_change": CAREER_CHANGE, "ta": TA, "bakery_owner": BAKER, "sports_coach": SPORTS_COACH, "interior_designer": INTERIOR_DESIGNER, "travel_agent": TRAVEL_AGENT, "carpenter": CARPENTER, "presenter_coach": PRESENTER_COACH, "it_support": IT_SUPPORT, "cleaning_owner": CLEANER, "spreadsheet_worker": SPREADSHEET, "paramedic": PARAMEDIC, "landscaper": LANDSCAPER, "meetings": MEETINGS, "musician": MUSICIAN, "childcare": CHILDCARE, "recruiter": RECRUITER, "creator": CREATOR, "plumber": PLUMBER, "email_writer": EMAIL_WRITER, "new_starter": NEW_STARTER, "writer": WRITER, "nonprofit": NONPROFIT, "construction_manager": CONSTRUCTION, "therapist": THERAPIST, "police": POLICE, "pilot": PILOT, "hairdresser": HAIRDRESSER, "mechanic": MECHANIC, "language_learner": LANGUAGE_LEARNER, "admin_assistant": ADMIN_ASSISTANT, "hospitality": HOSPITALITY, "engineer": ENGINEER, "retail": RETAIL, "librarian": LIBRARIAN, "video_editor": VIDEO_EDITOR, "event_planner": EVENT_PLANNER, "consultant": CONSULTANT, "product_manager": PRODUCT_MANAGER, "interviewee": INTERVIEWEE, "logistics": LOGISTICS, "fitness_trainer": FITNESS, "farmer": FARMER, "veterinarian": VET, "translator": TRANSLATOR, "photographer": PHOTOGRAPHER, "social_worker": SOCIAL_WORKER, "project_manager": PROJECT_MANAGER, "analyst": ANALYST, "job_seeker": JOB_SEEKER, "chef": CHEF, "freelancer": FREELANCER, "electrician": ELECTRICIAN, "pharmacist": PHARMACIST, "architect": ARCHITECT, "journalist": JOURNALIST, "support": SUPPORT, "researcher": RESEARCHER, "realtor": REALTOR, "hr": HR, "sales": SALES, "designer": DESIGNER, "accountant": ACCOUNTANT, "marketer": MARKETER, "nurse": NURSE, "lawyer": LAWYER, "dentist": DENTIST, "shopowner": SHOPOWNER, "student": STUDENT, "manager": MANAGER, "teacher": TEACHER, "doctor": DOCTOR, "developer": DEVELOPER}
 
 def _svg(body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{PW*2}" height="{PH*2}" viewBox="0 0 {PW} {PH}">{body}</svg>'
@@ -317,6 +320,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "indie_game_studio":
+        return _indie_game_studio(c)
     if c["room"] == "fab_shop":
         return _fab_shop(c)
     if c["room"] == "museum_workroom":
@@ -2924,6 +2929,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "camp_collar_wave_shirt":
+        return _camp_collar_wave_shirt(c)
     if c["outfit_style"] == "fr_shirt_leather_apron":
         return _fr_shirt_leather_apron(c)
     if c["outfit_style"] == "tweed_jacket_knit_tie":
@@ -4254,7 +4261,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "welding_cap_plait":
+    if c["hair_style"] == "twist_high_top":
+        hair = _twist_high_top(c)
+    elif c["hair_style"] == "welding_cap_plait":
         hair = _welding_cap_plait(c)
     elif c["hair_style"] == "silver_swept_back":
         hair = _silver_swept_back(c)
@@ -8830,6 +8839,156 @@ def _welding_cap_plait_back(c):
     tail = (f'<rect x="88" y="474" width="26" height="8" rx="3" fill="{c["cap"]}"/>'
             f'<path d="M90 482 C86 498 92 508 100 514 C108 508 116 498 112 482 Z" fill="{h}"/>')
     return f'<path d="M124 260 C112 280 108 296 110 306 L140 312 L138 262 Z" fill="{hd}"/>' + segs + tail
+
+
+def _kettle_mark(x, y, k=1.0, col="#E8774A", ink="#FFFFFF"):
+    # made-up Kettlewick Games emblem: a round kettle whose lid knob is a little candle-wick flame
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<path d="M-10 -2 C-12 10 -8 14 0 14 C8 14 12 10 10 -2 C8 -8 -8 -8 -10 -2 Z" fill="{col}" stroke="{ink}" stroke-width="1.2"/>'
+            f'<path d="M10 2 L17 -5 L18 -3 L12 6 Z" fill="{col}" stroke="{ink}" stroke-width="1"/>'
+            f'<path d="M-10 0 C-17 0 -17 9 -9 9" stroke="{ink}" stroke-width="1.6" fill="none"/>'
+            f'<path d="M-7 -5 L7 -5" stroke="{ink}" stroke-width="1.4"/>'
+            f'<path d="M0 -6 L0 -9" stroke="{ink}" stroke-width="1"/>'
+            f'<path d="M0 -17 C3 -13 3 -10 0 -9 C-3 -10 -3 -13 0 -17 Z" fill="#F7D154"/></g>')
+
+
+def _tide_cart(x, y, k=1.0, body="#E8774A", wheel="#2E3440"):
+    # the made-up game's little delivery cart with a parcel
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<rect x="-10" y="-14" width="10" height="9" fill="#D9B45A" stroke="{wheel}" stroke-width="0.8"/>'
+            f'<path d="M-14 -6 L14 -6 L11 4 L-11 4 Z" fill="{body}" stroke="{wheel}" stroke-width="1"/>'
+            f'<path d="M14 -6 L20 -12" stroke="{wheel}" stroke-width="1.6" stroke-linecap="round"/>'
+            f'<circle cx="-7" cy="6" r="3.6" fill="{wheel}"/><circle cx="7" cy="6" r="3.6" fill="{wheel}"/></g>')
+
+
+def _indie_game_studio(c):
+    a = c["accent"]; t = c["teal"]; o = c["outfit"]
+    peg = ''.join(f'<circle cx="{x}" cy="{y}" r="1.1" fill="#000000" opacity="0.07"/>' for x in range(8, 440, 16) for y in range(8, 280, 16))
+    wall = (f'<defs><linearGradient id="igW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/>'
+            f'<stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient></defs><rect width="{PW}" height="{PH}" fill="url(#igW)"/>{peg}')
+    glow = '<circle cx="220" cy="250" r="190" fill="#FFFFFF" opacity="0.22"/>'
+    sign = (f'<rect x="140" y="10" width="160" height="50" rx="6" fill="#2B3445"/><rect x="144" y="14" width="152" height="42" rx="4" fill="none" stroke="{a}" stroke-width="0.9"/>'
+            + _kettle_mark(166, 38, 0.95, col=a, ink="#F4EEE4")
+            + '<text x="234" y="30" font-family="Inter" font-weight="800" font-size="10" fill="#F4EEE4" text-anchor="middle" letter-spacing="1.2">KETTLEWICK</text>'
+            f'<text x="234" y="41" font-family="Inter" font-weight="800" font-size="6" fill="{t}" text-anchor="middle" letter-spacing="2">GAMES</text>'
+            '<text x="234" y="51" font-family="Inter" font-weight="700" font-size="4.4" fill="#C9D3DE" text-anchor="middle" letter-spacing="0.6">INDIE STUDIO · 3 OF US</text>')
+    # milestone board (top left)
+    steps = ("PITCH", "GREY-BOX", "ALPHA", "PLAYTEST", "LOCALISE", "STORE PAGE", "LAUNCH")
+    rows = ''
+    for i, s in enumerate(steps):
+        y = 50 + i * 12
+        rows += f'<rect x="16" y="{y - 6}" width="7" height="7" rx="1.5" fill="none" stroke="#2E3440" stroke-width="0.8"/>'
+        if i < 3:
+            rows += f'<path d="M17 {y - 3} L19.5 {y} L24 {y - 8}" stroke="#2E8B57" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+        rows += f'<text x="28" y="{y}" font-family="Inter" font-weight="800" font-size="6" fill="#2E3440">{s}</text>'
+    board = ('<rect x="6" y="12" width="114" height="134" rx="3" fill="#8D97A3"/><rect x="10" y="16" width="106" height="126" fill="#FBFBF8"/>'
+             '<text x="63" y="28" font-family="Inter" font-weight="800" font-size="6.6" fill="#2B5DA8" text-anchor="middle">TIDECART</text>'
+             '<text x="63" y="36" font-family="Inter" font-weight="700" font-size="4.6" fill="#2B5DA8" text-anchor="middle">MILESTONES</text>'
+             + rows +
+             '<path d="M84 56 Q92 50 100 56 Q108 62 112 56" stroke="#2B7FA8" stroke-width="1.4" fill="none"/>'
+             + _tide_cart(96, 74, 0.55, body=a)
+             + '<path d="M80 86 L112 86" stroke="#2E3440" stroke-width="1"/>'
+             '<path d="M80 94 Q88 90 96 94 Q104 98 112 94" stroke="#2B7FA8" stroke-width="1.2" fill="none"/>'
+             '<text x="96" y="108" font-family="Inter" font-weight="700" font-size="3.8" fill="#5D6872" text-anchor="middle">BEAT THE TIDE</text>'
+             '<rect x="18" y="138" width="22" height="3" rx="1.5" fill="#2B5DA8"/><rect x="44" y="138" width="22" height="3" rx="1.5" fill="#D9534F"/>')
+    def note(x, y, rot, fill, lines):
+        out = f'<g transform="rotate({rot} {x + 19} {y + 18})"><rect x="{x}" y="{y}" width="38" height="36" fill="{fill}"/>'
+        for i, (tx, col) in enumerate(lines):
+            out += f'<text x="{x + 19}" y="{y + 12 + i * 8}" font-family="Inter" font-weight="800" font-size="4.6" fill="{col}" text-anchor="middle">{tx}</text>'
+        return out + '</g>'
+    notes = (note(126, 76, -5, "#FFF3B0", (("PLAY IT", "#2E3440"), ("YOURSELF", "#B5462E"), ("FIRST", "#2E3440")))
+             + note(276, 76, 5, "#BDEBDD", (("PLAYER", "#2E3440"), ("DATA?", "#B5462E"), ("APPROVED", "#2E3440"))))
+    # Mei's framed concept print of the causeway (left, lower)
+    art = ('<rect x="8" y="158" width="108" height="86" rx="2" fill="#3A3330"/><rect x="13" y="163" width="98" height="64" fill="#F6C98E"/>'
+           '<circle cx="90" cy="178" r="8" fill="#FBE3B0"/>'
+           '<path d="M13 200 Q38 192 62 200 Q86 208 111 200 L111 227 L13 227 Z" fill="#4E9BB5"/>'
+           '<path d="M13 208 L111 204" stroke="#B9A07A" stroke-width="5"/>'
+           '<path d="M13 212 Q40 206 62 212 Q86 218 111 212 L111 227 L13 227 Z" fill="#2E7A96" opacity="0.85"/>'
+           + _tide_cart(52, 199, 0.42, body=a)
+           + '<rect x="13" y="229" width="98" height="11" fill="#F4EEE4"/>'
+           '<text x="62" y="237" font-family="Inter" font-weight="800" font-size="4.6" fill="#2E3440" text-anchor="middle">CONCEPT · MEI · NOT AI</text>')
+    # monitor on an arm with the grey-box tide test (top right)
+    cubes = ''.join(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{col}" stroke="#5A6270" stroke-width="0.6"/>'
+                    for x, y, w, h, col in ((340, 80, 18, 22, "#BFC5CD"), (362, 88, 14, 14, "#A9B0BA"), (396, 76, 22, 26, "#C9CED5"), (380, 94, 12, 8, "#9AA2AD")))
+    monitor = ('<path d="M430 20 L430 4" stroke="#3A414A" stroke-width="5"/>'
+               '<rect x="326" y="18" width="108" height="100" rx="4" fill="#1E242E"/><rect x="331" y="23" width="98" height="84" fill="#7E8895"/>'
+               '<rect x="331" y="23" width="98" height="10" fill="#2A3140"/>'
+               '<text x="335" y="30.5" font-family="Inter" font-weight="800" font-size="4.6" fill="#E6EBF1">GREY-BOX · TIDE TEST</text>'
+               '<rect x="331" y="33" width="98" height="40" fill="#B5D3E3"/>'
+               + cubes +
+               '<rect x="331" y="96" width="98" height="11" fill="#3F8FB8" opacity="0.85"/>'
+               '<path d="M331 96 Q343 92 355 96 Q367 100 379 96 Q391 92 403 96 Q415 100 429 96" stroke="#DDF0FA" stroke-width="1.2" fill="none"/>'
+               '<rect x="364" y="80" width="14" height="10" fill="#E8774A" stroke="#2E3440" stroke-width="0.6"/>'
+               '<text x="425" y="42" font-family="Inter" font-weight="800" font-size="4" fill="#2E3440" text-anchor="end">THROWAWAY</text>'
+               '<rect x="372" y="118" width="16" height="14" fill="#3A414A"/><rect x="356" y="130" width="48" height="5" rx="2" fill="#3A414A"/>')
+    # shelf: playtest feedback cards, a toy kettle and a plant (right, lower)
+    shelf = ('<rect x="322" y="196" width="118" height="5" fill="#8C6A44"/>'
+             '<rect x="330" y="150" width="34" height="46" rx="2" fill="#FFFFFF" stroke="#9AA3AD" stroke-width="0.8"/>'
+             '<text x="347" y="160" font-family="Inter" font-weight="800" font-size="4.2" fill="#2E3440" text-anchor="middle">PLAYTEST</text>'
+             + ''.join(f'<rect x="334" y="{165 + i * 6}" width="{24 - (i % 2) * 7}" height="1.8" fill="#9AA3AD"/>' for i in range(4))
+             + '<text x="347" y="192" font-family="Inter" font-weight="800" font-size="3.6" fill="#B5462E" text-anchor="middle">NO NAMES</text>'
+             + _kettle_mark(388, 182, 0.85, col=t, ink="#2E3440")
+             + '<path d="M414 196 L418 176 L432 176 L436 196 Z" fill="#C8683E"/>'
+             '<path d="M425 176 C418 164 414 158 420 150 M425 176 C428 162 434 156 438 150 M425 176 C424 166 424 160 426 152" stroke="#4E8B5A" stroke-width="3" fill="none" stroke-linecap="round"/>'
+             '<rect x="324" y="214" width="112" height="28" rx="3" fill="#2B3445"/>'
+             f'<text x="380" y="226" font-family="Inter" font-weight="800" font-size="5" fill="{t}" text-anchor="middle">LQA · FR DE JA PT-BR</text>'
+             '<text x="380" y="236" font-family="Inter" font-weight="700" font-size="4.2" fill="#F4EEE4" text-anchor="middle">NATIVE SPEAKERS DECIDE</text>')
+    desk = ('<rect x="-10" y="274" width="460" height="14" fill="#9C7A55"/><rect x="-10" y="274" width="460" height="3" fill="#C29C70"/>'
+            '<path d="M-10 288 L450 288 L450 640 L-10 640 Z" fill="#6E5640"/>')
+    # game controller (left) and a mug (right) on the desk
+    pad = ('<path d="M30 256 C20 256 14 270 18 278 C22 284 30 282 36 276 L62 276 C68 282 76 284 80 278 C84 270 78 256 68 256 Z" fill="#2E3440"/>'
+           '<circle cx="34" cy="266" r="3" fill="#5A6270"/><circle cx="66" cy="262" r="2.2" fill="#E8774A"/><circle cx="71" cy="267" r="2.2" fill="#3FA9A0"/>'
+           '<rect x="44" y="262" width="12" height="3" rx="1.5" fill="#5A6270"/>')
+    mug = (f'<rect x="398" y="250" width="22" height="26" rx="4" fill="{o}"/><path d="M420 256 Q429 258 427 265 Q425 271 420 269" stroke="{o}" stroke-width="3.5" fill="none"/>'
+           + _kettle_mark(409, 264, 0.42, col="#F4EEE4", ink=c["outfit_shade"]))
+    return f"""{wall}{glow}{sign}{board}{notes}{art}{monitor}{shelf}{desk}{pad}{mug}"""
+
+
+def _camp_collar_wave_shirt(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; tee = c["tee"]; t = c["teal"]; a = c["accent"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    waves = ''.join(f'<path d="M{x} {y} q5 -5 10 0 q5 5 10 0" stroke="{c["print"]}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.9"/>'
+                    for y in range(478, 650, 26) for x in range(30 + ((y // 26) % 2) * 22, 420, 44))
+    return f"""
+    <defs><clipPath id="ccT"><path d="{torso}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <g clip-path="url(#ccT)">{waves}
+      <path d="M180 446 Q220 474 260 446 L250 640 L190 640 Z" fill="{tee}"/>
+      <path d="M92 500 C88 560 90 600 96 640 M348 500 C352 560 350 600 344 640" stroke="{sh}" stroke-width="3" fill="none"/>
+    </g>
+    <path d="M184 448 Q220 476 256 448" stroke="{tee}" stroke-width="5" fill="none"/>
+    <path d="M190 470 L190 640 M250 470 L250 640" stroke="{sh}" stroke-width="2.5"/>
+    <path d="M172 446 L146 470 L178 528 L190 472 Z" fill="{o}" stroke="{sh}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M268 446 L294 470 L262 528 L250 472 Z" fill="{o}" stroke="{sh}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M156 470 L176 516 M284 470 L264 516" stroke="{c["print"]}" stroke-width="1.6" opacity="0.7"/>
+    {''.join(f'<circle cx="256" cy="{y}" r="3.2" fill="#F4EEE4" stroke="{sh}" stroke-width="1"/>' for y in (548, 590, 632))}
+    <path d="M200 452 C206 500 212 540 214 566 M240 452 C234 500 228 540 226 566" stroke="{t}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="212" y="562" width="16" height="8" rx="2" fill="#9AA3AD"/>
+    <rect x="184" y="568" width="72" height="36" rx="4" fill="#FFFFFF" stroke="#9AA6B2" stroke-width="1"/>
+    <rect x="184" y="568" width="72" height="10" rx="4" fill="#2B3445"/><rect x="184" y="574" width="72" height="4" fill="#2B3445"/>
+    <text x="220" y="576" font-family="Inter" font-weight="800" font-size="4.4" fill="{t}" text-anchor="middle" letter-spacing="0.6">KETTLEWICK</text>
+    <text x="220" y="590" font-family="Inter" font-weight="800" font-size="8" fill="#2B3440" text-anchor="middle">MALIK</text>
+    <text x="220" y="598" font-family="Inter" font-weight="700" font-size="4" fill="#5A6472" text-anchor="middle" letter-spacing="0.4">PROGRAMMER</text>
+    <circle cx="128" cy="520" r="11" fill="#F4EEE4" stroke="{sh}" stroke-width="1.5"/>
+    {_tide_cart(128, 520, 0.38, body=a)}"""
+
+
+def _twist_high_top(c):
+    h = c["hair"]; hl = c["hair_light"]
+    # short twists on a rounded high top, faded sides, crisp lineup at the forehead
+    fade = (f'<path d="M134 286 C130 262 132 238 140 216 L152 214 C146 240 144 264 144 290 C140 290 136 289 134 286 Z" fill="{h}" opacity="0.8"/>'
+            f'<path d="M306 286 C310 262 308 238 300 216 L288 214 C294 240 296 264 296 290 C300 290 304 289 306 286 Z" fill="{h}" opacity="0.8"/>')
+    tp = "M140 224 C136 170 150 126 176 116 C200 108 240 108 264 116 C290 126 304 170 300 224 C290 216 270 212 220 212 C170 212 150 216 140 224 Z"
+    top = f'<defs><clipPath id="thT"><path d="{tp}"/></clipPath></defs><path d="{tp}" fill="{h}"/>'
+    twists = ''
+    for row, y0 in enumerate((122, 146, 170, 192)):
+        for x in range(150 + (row % 2) * 9, 296, 18):
+            if (x - 220) ** 2 / (80 ** 2) + (y0 - 160) ** 2 / (70 ** 2) > 1.25:
+                continue
+            twists += (f'<path d="M{x} {y0 + 18} q-3 -4 0 -7 q3 -4 0 -8 q-2 -3 0 -5" stroke="{hl}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.85"/>')
+    line = f'<path d="M150 216 L162 212 C190 208 250 208 278 212 L290 216" stroke="{h}" stroke-width="5" fill="none" stroke-linejoin="round"/>'
+    return fade + top + f'<g clip-path="url(#thT)">{twists}</g>' + line
 
 
 class Presenter:

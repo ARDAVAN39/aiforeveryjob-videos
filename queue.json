@@ -2413,9 +2413,29 @@
     {
       "slug": "game-developers",
       "title": "AI for Game Developers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Prototyping ideas, code review, design docs, playtest notes, localisation drafts and admin. Respect licences, IP and platform rules; disclose AI content where stores require it; protect player data; no legal advice.",
-      "claimed_at": "2026-12-10T13:19:50Z"
+      "claimed_at": "2026-12-10T13:19:50Z",
+      "episode_module": "game_developers",
+      "file": "videos/AI-for-Game-Developers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:37 Pitch: the design doc",
+        "1:21 Grey-box: the prototype",
+        "2:06 Alpha: review and bugs",
+        "2:54 Playtest: the notes",
+        "3:40 Localise: first drafts",
+        "4:29 Store page: be honest",
+        "5:32 Launch and beyond",
+        "6:15 Three rules",
+        "7:00 Start with one milestone"
+      ],
+      "tools": [
+        "Unity AI Assistant (Ask and Agent modes)",
+        "GitHub Copilot code review",
+        "DeepL glossaries",
+        "Steam content survey AI disclosure (Steamworks)"
+      ]
     },
     {
       "slug": "insurance-agents",
