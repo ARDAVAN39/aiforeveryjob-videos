@@ -2533,8 +2533,9 @@
     {
       "slug": "writing-reports",
       "title": "AI for Writing Reports at Work in 2026",
-      "status": "todo",
-      "note": "Cross-cutting: structuring a report, summarising sources, plain English, charts and executive summaries. Check every fact and figure against the source; protect confidential data; you own the conclusions."
+      "status": "in_progress",
+      "note": "Cross-cutting: structuring a report, summarising sources, plain English, charts and executive summaries. Check every fact and figure against the source; protect confidential data; you own the conclusions.",
+      "claimed_at": "2026-12-10T17:19:54Z"
     },
     {
       "slug": "learning-software",
