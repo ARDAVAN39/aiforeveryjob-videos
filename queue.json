@@ -2469,8 +2469,9 @@
     {
       "slug": "security-officers",
       "title": "AI for Security Officers in 2026",
-      "status": "todo",
-      "note": "Shift reports, handover notes, patrol logs, training study and site admin only. Never decisions about people or incidents; follow site procedures, licensing rules and the law; no personal data or footage in unapproved tools."
+      "status": "in_progress",
+      "note": "Shift reports, handover notes, patrol logs, training study and site admin only. Never decisions about people or incidents; follow site procedures, licensing rules and the law; no personal data or footage in unapproved tools.",
+      "claimed_at": "2026-12-10T15:20:06Z"
     },
     {
       "slug": "florists",
