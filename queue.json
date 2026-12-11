@@ -2124,7 +2124,7 @@
     {
       "slug": "flight-attendants",
       "title": "AI for Flight Attendants and Cabin Crew in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Study, language practice, roster admin, wellbeing routines and learning. Never a substitute for airline manuals, safety procedures or training; no medical or operational advice.",
       "claimed_at": "2026-12-07T22:20:23Z",
       "episode_module": "flight_attendants",
@@ -2148,7 +2148,8 @@
         "Gemini app trip planning",
         "Google Translate camera"
       ],
-      "publish_claimed_at": "2026-12-11T11:24:04Z"
+      "youtube_id": "nlSLUZ_0mSg",
+      "published": "2026-12-11"
     },
     {
       "slug": "fashion-designers",
