@@ -330,6 +330,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "shift_office":
+        return _shift_office(c)
     if c["room"] == "cab_rest_room":
         return _cab_rest_room(c)
     if c["room"] == "merchant_back_office":
@@ -2951,6 +2953,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "fleece_hivis_radio":
+        return _fleece_hivis_radio(c)
     if c["outfit_style"] == "quilted_gilet_rollneck":
         return _quilted_gilet_rollneck(c)
     if c["outfit_style"] == "polo_long_cardigan":
@@ -4295,7 +4299,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "silver_pixie_sweep":
+    if c["hair_style"] == "side_part_crop":
+        hair = _side_part_crop(c)
+    elif c["hair_style"] == "silver_pixie_sweep":
         hair = _silver_pixie_sweep(c)
     elif c["hair_style"] == "silver_tapered_coils":
         hair = _silver_tapered_coils(c)
@@ -9991,6 +9997,178 @@ TAXI_DRIVER = dict(skin="#D9AE8A", skin_shade="#BE9170", hair="#55504C", hair_li
     wall_top="#E9E6DF", wall_bot="#CFCAC0", room="cab_rest_room", outfit_style="quilted_gilet_rollneck",
     hair_style="silver_pixie_sweep", glasses="burgundy_square", earrings="#C9CED4")
 PRESENTERS["taxi_driver"] = TAXI_DRIVER
+
+
+def _wren_box(x, y, k=1.0, col="#F2A93B", ink="#FFFFFF"):
+    # made-up Wrenfold Distribution emblem: a small wren perched on a folded carton
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<path d="M-13 2 L0 -4 L13 2 L13 14 L0 20 L-13 14 Z" fill="{col}"/>'
+            f'<path d="M-13 2 L0 8 L13 2 M0 8 L0 20" stroke="{ink}" stroke-width="1.2" fill="none"/>'
+            f'<ellipse cx="0" cy="-10" rx="7" ry="5.2" fill="{ink}"/>'
+            f'<path d="M-5 -12 L-11 -20 L-7 -11 Z" fill="{ink}"/>'
+            f'<circle cx="6" cy="-14" r="3.6" fill="{ink}"/>'
+            f'<path d="M9 -15 L13.5 -13.6 L9 -12.6 Z" fill="{ink}"/>'
+            f'<circle cx="7" cy="-14.6" r="0.9" fill="{col}"/>'
+            f'<path d="M-3 -9 Q1 -6 5 -9" stroke="{col}" stroke-width="0.9" fill="none"/></g>')
+
+
+def _shift_office(c):
+    a = c["accent"]; g = c["sign"]
+    wall = (f'<defs><linearGradient id="soW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/>'
+            f'<stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient>'
+            '<clipPath id="soWin"><rect x="136" y="96" width="300" height="160"/></clipPath></defs>'
+            f'<rect width="{PW}" height="{PH}" fill="url(#soW)"/>')
+    # interior window onto the warehouse floor: pallet racking with cartons, floor markings
+    rack = ''
+    for bx in (150, 246, 342):
+        rack += f'<rect x="{bx}" y="104" width="6" height="128" fill="#2F5FA8"/><rect x="{bx + 88}" y="104" width="6" height="128" fill="#2F5FA8"/>'
+        for by in (140, 186, 230):
+            rack += f'<rect x="{bx}" y="{by}" width="94" height="5" fill="#E8782A"/>'
+            for i in range(3):
+                w = 24 + (bx + i * 7 + by) % 6
+                h = 18 + (bx + by + i * 5) % 14
+                rack += (f'<rect x="{bx + 9 + i * 28}" y="{by - h}" width="{w}" height="{h}" fill="#C79A62"/>'
+                         f'<rect x="{bx + 9 + i * 28}" y="{by - h}" width="{w}" height="3" fill="#B0844F"/>'
+                         f'<rect x="{bx + 13 + i * 28}" y="{by - h + 6}" width="8" height="5" fill="#F3EEE4"/>')
+    floor = ('<rect x="136" y="232" width="300" height="24" fill="#9AA2AA"/>'
+             '<path d="M136 246 L436 246" stroke="#F2C230" stroke-width="3"/>'
+             '<path d="M136 252 L436 252" stroke="#F2C230" stroke-width="1.2" stroke-dasharray="8 6"/>')
+    aisle = (f'<rect x="392" y="104" width="36" height="14" rx="2" fill="{g}"/>'
+             '<text x="410" y="114" font-family="Inter" font-weight="800" font-size="7" fill="#FFFFFF" text-anchor="middle">AISLE 14</text>')
+    window = ('<rect x="136" y="96" width="300" height="160" fill="#DCE3EA"/>'
+              '<g clip-path="url(#soWin)">' + rack + floor + aisle + '</g>'
+              '<rect x="136" y="96" width="300" height="160" fill="none" stroke="#6E7682" stroke-width="5"/>'
+              '<path d="M286 96 L286 256" stroke="#6E7682" stroke-width="4"/>')
+    sign = (f'<rect x="138" y="12" width="164" height="54" rx="6" fill="{g}"/><rect x="142" y="16" width="156" height="46" rx="4" fill="none" stroke="{a}" stroke-width="0.9"/>'
+            + _wren_box(164, 40, 1.0, col=a, ink="#F4F1EA")
+            + '<text x="240" y="32" font-family="Inter" font-weight="800" font-size="11" fill="#F4F1EA" text-anchor="middle" letter-spacing="1.4">WRENFOLD</text>'
+            f'<text x="240" y="43" font-family="Inter" font-weight="800" font-size="5.6" fill="{a}" text-anchor="middle" letter-spacing="1.6">DISTRIBUTION</text>'
+            '<text x="240" y="54" font-family="Inter" font-weight="700" font-size="4.4" fill="#C9D3E2" text-anchor="middle" letter-spacing="0.6">EARLY SHIFT · TEAM OFFICE</text>')
+    # wall clock at 13:40 (top right)
+    cx, cy, r = 392, 46, 26
+    ticks = ''.join(f'<path d="M{cx + (r - 3) * math.sin(math.radians(i * 30)):.1f} {cy - (r - 3) * math.cos(math.radians(i * 30)):.1f} '
+                    f'L{cx + (r - 8) * math.sin(math.radians(i * 30)):.1f} {cy - (r - 8) * math.cos(math.radians(i * 30)):.1f}" stroke="#2E3440" stroke-width="{2.2 if i % 3 == 0 else 1.2}"/>' for i in range(12))
+    hh = math.radians(50); mh = math.radians(240)
+    clock = (f'<circle cx="{cx}" cy="{cy}" r="{r + 3}" fill="{g}"/><circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFFFFF"/>' + ticks +
+             f'<path d="M{cx} {cy} L{cx + 12 * math.sin(hh):.1f} {cy - 12 * math.cos(hh):.1f}" stroke="#2E3440" stroke-width="3.4" stroke-linecap="round"/>'
+             f'<path d="M{cx} {cy} L{cx + 19 * math.sin(mh):.1f} {cy - 19 * math.cos(mh):.1f}" stroke="#2E3440" stroke-width="2.2" stroke-linecap="round"/>'
+             f'<circle cx="{cx}" cy="{cy}" r="2.4" fill="{a}"/>')
+    # EARLY SHIFT board with the episode's clock times (top left), first three ticked
+    times = ("05:40 PREP", "06:00 BRIEFING", "09:00 SHORT PICK", "10:20 NEAR MISS", "11:30 SWAP", "12:15 COUNT", "13:40 HANDOVER", "14:00 OUT")
+    rows = ''.join(f'<text x="14" y="{38 + i * 11.4:.1f}" font-family="Inter" font-weight="700" font-size="5.6" fill="#2E3440">{t}</text>'
+                   + (f'<path d="M104 {34 + i * 11.4:.1f} l3 3 l6 -7" stroke="#2E8B57" stroke-width="1.8" fill="none" stroke-linecap="round"/>' if i < 3 else '')
+                   for i, t in enumerate(times))
+    board = ('<rect x="6" y="14" width="120" height="118" rx="2" fill="#FAFAF7" stroke="#8C9198" stroke-width="2.4"/>'
+             f'<rect x="6" y="14" width="120" height="12" fill="{g}"/>'
+             '<text x="66" y="22.6" font-family="Inter" font-weight="800" font-size="5.6" fill="#F4F1EA" text-anchor="middle" letter-spacing="0.8">EARLY SHIFT · 06–14</text>'
+             + rows)
+    # phones sign (left, below the board)
+    phones = ('<rect x="8" y="142" width="116" height="44" rx="4" fill="#FFFFFF" stroke="#2F6FB5" stroke-width="3"/>'
+              '<rect x="16" y="149" width="24" height="30" rx="3" fill="#2F6FB5"/>'
+              '<rect x="23" y="154" width="10" height="17" rx="2" fill="#FFFFFF"/><circle cx="28" cy="174" r="1.4" fill="#FFFFFF"/>'
+              '<text x="82" y="157" font-family="Inter" font-weight="800" font-size="7" fill="#2F6FB5" text-anchor="middle">PHONES IN</text>'
+              '<text x="82" y="166.5" font-family="Inter" font-weight="800" font-size="7" fill="#2F6FB5" text-anchor="middle">LOCKERS</text>'
+              '<text x="82" y="177" font-family="Inter" font-weight="700" font-size="4.4" fill="#2E3440" text-anchor="middle">ON THE FLOOR</text>')
+
+    def note(x, y, rot, fill, lines):
+        out = f'<g transform="rotate({rot} {x + 21} {y + 18})"><rect x="{x}" y="{y}" width="44" height="36" fill="{fill}"/>'
+        for i, (t, col) in enumerate(lines):
+            out += f'<text x="{x + 22}" y="{y + 11 + i * 8}" font-family="Inter" font-weight="800" font-size="4.5" fill="{col}" text-anchor="middle">{t}</text>'
+        return out + '</g>'
+    notes = (note(10, 194, -4, "#FFF3B0", (("SAFETY", "#2E3440"), ("RULES FROM", "#2E3440"), ("THE SITE", "#C8323E"))) +
+             note(62, 196, 5, "#D7E8F7", (("NO NAMES", "#2E3440"), ("IN AI", "#C8323E"), ("TOOLS", "#2E3440"))))
+    # EN / PT warehouse word list taped to the window (upper right)
+    words = (("SHORT PICK", "FALTA"), ("REPLEN", "REPOSIÇÃO"), ("PUTAWAY", "ARRUMAÇÃO"), ("PICK FACE", "POSIÇÃO"))
+    wl = ('<g transform="rotate(3 386 160)"><rect x="342" y="124" width="88" height="72" fill="#FFFFFF" stroke="#C9CED4" stroke-width="1"/>'
+          '<rect x="372" y="120" width="28" height="8" fill="#E9E1B8" opacity="0.9"/>'
+          '<text x="386" y="138" font-family="Inter" font-weight="800" font-size="5.6" fill="#2E3440" text-anchor="middle">WORD LIST · EN / PT</text>'
+          '<path d="M348 142 L424 142" stroke="#C9CED4" stroke-width="0.8"/>'
+          + ''.join(f'<text x="348" y="{153 + i * 11}" font-family="Inter" font-weight="800" font-size="5" fill="{g}">{e}</text>'
+                    f'<text x="424" y="{153 + i * 11}" font-family="Inter" font-weight="600" font-size="4.6" fill="#5A6472" text-anchor="end">{p}</text>' for i, (e, p) in enumerate(words))
+          + '</g>')
+    desk = ('<rect x="-10" y="272" width="460" height="14" fill="#A9B0B8"/><rect x="-10" y="272" width="460" height="3" fill="#C9CFD6"/>'
+            '<path d="M-10 286 L450 286 L450 640 L-10 640 Z" fill="#6F7882"/>'
+            f'<rect x="-10" y="286" width="460" height="5" fill="{g}"/>')
+    # handheld scanners in a charging rack (left of the desk)
+    scanners = '<rect x="14" y="256" width="96" height="16" rx="3" fill="#3A414B"/>'
+    for i in range(4):
+        x = 20 + i * 23
+        scanners += (f'<rect x="{x}" y="226" width="16" height="34" rx="3" fill="#2B3038"/>'
+                     f'<rect x="{x + 3}" y="231" width="10" height="11" rx="1" fill="#7FC2E0"/>'
+                     f'<rect x="{x + 3}" y="245" width="10" height="9" rx="1" fill="#4A525D"/>'
+                     f'<circle cx="{x + 8}" cy="264" r="1.8" fill="{"#4CC26B" if i != 2 else "#F2A93B"}"/>')
+    # handover clipboard and mug (right of the desk)
+    clip = ('<g transform="rotate(-6 372 246)"><rect x="344" y="212" width="54" height="64" rx="3" fill="#9C7A52"/>'
+            '<rect x="349" y="220" width="44" height="52" fill="#FFFFFF"/><rect x="362" y="208" width="18" height="8" rx="2" fill="#AEB5BD"/>'
+            '<text x="371" y="229" font-family="Inter" font-weight="800" font-size="4.6" fill="#2E3440" text-anchor="middle">HANDOVER</text>'
+            f'<text x="371" y="236" font-family="Inter" font-weight="800" font-size="4" fill="{g}" text-anchor="middle">EARLY → LATE</text>'
+            + ''.join(f'<path d="M353 {244 + i * 7} L{386 - (i % 2) * 8} {244 + i * 7}" stroke="#9AA3AD" stroke-width="1.4"/>' for i in range(4)) + '</g>')
+    mug = (f'<rect x="408" y="250" width="20" height="22" rx="4" fill="{a}"/><path d="M428 255 Q436 257 434 264 Q432 269 428 267" stroke="{a}" stroke-width="3.2" fill="none"/>'
+           + _wren_box(418, 261, 0.38, col=g, ink=g))
+    return f"""{wall}{window}{sign}{clock}{board}{phones}{notes}{wl}{desk}{scanners}{clip}{mug}"""
+
+
+def _fleece_hivis_radio(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; v = c["vest"]; vs = c["vest_shade"]; rf = c["reflect"]; a = c["accent"]; g = c["sign"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    vest_l = "M52 640 C54 556 92 498 148 470 L172 458 L206 492 L210 640 Z"
+    vest_r = "M388 640 C386 556 348 498 292 470 L268 458 L234 492 L230 640 Z"
+    bands = (f'<rect x="30" y="566" width="380" height="15" fill="{rf}"/><rect x="30" y="602" width="380" height="15" fill="{rf}"/>'
+             f'<path d="M30 573.5 L410 573.5 M30 609.5 L410 609.5" stroke="#FFFFFF" stroke-width="1" opacity="0.6"/>')
+    braces = (f'<path d="M150 474 C140 500 132 530 128 566" stroke="{rf}" stroke-width="14" fill="none"/>'
+              f'<path d="M290 474 C300 500 308 530 312 566" stroke="{rf}" stroke-width="14" fill="none"/>')
+    return f"""
+    <defs><clipPath id="hvL"><path d="{vest_l}"/></clipPath><clipPath id="hvR"><path d="{vest_r}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <path d="M76 560 C80 600 80 620 82 640 M364 560 C360 600 360 620 358 640" stroke="{sh}" stroke-width="3" fill="none"/>
+    <!-- fleece stand-up collar with a zip -->
+    <path d="M180 426 Q220 440 260 426 L268 462 Q220 480 172 462 Z" fill="{o}"/>
+    <path d="M180 426 Q220 440 260 426" stroke="{sh}" stroke-width="2.4" fill="none"/>
+    <path d="M220 440 L220 478" stroke="#C9CED4" stroke-width="2.2" stroke-dasharray="2 2"/>
+    <rect x="216" y="446" width="8" height="12" rx="2" fill="#C9CED4"/>
+    <!-- hi-vis vest panels with reflective bands and braces -->
+    <path d="{vest_l}" fill="{v}"/><path d="{vest_r}" fill="{v}"/>
+    <g clip-path="url(#hvL)">{bands}{braces}</g><g clip-path="url(#hvR)">{bands}{braces}</g>
+    <path d="M148 470 L172 458 L206 492 L210 640" stroke="{vs}" stroke-width="3" fill="none"/>
+    <path d="M292 470 L268 458 L234 492 L230 640" stroke="{vs}" stroke-width="3" fill="none"/>
+    <!-- radio clipped to the left side of the vest -->
+    <path d="M108 470 L108 498" stroke="#2B3038" stroke-width="4" stroke-linecap="round"/>
+    <rect x="94" y="496" width="30" height="58" rx="5" fill="#2B3038"/>
+    <rect x="99" y="503" width="20" height="13" rx="2" fill="#8FD0A8"/>
+    {''.join(f'<path d="M100 {524 + i * 6} L118 {524 + i * 6}" stroke="#4A525D" stroke-width="2.2"/>' for i in range(4))}
+    <circle cx="117" cy="499" r="2.4" fill="#C8323E"/>
+    <!-- lanyard and team leader badge -->
+    <path d="M200 470 L240 552 M240 470 L252 552" stroke="{g}" stroke-width="5" fill="none"/>
+    <rect x="243" y="548" width="12" height="9" rx="2" fill="#9AA3AD"/>
+    <rect x="212" y="556" width="84" height="48" rx="4" fill="#FFFFFF" stroke="#9AA6B2" stroke-width="1"/>
+    <rect x="212" y="556" width="84" height="12" rx="4" fill="{g}"/><rect x="212" y="562" width="84" height="6" fill="{g}"/>
+    <text x="254" y="565" font-family="Inter" font-weight="800" font-size="5" fill="{a}" text-anchor="middle" letter-spacing="0.8">WRENFOLD</text>
+    <text x="254" y="584" font-family="Inter" font-weight="800" font-size="9.6" fill="#2B3440" text-anchor="middle">ANDREI</text>
+    <text x="254" y="595" font-family="Inter" font-weight="700" font-size="4.6" fill="#5A6472" text-anchor="middle" letter-spacing="0.4">TEAM LEADER</text>
+    <!-- pen in the vest's chest pocket -->
+    <rect x="318" y="512" width="34" height="26" rx="3" fill="{vs}"/>
+    <rect x="326" y="496" width="5" height="20" rx="2" fill="{g}"/><rect x="336" y="500" width="5" height="16" rx="2" fill="#C8323E"/>"""
+
+
+def _side_part_crop(c):
+    h = c["hair"]; hl = c["hair_light"]; hd = c["hair_dark"]
+    # short neat crop, side part on the viewer's left, top lifted and combed across to the right, short faded sides
+    sides = (f'<path d="M126 300 C120 268 124 238 136 218 C146 234 144 266 142 300 Z M314 300 C320 268 316 238 304 218 C294 234 296 266 298 300 Z" fill="{h}" opacity="0.8"/>')
+    top = (f'<path d="M128 254 C116 182 162 130 222 128 C288 130 330 180 314 250 C306 228 296 214 280 208 '
+           f'C252 198 222 200 198 208 C184 212 176 220 170 230 C160 222 150 222 140 230 C134 238 130 246 128 254 Z" fill="{h}"/>'
+           f'<path d="M168 232 C180 196 214 180 256 182 C286 184 306 200 314 222 C302 206 282 198 258 198 C222 198 190 210 168 232 Z" fill="{hd}" opacity="0.55"/>')
+    part = f'<path d="M170 230 C166 204 170 176 184 150" stroke="{c["skin_shade"]}" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    strands = ''.join(f'<path d="{d}" stroke="{hl}" stroke-width="2.8" fill="none" stroke-linecap="round" opacity="0.7"/>' for d in (
+        "M186 160 C214 146 256 148 288 170", "M180 184 C210 166 252 164 292 186", "M176 206 C204 188 246 184 300 204",
+        "M150 200 C154 180 162 164 174 152", "M140 222 C144 206 150 194 160 184"))
+    return sides + top + part + strands
+
+WAREHOUSE = dict(skin="#E8C2A0", skin_shade="#CFA482", hair="#3A2A22", hair_light="#6A5040", hair_dark="#241A15",
+    outfit="#2C5A66", outfit_shade="#1F4450", vest="#E3EE3A", vest_shade="#BFCB22", reflect="#C9CED4", accent="#F2A93B", sign="#1F3550",
+    wall_top="#E6E9EC", wall_bot="#C6CDD4", room="shift_office", outfit_style="fleece_hivis_radio",
+    hair_style="side_part_crop", glasses=False, stubble=True)
+PRESENTERS["warehouse_worker"] = WAREHOUSE
 
 
 class Presenter:
