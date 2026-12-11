@@ -330,6 +330,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "bike_team_corner":
+        return _bike_team_corner(c)
     if c["room"] == "soc_corner":
         return _soc_corner(c)
     if c["room"] == "survey_office":
@@ -2959,6 +2961,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "polo_work_gilet":
+        return _polo_work_gilet(c)
     if c["outfit_style"] == "cord_overshirt_hoodie":
         return _cord_overshirt_hoodie(c)
     if c["outfit_style"] == "softshell_check_laser":
@@ -4311,7 +4315,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "cornrows_crown_puff":
+    if c["hair_style"] == "wavy_side_pony":
+        hair = _wavy_side_pony(c)
+    elif c["hair_style"] == "cornrows_crown_puff":
         hair = _cornrows_crown_puff(c)
     elif c["hair_style"] == "salt_pepper_brush_up":
         hair = _salt_pepper_brush_up(c)
@@ -4998,6 +5004,8 @@ def head(c, mouth, blink):
         back = _shoulder_locs_back(c)
     if c["hair_style"] == "long_straight_pearl_pins":
         back = _long_straight_pearl_pins_back(c)
+    if c["hair_style"] == "wavy_side_pony":
+        back = _wavy_side_pony_back(c)
     if c["hair_style"] == "low_chignon":
         h = c["hair"]
         back = (f'<ellipse cx="318" cy="376" rx="34" ry="28" fill="{h}"/>'
@@ -10696,6 +10704,171 @@ CYBER = dict(skin="#5E3A26", skin_shade="#4A2C1B", hair="#16100E", hair_light="#
     wall_top="#E3E8EC", wall_bot="#C9D1D8", room="soc_corner", outfit_style="cord_overshirt_hoodie",
     hair_style="cornrows_crown_puff", glasses="amber_rect", earrings_stud="#3FB8A6")
 PRESENTERS["cyber_analyst"] = CYBER
+
+
+def _tamberlow_mark(x, y, k=1.0, col="#F2A93B", ink="#FFFFFF"):
+    # made-up Tamberlow Cycles emblem: a spoked wheel rolling over a low hill line
+    sp = ''.join(f'<path d="M0 -3 L{6.6 * __import__("math").cos(i * 0.785):.2f} {-3 + 6.6 * __import__("math").sin(i * 0.785):.2f}" stroke="{ink}" stroke-width="0.9"/>' for i in range(8))
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<path d="M-14 9 Q-6 3 2 6 Q9 9 14 5" stroke="{col}" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+            f'<circle cx="0" cy="-3" r="8" stroke="{ink}" stroke-width="2.2" fill="none"/>{sp}'
+            f'<circle cx="0" cy="-3" r="1.8" fill="{col}"/></g>')
+
+
+def _bike_team_corner(c):
+    a = c["accent"]; g = c["sign"]
+    wall = (f'<defs><linearGradient id="btW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/>'
+            f'<stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient></defs>'
+            f'<rect width="{PW}" height="{PH}" fill="url(#btW)"/>'
+            '<rect x="0" y="66" width="440" height="3" fill="#FFFFFF" opacity="0.35"/>')
+    sign = (f'<rect x="138" y="10" width="164" height="54" rx="6" fill="{g}"/><rect x="142" y="14" width="156" height="46" rx="4" fill="none" stroke="{a}" stroke-width="0.9"/>'
+            + _tamberlow_mark(162, 37, 1.0, col=a, ink="#F4F1EA")
+            + '<text x="244" y="31" font-family="Inter" font-weight="800" font-size="10" fill="#F4F1EA" text-anchor="middle" letter-spacing="1.4">TAMBERLOW</text>'
+            f'<text x="244" y="42" font-family="Inter" font-weight="800" font-size="5.6" fill="{a}" text-anchor="middle" letter-spacing="2">CYCLES</text>'
+            '<text x="244" y="53" font-family="Inter" font-weight="700" font-size="4.4" fill="#D5DCD6" text-anchor="middle" letter-spacing="0.6">ASSEMBLY LINE 2 · TEAM CORNER</text>')
+    # whiteboard: the audience ladder, 1 to 100 listeners, three rungs ticked
+    rungs = (("1", "CORRIDOR QUESTION"), ("6", "STAND-UP"), ("15", "TEAMS MEETING"), ("25", "FLOOR BRIEFING"),
+             ("40", "GUEST INTRO"), ("60", "BEV'S TOAST"), ("100", "ONLINE PANEL"))
+    rows = ''
+    for i, (n, t) in enumerate(rungs):
+        y = 42 + i * 12.4
+        rows += (f'<rect x="11" y="{y - 7:.1f}" width="15" height="9" rx="2" fill="{g}"/><text x="18.5" y="{y - 0.6:.1f}" font-family="Inter" font-weight="800" font-size="5" fill="#FFFFFF" text-anchor="middle">{n}</text>'
+                 f'<text x="30" y="{y:.1f}" font-family="Inter" font-weight="700" font-size="4.9" fill="#2E3440">{t}</text>')
+        if i < 3:
+            rows += f'<path d="M112 {y - 3:.1f} l2.6 3 l5 -6.4" stroke="#2E8B57" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+    board = ('<rect x="6" y="14" width="124" height="124" rx="2" fill="#FBFBF8" stroke="#9AA0A6" stroke-width="2.4"/>'
+             f'<rect x="6" y="14" width="124" height="12" fill="{g}"/>'
+             '<text x="68" y="22.6" font-family="Inter" font-weight="800" font-size="5.4" fill="#F4F1EA" text-anchor="middle" letter-spacing="0.6">WHO\'S LISTENING?</text>'
+             + rows +
+             '<text x="68" y="132" font-family="Inter" font-weight="800" font-size="4.3" fill="#C8323E" text-anchor="middle">ANSWER · REASON · NEXT STEP</text>')
+
+    def note(x, y, rot, fill, lines):
+        out = f'<g transform="rotate({rot} {x + 22} {y + 18})"><rect x="{x}" y="{y}" width="48" height="36" fill="{fill}"/>'
+        for i, (t, col) in enumerate(lines):
+            out += f'<text x="{x + 24}" y="{y + 11 + i * 8}" font-family="Inter" font-weight="800" font-size="4.5" fill="{col}" text-anchor="middle">{t}</text>'
+        return out + '</g>'
+    notes = (note(8, 148, -4, "#FFF3B0", (("MY STORIES", "#2E3440"), ("ARE TRUE", "#C8323E"), ("· NO MADE-UP ·", "#2E3440"))) +
+             note(64, 150, 5, "#DCEFD9", (("NO CUSTOMER", "#2E3440"), ("NAMES IN", "#2E3440"), ("AI TOOLS", "#C8323E"))))
+    # noticeboard (left, lower): retirement card for Bev with bunting
+    flags = ''.join(f'<path d="M{16 + i * 13} 202 L{29 + i * 13} 202 L{22.5 + i * 13} 212 Z" fill="{col}"/>'
+                    for i, col in enumerate(("#E8774A", "#F2C230", "#3E9C7A", "#5B8BD9", "#E8774A", "#F2C230", "#3E9C7A", "#5B8BD9")))
+    board2 = ('<rect x="10" y="196" width="112" height="66" rx="3" fill="#C8A47A" stroke="#9C7A52" stroke-width="2"/>'
+              '<path d="M14 202 Q66 208 118 202" stroke="#5A4A3A" stroke-width="0.8" fill="none"/>' + flags +
+              '<rect x="22" y="218" width="50" height="38" rx="1.5" fill="#FFFFFF" transform="rotate(-3 47 237)"/>'
+              '<text x="47" y="230" font-family="Inter" font-weight="800" font-size="5" fill="#2E3440" text-anchor="middle" transform="rotate(-3 47 237)">HAPPY</text>'
+              '<text x="47" y="238" font-family="Inter" font-weight="800" font-size="5" fill="#2E3440" text-anchor="middle" transform="rotate(-3 47 237)">RETIREMENT</text>'
+              f'<text x="47" y="249" font-family="Inter" font-weight="800" font-size="7" fill="{a}" text-anchor="middle" transform="rotate(-3 47 237)">BEV!</text>'
+              '<rect x="80" y="220" width="34" height="34" rx="1.5" fill="#F4F1EA" transform="rotate(4 97 237)"/>'
+              '<text x="97" y="232" font-family="Inter" font-weight="800" font-size="4.2" fill="#2E3440" text-anchor="middle" transform="rotate(4 97 237)">SAFETY</text>'
+              '<text x="97" y="239" font-family="Inter" font-weight="800" font-size="4.2" fill="#2E3440" text-anchor="middle" transform="rotate(4 97 237)">STEPS:</text>'
+              '<text x="97" y="247" font-family="Inter" font-weight="700" font-size="3.6" fill="#C8323E" text-anchor="middle" transform="rotate(4 97 237)">OFFICIAL SOP</text>'
+              '<circle cx="47" cy="216" r="2" fill="#C8323E"/><circle cx="97" cy="218" r="2" fill="#3E5C9C"/>')
+
+    # wheel rack (right wall): two hanging wheels on hooks, plus a frame on a workstand below
+    def wheel(cx, cy, r):
+        import math
+        sp = ''.join(f'<path d="M{cx} {cy} L{cx + r * 0.9 * math.cos(i * 0.3927):.1f} {cy + r * 0.9 * math.sin(i * 0.3927):.1f}" stroke="#AEB4BA" stroke-width="0.8"/>' for i in range(16))
+        return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#2B2F36" stroke-width="6"/>'
+                f'<circle cx="{cx}" cy="{cy}" r="{r - 4}" fill="none" stroke="#C9CED4" stroke-width="1.6"/>{sp}'
+                f'<circle cx="{cx}" cy="{cy}" r="4" fill="#5A6070"/>')
+    rack = ('<rect x="326" y="74" width="110" height="5" rx="2" fill="#5A6070"/>'
+            '<path d="M352 79 L352 90 M410 79 L410 90" stroke="#5A6070" stroke-width="2.4"/>'
+            + wheel(352, 122, 32) + wheel(410, 122, 32) +
+            f'<rect x="336" y="160" width="92" height="10" rx="2" fill="{g}"/>'
+            '<text x="382" y="167.4" font-family="Inter" font-weight="800" font-size="4.8" fill="#F4F1EA" text-anchor="middle" letter-spacing="0.8">WHEEL SHOP</text>')
+    stand = ('<path d="M392 266 L392 192 M378 268 L406 268" stroke="#4A4F58" stroke-width="3.4" stroke-linecap="round"/>'
+             '<rect x="384" y="182" width="16" height="10" rx="2" fill="#2B2F36"/>'
+             f'<path d="M352 188 L392 186 L376 216 Z M392 186 L424 208 L376 216" stroke="{a}" stroke-width="4" fill="none" stroke-linejoin="round"/>'
+             '<path d="M352 188 L346 180 M392 186 L396 176 L404 176" stroke="#2B2F36" stroke-width="3" stroke-linecap="round" fill="none"/>')
+    desk = ('<rect x="-10" y="272" width="460" height="14" fill="#9C8466"/><rect x="-10" y="272" width="460" height="3" fill="#BFA785"/>'
+            '<path d="M-10 286 L450 286 L450 640 L-10 640 Z" fill="#55504A"/>'
+            f'<rect x="-10" y="286" width="460" height="5" fill="{g}"/>')
+    # on the bench: phone on a stand showing a voice wave, a kitchen timer, an index card, a mug
+    wave = ''.join(f'<rect x="{356 + i * 4}" y="{246 - h / 2:.1f}" width="2.2" height="{h}" rx="1" fill="{a}"/>' for i, h in enumerate((4, 9, 14, 7, 12, 5, 10, 3)))
+    phone = ('<path d="M352 270 L360 258 M384 270 L376 258" stroke="#3A3F48" stroke-width="2.4"/>'
+             '<rect x="350" y="228" width="40" height="34" rx="4" fill="#1F232A"/><rect x="353" y="231" width="34" height="28" rx="2" fill="#F4F1EA"/>' + wave)
+    timer = ('<circle cx="414" cy="262" r="10" fill="#E8774A"/><circle cx="414" cy="262" r="7" fill="#FFF7EC"/>'
+             '<path d="M414 262 L414 257 M414 262 L418 264" stroke="#2E3440" stroke-width="1.2" stroke-linecap="round"/><rect x="411" y="250" width="6" height="3" rx="1" fill="#2E3440"/>')
+    card = ('<rect x="300" y="256" width="40" height="15" rx="1" fill="#FFFFFF" transform="rotate(-6 320 263)"/>'
+            '<text x="320" y="266" font-family="Inter" font-weight="800" font-size="5" fill="#2E3440" text-anchor="middle" transform="rotate(-6 320 263)">3 POINTS</text>')
+    mug = (f'<rect x="28" y="252" width="16" height="18" rx="3" fill="{a}"/><path d="M44 256 Q51 258 49 263 Q47 267 44 266" stroke="{a}" stroke-width="2.4" fill="none"/>'
+           + _tamberlow_mark(36, 262, 0.34, col=g, ink=g))
+    return f"""{wall}{sign}{board}{notes}{board2}{rack}{stand}{desk}{phone}{timer}"""
+
+
+def _polo_work_gilet(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; gl = c["gilet"]; gls = c["gilet_shade"]; a = c["accent"]; g = c["sign"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    return f"""
+    <defs><clipPath id="pgT"><path d="{torso}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <!-- polo placket with two buttons and a flat knit collar -->
+    <path d="M208 458 L208 520 L232 520 L232 458 Z" fill="{sh}"/>
+    <circle cx="220" cy="486" r="3" fill="#F4F1EA"/><circle cx="220" cy="506" r="3" fill="#F4F1EA"/>
+    <path d="M170 444 Q196 462 206 476 L220 460 Z" fill="{o}" stroke="{sh}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M270 444 Q244 462 234 476 L220 460 Z" fill="{o}" stroke="{sh}" stroke-width="2.4" stroke-linejoin="round"/>
+    <g clip-path="url(#pgT)">
+      <!-- charcoal work gilet over the polo, open at the front, quilted lines and zip edges -->
+      <path d="M34 640 C34 522 88 464 150 448 L168 470 C174 530 172 590 166 640 Z" fill="{gl}"/>
+      <path d="M406 640 C406 522 352 464 290 448 L272 470 C266 530 268 590 274 640 Z" fill="{gl}"/>
+      {''.join(f'<path d="M40 {y} L168 {y - 6} M400 {y} L272 {y - 6}" stroke="{gls}" stroke-width="2" opacity="0.8"/>' for y in range(510, 640, 26))}
+      <path d="M168 470 C174 530 172 590 166 640 M272 470 C266 530 268 590 274 640" stroke="{a}" stroke-width="3" fill="none"/>
+    </g>
+    <!-- left chest pocket: pencil and an index card -->
+    <rect x="92" y="500" width="56" height="44" rx="3" fill="{gls}"/>
+    <rect x="104" y="484" width="5" height="26" rx="1" fill="#F2C230" transform="rotate(-8 106 497)"/><path d="M103 484 L106 478 L109 484 Z" fill="#E8C9A0" transform="rotate(-8 106 497)"/>
+    <rect x="114" y="488" width="28" height="18" rx="1" fill="#FFFFFF" transform="rotate(6 128 497)"/>
+    <text x="128" y="499" font-family="Inter" font-weight="800" font-size="4.4" fill="#2E3440" text-anchor="middle" transform="rotate(6 128 497)">3 POINTS</text>
+    <rect x="92" y="500" width="56" height="10" rx="3" fill="{gl}" stroke="{gls}" stroke-width="1.2"/>
+    <!-- right chest logo patch -->
+    <rect x="292" y="500" width="48" height="26" rx="4" fill="{g}"/>
+    {_tamberlow_mark(304, 515, 0.62, col=a, ink="#F4F1EA")}
+    <text x="326" y="516" font-family="Inter" font-weight="800" font-size="4.2" fill="#F4F1EA" text-anchor="middle">TCL</text>
+    <!-- lanyard and badge -->
+    <path d="M190 468 L208 588 M250 468 L232 588" stroke="{a}" stroke-width="6" stroke-linecap="round"/>
+    <rect x="216" y="582" width="8" height="10" rx="2" fill="#9AA6B2"/>
+    <rect x="178" y="590" width="84" height="48" rx="4" fill="#FFFFFF" stroke="#9AA6B2" stroke-width="1"/>
+    <rect x="178" y="590" width="84" height="12" rx="4" fill="{g}"/><rect x="178" y="596" width="84" height="6" fill="{g}"/>
+    <text x="220" y="598.8" font-family="Inter" font-weight="800" font-size="4.8" fill="{a}" text-anchor="middle" letter-spacing="0.6">TAMBERLOW</text>
+    <text x="220" y="618" font-family="Inter" font-weight="800" font-size="9.4" fill="#2B3440" text-anchor="middle">RENATA</text>
+    <text x="220" y="629" font-family="Inter" font-weight="700" font-size="4.3" fill="#5A6472" text-anchor="middle" letter-spacing="0.3">TEAM LEADER</text>"""
+
+
+def _wavy_side_pony(c):
+    h = c["hair"]; hl = c["hair_light"]
+    # dark-brown wavy hair, deep side part on her right (viewer's left), a soft swoop across the forehead,
+    # waves at the temples; the length is gathered into a low ponytail (drawn in the back layer)
+    cap_d = ('M124 300 C106 196 158 122 222 120 C290 122 336 198 316 300 C312 262 302 238 286 222 '
+             'C266 208 240 204 214 206 C190 208 166 218 150 238 C138 256 128 278 124 300 Z')
+    cap = f'<path d="{cap_d}" fill="{h}"/>'
+    swoop = (f'<path d="M176 132 C230 128 300 160 312 250 C300 226 276 210 246 204 C226 200 206 206 190 214 '
+             f'C200 196 200 170 176 132 Z" fill="{h}"/>')
+    part = '<path d="M176 132 C196 160 198 190 190 214" stroke="#000000" stroke-width="2" fill="none" opacity="0.28" stroke-linecap="round"/>'
+    shine = ''.join(f'<path d="{d}" stroke="{hl}" stroke-width="3" fill="none" opacity="0.7" stroke-linecap="round"/>' for d in (
+        "M206 150 C244 150 282 176 296 218", "M214 172 C244 172 270 190 282 212", "M168 146 C146 170 136 196 134 228"))
+    temples = (f'<path d="M134 232 C124 252 140 266 130 286 C124 300 132 312 136 322" stroke="{h}" stroke-width="9" fill="none" stroke-linecap="round"/>'
+               f'<path d="M306 236 C318 254 302 268 312 288 C318 300 310 312 306 320" stroke="{h}" stroke-width="9" fill="none" stroke-linecap="round"/>')
+    return cap + swoop + part + shine + temples
+
+
+def _wavy_side_pony_back(c):
+    h = c["hair"]; hl = c["hair_light"]; hd = c["hair_dark"]; a = c["accent"]
+    # low ponytail from the nape, brought forward over her left shoulder (viewer's right)
+    pony = (f'<path d="M300 352 C330 372 350 400 344 436 C338 470 360 492 350 524 C344 544 326 552 316 540 '
+            f'C328 516 312 492 318 462 C324 432 312 400 292 382 Z" fill="{h}"/>')
+    waves = ''.join(f'<path d="{d}" stroke="{hl}" stroke-width="2.6" fill="none" opacity="0.65" stroke-linecap="round"/>' for d in (
+        "M314 392 C330 412 334 436 328 456", "M330 452 C344 474 344 494 336 516", "M320 470 C316 492 330 506 326 528"))
+    nape = f'<path d="M150 300 C150 350 180 378 220 380 C260 378 290 350 290 300 Z" fill="{hd}"/>'
+    tie = f'<rect x="296" y="358" width="18" height="9" rx="4" fill="{a}" transform="rotate(36 305 362)"/>'
+    return nape + pony + waves + tie
+
+
+RENATA = dict(skin="#C08A64", skin_shade="#A6714D", hair="#2A1A12", hair_light="#5E4030", hair_dark="#1C110B",
+    outfit="#2F6B5A", outfit_shade="#245446", gilet="#33373D", gilet_shade="#25282D", accent="#F2A93B", sign="#24453A",
+    wall_top="#EEF0EA", wall_bot="#D6DCD2", room="bike_team_corner", outfit_style="polo_work_gilet",
+    hair_style="wavy_side_pony", glasses=False, earrings="#D8B25A")
+PRESENTERS["public_speaker"] = RENATA
 
 
 class Presenter:

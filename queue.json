@@ -2682,8 +2682,30 @@
     {
       "slug": "public-speaking",
       "title": "AI for Public Speaking at Work in 2026",
-      "status": "in_progress",
-      "claimed_at": "2026-12-11T16:19:51Z"
+      "status": "rendered",
+      "claimed_at": "2026-12-11T16:19:51Z",
+      "episode_module": "public_speaking",
+      "file": "videos/AI-for-Public-Speaking-at-Work-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:32 1 listener: the question",
+        "1:15 6 listeners: stand-up",
+        "1:55 15 listeners: a meeting",
+        "2:38 25 listeners: shop floor",
+        "3:20 40 listeners: a guest",
+        "4:02 60 listeners: a toast",
+        "4:41 100 listeners: a webinar",
+        "5:24 Three rules",
+        "6:05 Wrap-up"
+      ],
+      "tools": [
+        "ChatGPT Voice (transcript added to the chat afterwards)",
+        "Microsoft Word Read Aloud (Review tab)",
+        "Speaker Coach in Microsoft Teams meetings (if your organisation allows it)",
+        "Google Docs voice typing",
+        "Gemini Live (Gemini app on Android)",
+        "Claude voice mode"
+      ]
     },
     {
       "slug": "time-management",
