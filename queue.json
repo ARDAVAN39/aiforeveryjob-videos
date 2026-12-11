@@ -2541,8 +2541,9 @@
     {
       "slug": "learning-software",
       "title": "AI for Learning New Software at Work in 2026",
-      "status": "todo",
-      "note": "Cross-cutting: getting started in a new tool, help docs, practice tasks, shortcuts, formulas and troubleshooting. Use official documentation; follow IT policy; never paste credentials or company data into unapproved tools."
+      "status": "in_progress",
+      "note": "Cross-cutting: getting started in a new tool, help docs, practice tasks, shortcuts, formulas and troubleshooting. Use official documentation; follow IT policy; never paste credentials or company data into unapproved tools.",
+      "claimed_at": "2026-12-11T11:22:22Z"
     }
   ]
 }
