@@ -2095,7 +2095,7 @@
     {
       "slug": "career-change",
       "title": "AI for Changing Careers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Cross-cutting: exploring roles, mapping transferable skills, learning plans, CV and interview prep. Be honest about experience; verify course and job claims; no financial advice.",
       "claimed_at": "2026-12-07T21:21:07Z",
       "episode_module": "career_change",
@@ -2118,7 +2118,9 @@
         "Gemini",
         "Microsoft Copilot"
       ],
-      "publish_claimed_at": "2026-12-11T11:23:15Z"
+      "publish_claimed_at": "2026-12-11T11:23:15Z",
+      "youtube_id": "NDeJ6UPNwJw",
+      "published": "2026-12-11"
     },
     {
       "slug": "flight-attendants",
