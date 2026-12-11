@@ -2118,7 +2118,6 @@
         "Gemini",
         "Microsoft Copilot"
       ],
-      "publish_claimed_at": "2026-12-11T11:23:15Z",
       "youtube_id": "NDeJ6UPNwJw",
       "published": "2026-12-11"
     },
@@ -2148,7 +2147,8 @@
         "ChatGPT Voice",
         "Gemini app trip planning",
         "Google Translate camera"
-      ]
+      ],
+      "publish_claimed_at": "2026-12-11T11:24:04Z"
     },
     {
       "slug": "fashion-designers",
