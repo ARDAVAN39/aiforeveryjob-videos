@@ -2615,9 +2615,31 @@
     {
       "slug": "beauty-therapists",
       "title": "AI for Beauticians and Makeup Artists in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "No skin, allergy or medical advice; patch tests and product safety follow the manufacturer and training. Bookings, client notes, social posts, learning.",
-      "claimed_at": "2026-12-11T13:19:45Z"
+      "claimed_at": "2026-12-11T13:19:45Z",
+      "episode_module": "beauty_therapists",
+      "file": "videos/AI-for-Beauticians-and-Makeup-Artists-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:34 The front pocket",
+        "1:18 The zipped pouch",
+        "1:59 The brush roll",
+        "2:38 The back sleeve",
+        "3:17 The mirror",
+        "4:01 The business cards",
+        "4:41 The side pocket",
+        "5:21 Three rules",
+        "6:04 Zip up the bag"
+      ],
+      "tools": [
+        "Booksy AI Receptionist (beta, current Booksy providers can request access)",
+        "Gmail Help me write (Google Workspace)",
+        "UK ASA/CAP guidance on beauty filters in ads",
+        "Instagram \"Label as made with AI\"",
+        "Claude Projects",
+        "Gemini Guided Learning"
+      ]
     },
     {
       "slug": "surveyors",

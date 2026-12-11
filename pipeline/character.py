@@ -330,6 +330,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "mobile_makeup_studio":
+        return _mobile_makeup_studio(c)
     if c["room"] == "shift_office":
         return _shift_office(c)
     if c["room"] == "cab_rest_room":
@@ -2953,6 +2955,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "mua_tunic_brushes":
+        return _mua_tunic_brushes(c)
     if c["outfit_style"] == "fleece_hivis_radio":
         return _fleece_hivis_radio(c)
     if c["outfit_style"] == "quilted_gilet_rollneck":
@@ -4299,7 +4303,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "side_part_crop":
+    if c["hair_style"] == "sleek_high_bun":
+        hair = _sleek_high_bun(c)
+    elif c["hair_style"] == "side_part_crop":
         hair = _side_part_crop(c)
     elif c["hair_style"] == "silver_pixie_sweep":
         hair = _silver_pixie_sweep(c)
@@ -10169,6 +10175,150 @@ WAREHOUSE = dict(skin="#E8C2A0", skin_shade="#CFA482", hair="#3A2A22", hair_ligh
     wall_top="#E6E9EC", wall_bot="#C6CDD4", room="shift_office", outfit_style="fleece_hivis_radio",
     hair_style="side_part_crop", glasses=False, stubble=True)
 PRESENTERS["warehouse_worker"] = WAREHOUSE
+
+
+def _mallow_mark(x, y, k=1.0, col="#E79AB0", ink="#FFFFFF"):
+    # made-up Mallowpine emblem: a five-petal mallow flower with a small pine sprig beneath
+    petals = ''.join(f'<ellipse cx="{6.2 * math.sin(math.radians(a)):.2f}" cy="{-6.2 * math.cos(math.radians(a)):.2f}" rx="4.4" ry="5.8" '
+                     f'transform="rotate({a} {6.2 * math.sin(math.radians(a)):.2f} {-6.2 * math.cos(math.radians(a)):.2f})" fill="{col}"/>' for a in range(0, 360, 72))
+    needles = ''.join(f'<path d="M{-8 + i * 4} 14 l-2.6 -3.6 M{-8 + i * 4} 14 l2.6 -3.6" stroke="{ink}" stroke-width="1" stroke-linecap="round"/>' for i in range(5))
+    return (f'<g transform="translate({x} {y - 3}) scale({k})">{petals}<circle cx="0" cy="0" r="2.8" fill="{ink}"/>'
+            f'<path d="M-10 14 L10 14" stroke="{ink}" stroke-width="1.2"/>{needles}</g>')
+
+
+def _mobile_makeup_studio(c):
+    a = c["accent"]; g = c["sign"]
+    wall = (f'<defs><linearGradient id="mmW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/>'
+            f'<stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient>'
+            '<linearGradient id="mmG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF3F6"/><stop offset="1" stop-color="#BFCBD3"/></linearGradient></defs>'
+            f'<rect width="{PW}" height="{PH}" fill="url(#mmW)"/>'
+            # soft panelled wall moulding behind the presenter
+            '<rect x="138" y="84" width="164" height="190" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity="0.5"/>')
+    sign = (f'<rect x="138" y="10" width="164" height="54" rx="6" fill="{g}"/><rect x="142" y="14" width="156" height="46" rx="4" fill="none" stroke="{a}" stroke-width="0.9"/>'
+            + _mallow_mark(163, 37, 1.0, col=a, ink="#F6E9EE")
+            + '<text x="238" y="30" font-family="Inter" font-weight="800" font-size="10.5" fill="#F6E9EE" text-anchor="middle" letter-spacing="1.4">MALLOWPINE</text>'
+            f'<text x="238" y="41" font-family="Inter" font-weight="800" font-size="5.6" fill="{a}" text-anchor="middle" letter-spacing="2">BEAUTY</text>'
+            '<text x="238" y="52" font-family="Inter" font-weight="700" font-size="4.3" fill="#E4D3DB" text-anchor="middle" letter-spacing="0.5">MAKEUP · LASHES · SKIN · MOBILE</text>')
+    # kit-bag checklist card (top left): the seven compartments, three ticked
+    items = ("FRONT POCKET", "ZIPPED POUCH", "BRUSH ROLL", "BACK SLEEVE", "MIRROR", "BUSINESS CARDS", "SIDE POCKET")
+    rows = ''
+    for i, t in enumerate(items):
+        y = 44 + i * 11.4
+        rows += f'<text x="16" y="{y:.1f}" font-family="Inter" font-weight="800" font-size="5" fill="{g}">{i + 1}</text>'
+        rows += f'<text x="24" y="{y:.1f}" font-family="Inter" font-weight="700" font-size="5" fill="#2E2A30">{t}</text>'
+        if i < 3:
+            rows += f'<path d="M104 {y - 3:.1f} L106.5 {y:.1f} L111 {y - 6:.1f}" stroke="#2E8B57" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
+    board = ('<rect x="6" y="14" width="118" height="114" rx="3" fill="#FFFFFF" stroke="#D7C3CC" stroke-width="2"/>'
+             f'<rect x="6" y="14" width="118" height="13" rx="3" fill="{g}"/><rect x="6" y="22" width="118" height="5" fill="{g}"/>'
+             '<text x="65" y="23.4" font-family="Inter" font-weight="800" font-size="5.6" fill="#F6E9EE" text-anchor="middle" letter-spacing="0.8">KIT BAG · 7 JOBS</text>'
+             '<text x="65" y="34.6" font-family="Inter" font-weight="700" font-size="4.2" fill="#8A6B78" text-anchor="middle">ONE COMPARTMENT AT A TIME</text>'
+             + rows)
+
+    def note(x, y, rot, fill, lines):
+        out = f'<g transform="rotate({rot} {x + 22} {y + 18})"><rect x="{x}" y="{y}" width="46" height="36" fill="{fill}"/>'
+        for i, (t, col) in enumerate(lines):
+            out += f'<text x="{x + 23}" y="{y + 11 + i * 8}" font-family="Inter" font-weight="800" font-size="4.4" fill="{col}" text-anchor="middle">{t}</text>'
+        return out + '</g>'
+    notes = (note(8, 140, -4, "#FFF3B0", (("PATCH TEST:", "#2E2A30"), ("MAKER'S", "#2E2A30"), ("RULES", "#C8323E"))) +
+             note(64, 144, 5, "#F7D9E3", (("NO FACE", "#2E2A30"), ("PHOTOS", "#2E2A30"), ("IN AI", "#C8323E"))))
+    # small floating shelf with products (left, under the notes)
+    prods = ('<rect x="8" y="214" width="112" height="5" rx="1" fill="#B88E74"/>'
+             '<rect x="14" y="190" width="11" height="24" rx="2" fill="#F2E6DA"/><rect x="16" y="185" width="7" height="6" fill="#2E2A30"/>'
+             f'<rect x="30" y="196" width="14" height="18" rx="3" fill="{a}"/><rect x="33" y="192" width="8" height="5" fill="#C9A24A"/>'
+             '<rect x="49" y="186" width="9" height="28" rx="2" fill="#3B3340"/><rect x="50" y="181" width="7" height="6" fill="#C9A24A"/>'
+             '<ellipse cx="72" cy="210" rx="10" ry="4" fill="#E8D2C4"/><rect x="62" y="202" width="20" height="8" fill="#E8D2C4"/><ellipse cx="72" cy="202" rx="10" ry="4" fill="#F4E7DD"/>'
+             '<rect x="88" y="192" width="10" height="22" rx="4" fill="#9FC7B8"/><rect x="90" y="188" width="6" height="5" fill="#FFFFFF"/>'
+             '<rect x="102" y="198" width="12" height="16" rx="2" fill="#F6F1EA" stroke="#D7C3CC" stroke-width="0.8"/>')
+    # vanity mirror with bulbs (top right)
+    bulbs = ''.join(f'<circle cx="{x}" cy="{y}" r="4.2" fill="#FFF6D8" stroke="#E6CF8E" stroke-width="0.8"/>'
+                    for x, y in [(342, 92 + i * 26) for i in range(5)] + [(424, 92 + i * 26) for i in range(5)] + [(362 + i * 21, 84) for i in range(3)])
+    mirror = ('<circle cx="383" cy="150" r="80" fill="#FFF6D8" opacity="0.18"/>'
+              '<rect x="332" y="76" width="102" height="134" rx="6" fill="#E9DED2" stroke="#C9B49E" stroke-width="2"/>'
+              '<rect x="350" y="92" width="66" height="104" rx="3" fill="url(#mmG)"/>'
+              '<path d="M358 180 L392 100 M376 190 L408 116" stroke="#FFFFFF" stroke-width="4" opacity="0.55"/>' + bulbs)
+    # sticker on the mirror: honest images
+    sticker = ('<g transform="rotate(4 404 186)"><rect x="384" y="176" width="42" height="18" rx="3" fill="#FFFFFF" stroke="#D7C3CC" stroke-width="0.8"/>'
+               f'<text x="405" y="184" font-family="Inter" font-weight="800" font-size="4.2" fill="{g}" text-anchor="middle">NO FILTER</text>'
+               '<text x="405" y="190.5" font-family="Inter" font-weight="700" font-size="3.6" fill="#2E2A30" text-anchor="middle">ON THE WORK</text></g>')
+    desk = ('<rect x="-10" y="272" width="460" height="14" fill="#E9DDD3"/><rect x="-10" y="272" width="460" height="3" fill="#F6EEE7"/>'
+            '<path d="M-10 286 L450 286 L450 640 L-10 640 Z" fill="#CDB8A8"/>'
+            f'<rect x="-10" y="286" width="460" height="5" fill="{g}"/>')
+    # open kit bag on the counter (left): compartments with tiny labels, brush handles poking out
+    bag = ('<path d="M14 236 L118 236 L112 274 L20 274 Z" fill="#2E2A30"/>'
+           '<path d="M10 236 L122 236 L118 228 L14 228 Z" fill="#45404A"/>'
+           f'<path d="M14 236 L118 236" stroke="{a}" stroke-width="1.6"/>'
+           + ''.join(f'<rect x="{x}" y="{y}" width="4" height="{h}" rx="1.5" fill="{col}"/><rect x="{x}" y="{y + h - 6}" width="4" height="4" fill="#C9A24A"/>'
+                     f'<path d="M{x + 2} {y} l-2 -6 l4 0 Z" fill="#3B2A22"/>' for x, y, h, col in ((26, 206, 26, "#F6E9EE"), (32, 212, 20, a), (38, 202, 30, "#2E2A30"), (44, 210, 22, "#F6E9EE")))
+           + '<rect x="56" y="214" width="22" height="18" rx="2" fill="#F7D9E3"/><path d="M56 220 L78 220" stroke="#C9A24A" stroke-width="1.2"/>'
+           '<rect x="84" y="218" width="26" height="14" rx="2" fill="#5A4E5E"/>'
+           '<path d="M24 250 L54 250 M62 250 L92 250 M24 262 L54 262 M62 262 L92 262" stroke="#5A545E" stroke-width="1"/>'
+           '<text x="66" y="258" font-family="Inter" font-weight="800" font-size="4.2" fill="#F6E9EE" text-anchor="middle" letter-spacing="0.6">KIT BAG</text>')
+    # eyeshadow palette, phone with a booking and a small plant (right side of the counter)
+    pal = ('<rect x="336" y="256" width="44" height="16" rx="2" fill="#2E2A30"/>'
+           + ''.join(f'<rect x="{339 + i * 9}" y="259" width="7" height="10" rx="1.5" fill="{col}"/>' for i, col in enumerate(("#E8B8A4", "#C47A6A", "#8A5A6E", "#D9A441"))))
+    phone = ('<rect x="388" y="232" width="22" height="40" rx="4" fill="#2E2A30"/><rect x="390" y="236" width="18" height="30" rx="2" fill="#F6EEE7"/>'
+             f'<rect x="392" y="240" width="14" height="4" rx="1" fill="{g}"/><rect x="392" y="247" width="12" height="2" fill="#B9A9B0"/><rect x="392" y="252" width="9" height="2" fill="#B9A9B0"/>'
+             f'<rect x="392" y="258" width="14" height="5" rx="2" fill="{a}"/>')
+    plant = ('<rect x="416" y="256" width="18" height="16" rx="3" fill="#F6EEE7" stroke="#D7C3CC" stroke-width="0.8"/>'
+             '<path d="M425 256 C420 246 414 242 410 240 M425 256 C426 244 430 238 434 236 M425 256 C424 248 424 242 426 236" stroke="#5E8C6A" stroke-width="2.4" fill="none" stroke-linecap="round"/>')
+    return f"""{wall}{sign}{board}{notes}{mirror}{sticker}{desk}{bag}{pal}{phone}{plant}"""
+
+
+def _mua_tunic_brushes(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; pip = c["piping"]; a = c["accent"]; g = c["sign"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    buttons = ''.join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.6" fill="#D9A08A" stroke="#B07A64" stroke-width="1"/><circle cx="{x - 1:.1f}" cy="{y - 1:.1f}" r="1.4" fill="#FFFFFF" opacity="0.6"/>'
+                      for x, y in ((262, 476), (280, 510), (296, 548), (306, 588), (312, 626)))
+    brushes = ''.join(f'<rect x="{x}" y="{y}" width="6" height="{h}" rx="2.5" fill="{col}"/><rect x="{x}" y="{y + h - 12}" width="6" height="7" fill="#C9A24A"/>'
+                      f'<path d="M{x - 1} {y + 2} Q{x + 3} {y - 12} {x + 7} {y + 2} Z" fill="{tip}"/>'
+                      for x, y, h, col, tip in ((118, 486, 40, "#F6E9EE", "#5A3F33"), (130, 478, 48, a, "#2E2A30"), (142, 492, 34, "#F6E9EE", "#C47A6A")))
+    return f"""
+    <defs><clipPath id="mtT"><path d="{torso}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <g clip-path="url(#mtT)">
+      <path d="M92 500 C88 560 90 600 96 640 M348 500 C352 560 350 600 344 640" stroke="{sh}" stroke-width="3.5" fill="none"/>
+      <!-- asymmetric wrap front: the overlap runs from the collar down to the right, piped in dusty rose -->
+      <path d="M244 452 C268 500 296 560 314 640 L406 640 L406 600 C380 540 320 480 268 446 Z" fill="{sh}" opacity="0.35"/>
+      <path d="M244 452 C268 500 296 560 314 640" stroke="{pip}" stroke-width="3.2" fill="none"/>
+    </g>
+    <!-- mandarin collar -->
+    <path d="M178 444 Q220 462 262 444 L264 462 Q220 482 176 462 Z" fill="{o}"/>
+    <path d="M176 462 Q220 482 264 462" stroke="{pip}" stroke-width="2.6" fill="none"/>
+    {buttons}
+    <!-- chest pocket with three makeup brushes -->
+    {brushes}
+    <rect x="108" y="512" width="50" height="34" rx="3" fill="{sh}"/>
+    <path d="M108 516 L158 516" stroke="{pip}" stroke-width="2.4"/>
+    <!-- clip badge (left of the wrap) -->
+    <rect x="186" y="540" width="80" height="44" rx="4" fill="#FFFFFF" stroke="#C9B4BE" stroke-width="1"/>
+    <rect x="186" y="540" width="80" height="11" rx="4" fill="{g}"/><rect x="186" y="546" width="80" height="5" fill="{g}"/>
+    <text x="226" y="548.4" font-family="Inter" font-weight="800" font-size="4.6" fill="{a}" text-anchor="middle" letter-spacing="0.6">MALLOWPINE</text>
+    <text x="226" y="567" font-family="Inter" font-weight="800" font-size="9.2" fill="#2E2A30" text-anchor="middle">PRIYA</text>
+    <text x="226" y="577.5" font-family="Inter" font-weight="700" font-size="4.1" fill="#6A5A62" text-anchor="middle" letter-spacing="0.3">MAKEUP &amp; SKIN</text>
+    <rect x="221" y="534" width="10" height="9" rx="2" fill="#C9B4BE"/>"""
+
+
+def _sleek_high_bun(c):
+    h = c["hair"]; hl = c["hair_light"]; tie = c["accent"]
+    # hair pulled sleekly up into a high round bun, soft hairline, two loose curled tendrils by the cheeks
+    cap = (f'<path d="M124 290 C110 190 160 130 220 128 C280 130 330 190 316 290 C310 256 300 232 284 216 '
+           f'C264 202 242 196 220 196 C198 196 176 202 156 216 C140 232 130 256 124 290 Z" fill="{h}"/>')
+    bun = (f'<circle cx="220" cy="98" r="38" fill="{h}"/>'
+           f'<path d="M190 92 C198 72 224 64 244 76 M188 110 C204 88 236 84 252 102 M196 122 C212 108 236 108 248 120" stroke="{hl}" stroke-width="2.6" fill="none" opacity="0.7" stroke-linecap="round"/>'
+           '')
+    tie_band = f'<path d="M196 122 Q220 132 244 122 L246 134 Q220 144 194 134 Z" fill="{tie}"/><path d="M200 128 Q220 136 240 128" stroke="#FFFFFF" stroke-width="1" opacity="0.4" fill="none"/>'
+    shine = ''.join(f'<path d="{d}" stroke="{hl}" stroke-width="3" fill="none" opacity="0.75" stroke-linecap="round"/>' for d in (
+        "M214 140 C184 146 158 166 142 200", "M226 140 C256 146 282 166 298 200", "M220 148 L220 190"))
+    tendrils = (f'<path d="M140 226 C128 252 140 270 130 292 C122 308 132 322 140 330" stroke="{h}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+                f'<path d="M300 226 C312 252 300 270 310 292 C318 308 308 322 300 330" stroke="{h}" stroke-width="5" fill="none" stroke-linecap="round"/>')
+    return bun + cap + tie_band + shine + tendrils
+
+BEAUTY = dict(skin="#8D5A3B", skin_shade="#734429", hair="#141012", hair_light="#4A3C44", hair_dark="#0A0809",
+    outfit="#29242C", outfit_shade="#1B171D", piping="#E3A6B6", accent="#E79AB0", sign="#5B2E44",
+    wall_top="#F6E9E6", wall_bot="#E6CFCB", room="mobile_makeup_studio", outfit_style="mua_tunic_brushes",
+    hair_style="sleek_high_bun", glasses=False, earrings="#D8B25A")
+PRESENTERS["priya_beauty"] = BEAUTY
 
 
 class Presenter:
