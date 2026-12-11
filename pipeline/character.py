@@ -330,6 +330,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "soc_corner":
+        return _soc_corner(c)
     if c["room"] == "survey_office":
         return _survey_office(c)
     if c["room"] == "mobile_makeup_studio":
@@ -2957,6 +2959,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "cord_overshirt_hoodie":
+        return _cord_overshirt_hoodie(c)
     if c["outfit_style"] == "softshell_check_laser":
         return _softshell_check_laser(c)
     if c["outfit_style"] == "mua_tunic_brushes":
@@ -4307,7 +4311,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "salt_pepper_brush_up":
+    if c["hair_style"] == "cornrows_crown_puff":
+        hair = _cornrows_crown_puff(c)
+    elif c["hair_style"] == "salt_pepper_brush_up":
         hair = _salt_pepper_brush_up(c)
     elif c["hair_style"] == "sleek_high_bun":
         hair = _sleek_high_bun(c)
@@ -4828,6 +4834,8 @@ def head(c, mouth, blink):
         glasses = _burgundy_square(c)
     if c["glasses"] == "navy_slim_rect":
         glasses = _navy_slim_rect(c)
+    if c["glasses"] == "amber_rect":
+        glasses = _amber_rect(c)
     if c.get("headset"):
         hc = c["headset"]
         glasses += (f'<path d="M112 300 C104 196 160 128 220 126 C280 128 336 196 328 300" stroke="{hc}" stroke-width="9" fill="none" stroke-linecap="round"/>'
@@ -10509,6 +10517,185 @@ SURVEYOR = dict(skin="#DDB38A", skin_shade="#C4976E", hair="#1C1A1E", hair_light
     wall_top="#EEE9DF", wall_bot="#D6CEBF", room="survey_office", outfit_style="softshell_check_laser",
     hair_style="salt_pepper_brush_up", glasses="navy_slim_rect")
 PRESENTERS["surveyor"] = SURVEYOR
+
+
+def _wrenmoor_mark(x, y, k=1.0, col="#3FB8A6", ink="#FFFFFF"):
+    # made-up Wrenmoor Housing Group emblem: a gabled house outline sitting on a rolling moor line, with a small shield door
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<path d="M-13 9 Q-4 3 4 7 Q10 10 14 6" stroke="{col}" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+            f'<path d="M-9 4 L-9 -5 L0 -13 L9 -5 L9 4" stroke="{ink}" stroke-width="2.2" fill="none" stroke-linejoin="round"/>'
+            f'<path d="M-3.4 -4 L3.4 -4 L3.4 0.5 Q3.4 4 0 5.6 Q-3.4 4 -3.4 0.5 Z" fill="{col}"/></g>')
+
+
+def _soc_corner(c):
+    a = c["accent"]; g = c["sign"]
+    wall = (f'<defs><linearGradient id="scW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/>'
+            f'<stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient></defs>'
+            f'<rect width="{PW}" height="{PH}" fill="url(#scW)"/>'
+            '<rect x="0" y="66" width="440" height="3" fill="#FFFFFF" opacity="0.35"/>')
+    sign = (f'<rect x="138" y="10" width="164" height="54" rx="6" fill="{g}"/><rect x="142" y="14" width="156" height="46" rx="4" fill="none" stroke="{a}" stroke-width="0.9"/>'
+            + _wrenmoor_mark(160, 37, 1.0, col=a, ink="#F2F5F7")
+            + '<text x="242" y="31" font-family="Inter" font-weight="800" font-size="10.4" fill="#F2F5F7" text-anchor="middle" letter-spacing="1.4">WRENMOOR</text>'
+            f'<text x="242" y="42" font-family="Inter" font-weight="800" font-size="5.4" fill="{a}" text-anchor="middle" letter-spacing="1.6">HOUSING GROUP</text>'
+            '<text x="242" y="53" font-family="Inter" font-weight="700" font-size="4.4" fill="#C9D3DC" text-anchor="middle" letter-spacing="0.6">SECURITY TEAM · SOC</text>')
+    # whiteboard: the seven myths, three ticked "checked"
+    myths = ("AI DOES TRIAGE", "JUST PASTE LOGS", "IT WRITES RULES", "IT WRITES REPORT", "NOBODY READS POLICY", "AI KNOWS FACTS", "NO TIME TO LEARN")
+    rows = ''
+    for i, t in enumerate(myths):
+        y = 42 + i * 12.4
+        rows += (f'<circle cx="17" cy="{y - 2:.1f}" r="4" fill="{g}"/><text x="17" y="{y:.1f}" font-family="Inter" font-weight="800" font-size="5" fill="#FFFFFF" text-anchor="middle">{i + 1}</text>'
+                 f'<text x="25" y="{y:.1f}" font-family="Inter" font-weight="700" font-size="5" fill="#2E3440">{t}</text>')
+        if i < 3:
+            rows += f'<path d="M110 {y - 3:.1f} l2.6 3 l5 -6.4" stroke="#2E8B57" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+    board = ('<rect x="6" y="14" width="124" height="124" rx="2" fill="#FBFBF8" stroke="#9AA0A6" stroke-width="2.4"/>'
+             f'<rect x="6" y="14" width="124" height="12" fill="{g}"/>'
+             '<text x="68" y="22.6" font-family="Inter" font-weight="800" font-size="5.4" fill="#F2F5F7" text-anchor="middle" letter-spacing="0.6">SEVEN MYTHS · TRUE?</text>'
+             + rows +
+             '<text x="68" y="132" font-family="Inter" font-weight="700" font-size="4.2" fill="#C8323E" text-anchor="middle">CHECK, DON\'T ASSUME</text>')
+
+    def note(x, y, rot, fill, lines):
+        out = f'<g transform="rotate({rot} {x + 22} {y + 18})"><rect x="{x}" y="{y}" width="48" height="36" fill="{fill}"/>'
+        for i, (t, col) in enumerate(lines):
+            out += f'<text x="{x + 24}" y="{y + 11 + i * 8}" font-family="Inter" font-weight="800" font-size="4.5" fill="{col}" text-anchor="middle">{t}</text>'
+        return out + '</g>'
+    notes = (note(8, 148, -4, "#FFF3B0", (("AI SUGGESTS", "#2E3440"), ("I DECIDE", "#C8323E"), ("· IR PLAN ·", "#2E3440"))) +
+             note(64, 150, 5, "#D7F0EA", (("NO LOGS", "#2E3440"), ("IN UNAPPROVED", "#2E3440"), ("AI TOOLS", "#C8323E"))))
+    # awareness poster (left, lower): an envelope on a fishing hook
+    poster = ('<rect x="10" y="196" width="112" height="66" rx="3" fill="#FFFFFF" stroke="#C9CED4" stroke-width="1"/>'
+              f'<rect x="10" y="196" width="112" height="13" rx="3" fill="{a}"/><rect x="10" y="203" width="112" height="6" fill="{a}"/>'
+              '<text x="66" y="205.6" font-family="Inter" font-weight="800" font-size="6" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.8">PHISH? REPORT IT</text>'
+              '<path d="M38 214 L38 226 Q38 234 31 234 Q25 234 25 228" stroke="#5A6472" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+              '<rect x="22" y="234" width="32" height="20" rx="1.5" fill="#F2C230"/><path d="M22 234 L38 246 L54 234" stroke="#B8861E" stroke-width="1.4" fill="none"/>'
+              '<text x="88" y="226" font-family="Inter" font-weight="800" font-size="5" fill="#2E3440" text-anchor="middle">DON\'T CLICK.</text>'
+              '<text x="88" y="236" font-family="Inter" font-weight="800" font-size="5" fill="#2E3440" text-anchor="middle">DON\'T REPLY.</text>'
+              f'<text x="88" y="246" font-family="Inter" font-weight="800" font-size="5" fill="{g}" text-anchor="middle">REPORT BUTTON</text>'
+              '<text x="88" y="256" font-family="Inter" font-weight="700" font-size="3.8" fill="#5A6472" text-anchor="middle">NO BLAME</text>')
+    # wall screen (right): a calm alert-queue dashboard, abstract bars and a line, no readable logs
+    bars = ''
+    for i, (w, col) in enumerate(((54, "#E8B84A"), (38, "#3FB8A6"), (66, "#5B8BD9"), (28, "#D9534F"), (46, "#3FB8A6"))):
+        y = 100 + i * 9
+        bars += f'<rect x="334" y="{y}" width="{w}" height="5" rx="2" fill="{col}"/><rect x="{338 + w}" y="{y}" width="{88 - w}" height="5" rx="2" fill="#2A3646"/>'
+    screen = ('<rect x="320" y="72" width="116" height="128" rx="4" fill="#1B2430" stroke="#0F151C" stroke-width="4"/>'
+              '<rect x="326" y="78" width="104" height="116" fill="#141C26"/>'
+              f'<text x="334" y="90" font-family="Inter" font-weight="800" font-size="5.6" fill="{a}" letter-spacing="0.8">ALERT QUEUE</text>'
+              '<circle cx="422" cy="88" r="2.6" fill="#2E8B57"/>' + bars +
+              '<path d="M334 178 L350 170 L364 174 L378 160 L392 166 L406 156 L422 162" stroke="#5B8BD9" stroke-width="1.8" fill="none" stroke-linejoin="round"/>'
+              '<path d="M334 184 L422 184" stroke="#2A3646" stroke-width="1"/>'
+              '<text x="378" y="191" font-family="Inter" font-weight="800" font-size="4.4" fill="#F2F5F7" text-anchor="middle" letter-spacing="0.4">TRIAGE · A HUMAN DECIDES</text>'
+              '<rect x="372" y="200" width="12" height="8" fill="#0F151C"/>')
+    desk = ('<rect x="-10" y="272" width="460" height="14" fill="#8E949C"/><rect x="-10" y="272" width="460" height="3" fill="#B3B9C0"/>'
+            '<path d="M-10 286 L450 286 L450 640 L-10 640 Z" fill="#4C535C"/>'
+            f'<rect x="-10" y="286" width="460" height="5" fill="{g}"/>')
+    # desk monitor (right) showing a draft query card waiting for review, plus a mug
+    monitor = ('<rect x="396" y="258" width="8" height="14" fill="#2B3038"/><rect x="384" y="268" width="32" height="5" rx="2" fill="#2B3038"/>'
+               '<rect x="346" y="214" width="92" height="48" rx="3" fill="#1B2430" stroke="#0F151C" stroke-width="2.5"/>'
+               '<rect x="350" y="218" width="84" height="40" fill="#F2F5F7"/>'
+               f'<rect x="350" y="218" width="84" height="8" fill="{g}"/>'
+               '<text x="392" y="224" font-family="Inter" font-weight="800" font-size="4.2" fill="#F2F5F7" text-anchor="middle">DRAFT SEARCH</text>'
+               + ''.join(f'<path d="M355 {232 + i * 5} L{420 - (i % 2) * 14} {232 + i * 5}" stroke="#9AA3AD" stroke-width="1.6"/>' for i in range(3))
+               + '<rect x="366" y="248" width="52" height="7" rx="2" fill="#E8B84A"/>'
+               '<text x="392" y="253.2" font-family="Inter" font-weight="800" font-size="3.9" fill="#2E3440" text-anchor="middle">REVIEW · TEST</text>')
+    mug = (f'<rect x="326" y="252" width="16" height="18" rx="3" fill="{a}"/><path d="M326 256 Q319 258 321 263 Q323 267 326 266" stroke="{a}" stroke-width="2.4" fill="none"/>'
+           + _wrenmoor_mark(334, 262, 0.34, col=g, ink=g))
+    return f"""{wall}{sign}{board}{notes}{poster}{screen}{desk}{monitor}{mug}"""
+
+
+def _cord_overshirt_hoodie(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; hd = c["hoodie"]; hds = c["hoodie_shade"]; a = c["accent"]; g = c["sign"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    cords = ''.join(f'<path d="M{x} 440 L{x} 640" stroke="{sh}" stroke-width="2.2" opacity="0.55"/>' for x in list(range(46, 186, 9)) + list(range(258, 400, 9)))
+    return f"""
+    <defs><clipPath id="coT"><path d="{torso}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <!-- charcoal hoodie between the open overshirt fronts, with its hood lying round the neck -->
+    <path d="M168 446 Q220 474 272 446 L262 640 L178 640 Z" fill="{hd}"/>
+    <path d="M150 444 C164 470 196 488 220 488 C244 488 276 470 290 444 C276 452 250 462 220 462 C190 462 164 452 150 444 Z" fill="{hds}"/>
+    <path d="M206 488 L202 560 M234 488 L238 560" stroke="#E6E9EC" stroke-width="3" stroke-linecap="round"/>
+    <rect x="199" y="558" width="6" height="9" rx="2" fill="#B8BEC6"/><rect x="235" y="558" width="6" height="9" rx="2" fill="#B8BEC6"/>
+    <g clip-path="url(#coT)">
+      <!-- burgundy corduroy overshirt fronts, collar points and a buttoned flap pocket -->
+      <path d="M34 640 C34 522 88 464 166 446 L182 476 C188 530 186 590 180 640 Z" fill="{o}"/>
+      <path d="M406 640 C406 522 352 464 274 446 L258 476 C252 530 254 590 260 640 Z" fill="{o}"/>
+      {cords}
+      <path d="M182 476 C188 530 186 590 180 640 M258 476 C252 530 254 590 260 640" stroke="{sh}" stroke-width="3" fill="none"/>
+      {''.join(f'<circle cx="{252 - (y - 476) * 0.02:.1f}" cy="{y}" r="3" fill="#E9DCC8"/>' for y in (504, 548, 592, 636))}
+      <path d="M92 500 C88 560 90 600 96 640 M348 500 C352 560 350 600 344 640" stroke="{sh}" stroke-width="3.5" fill="none"/>
+    </g>
+    <path d="M160 438 L186 474 L170 492 L146 452 Z" fill="{o}" stroke="{sh}" stroke-width="2"/>
+    <path d="M280 438 L254 474 L270 492 L294 452 Z" fill="{o}" stroke="{sh}" stroke-width="2"/>
+    <rect x="292" y="516" width="54" height="46" rx="3" fill="{o}" stroke="{sh}" stroke-width="2"/>
+    <path d="M292 516 L346 516 L346 530 L319 534 L292 530 Z" fill="{sh}"/><circle cx="319" cy="529" r="2.6" fill="#E9DCC8"/>
+    <!-- headset resting round the neck: band behind, two ear cups at the collarbones, a short boom mic -->
+    <rect x="152" y="438" width="28" height="36" rx="11" fill="#2B3038" transform="rotate(-14 166 456)"/><rect x="157" y="444" width="17" height="24" rx="7" fill="{a}" transform="rotate(-14 166 456)"/>
+    <rect x="260" y="438" width="28" height="36" rx="11" fill="#2B3038" transform="rotate(14 274 456)"/><rect x="266" y="444" width="17" height="24" rx="7" fill="{a}" transform="rotate(14 274 456)"/>
+    <path d="M170 472 C176 490 188 500 202 504" stroke="#2B3038" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="204" cy="504" r="4.4" fill="#2B3038"/>
+    <!-- teal lanyard and badge -->
+    <path d="M188 470 L208 588 M252 470 L232 588" stroke="{a}" stroke-width="6" stroke-linecap="round"/>
+    <rect x="216" y="582" width="8" height="10" rx="2" fill="#9AA6B2"/>
+    <rect x="178" y="590" width="84" height="48" rx="4" fill="#FFFFFF" stroke="#9AA6B2" stroke-width="1"/>
+    <rect x="178" y="590" width="84" height="12" rx="4" fill="{g}"/><rect x="178" y="596" width="84" height="6" fill="{g}"/>
+    <text x="220" y="598.8" font-family="Inter" font-weight="800" font-size="4.8" fill="{a}" text-anchor="middle" letter-spacing="0.6">WRENMOOR</text>
+    <text x="220" y="618" font-family="Inter" font-weight="800" font-size="9.4" fill="#2B3440" text-anchor="middle">YETUNDE</text>
+    <text x="220" y="629" font-family="Inter" font-weight="700" font-size="4.3" fill="#5A6472" text-anchor="middle" letter-spacing="0.3">SECURITY ANALYST</text>"""
+
+
+def _cornrows_crown_puff(c):
+    import math
+    h = c["hair"]; hl = c["hair_light"]; ss = c["skin_shade"]
+    # a soft curly puff on the crown, drawn behind the cornrow cap
+    puff = f'<circle cx="220" cy="108" r="40" fill="{h}"/>'
+    for i in range(16):
+        ang = math.pi * (0.95 + i * 1.1 / 15)
+        x = 220 + 40 * math.cos(ang); y = 108 + 40 * math.sin(ang)
+        puff += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{h}"/>'
+    for i in range(12):
+        ang = i * 0.55
+        x = 220 + 22 * math.cos(ang); y = 102 + 18 * math.sin(ang)
+        puff += f'<path d="M{x - 4:.1f} {y:.1f} q4 -5 8 0" stroke="{hl}" stroke-width="2" fill="none" opacity="0.75" stroke-linecap="round"/>'
+    # close cap of cornrows over the scalp, hairline at the forehead and temples
+    cap_d = ('M124 292 C110 196 160 134 220 132 C280 134 330 196 316 292 C310 258 300 234 284 218 '
+             'C264 204 242 198 220 198 C198 198 176 204 156 218 C140 234 130 258 124 292 Z')
+    cap = f'<defs><clipPath id="crC"><path d="{cap_d}"/></clipPath></defs><path d="{cap_d}" fill="{h}"/>'
+    # rows run from points on the hairline back to the base of the puff; braided texture as chevrons
+    rows = ''
+    starts = ((128, 282), (136, 246), (152, 222), (174, 207), (197, 200), (220, 198), (243, 200), (266, 207), (288, 222), (304, 246), (312, 282))
+    for (x0, y0) in starts:
+        x2 = 220 + (x0 - 220) * 0.22; y2 = 140
+        x1 = 220 + (x0 - 220) * 0.9; y1 = (y0 + y2) / 2 - 14
+        rows += f'<path d="M{x0} {y0} Q{x1:.1f} {y1:.1f} {x2:.1f} {y2}" stroke="{ss}" stroke-width="1.2" fill="none" opacity="0.0"/>'
+        for t in [i / 9 for i in range(10)]:
+            bx = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * x1 + t * t * x2
+            by = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * y1 + t * t * y2
+            dx = 2 * (1 - t) * (x1 - x0) + 2 * t * (x2 - x1); dy = 2 * (1 - t) * (y1 - y0) + 2 * t * (y2 - y1)
+            n = math.hypot(dx, dy) or 1; ux, uy = dx / n, dy / n; px, py = -uy, ux
+            w = 4.2
+            rows += (f'<path d="M{bx + px * w:.1f} {by + py * w:.1f} L{bx + ux * 3.4:.1f} {by + uy * 3.4:.1f} L{bx - px * w:.1f} {by - py * w:.1f}" '
+                     f'stroke="{hl}" stroke-width="1.8" fill="none" opacity="0.8" stroke-linecap="round"/>')
+    # scalp partings between rows
+    parts = ''
+    for (xa, ya), (xb, yb) in zip(starts, starts[1:]):
+        x0 = (xa + xb) / 2; y0 = (ya + yb) / 2 + 2
+        x2 = 220 + (x0 - 220) * 0.22; x1 = 220 + (x0 - 220) * 0.9; y1 = (y0 + 140) / 2 - 14
+        parts += f'<path d="M{x0} {y0} Q{x1:.1f} {y1:.1f} {x2:.1f} 140" stroke="{ss}" stroke-width="1.6" fill="none" opacity="0.9"/>'
+    band = f'<path d="M190 146 Q220 136 250 146 L248 156 Q220 148 192 156 Z" fill="{c["accent"]}"/>'
+    return puff + cap + f'<g clip-path="url(#crC)">{parts}{rows}</g>' + band
+
+
+def _amber_rect(c):
+    col = "#C07A2C"
+    return (f'<rect x="149" y="276" width="58" height="36" rx="8" fill="#F2B84B" fill-opacity="0.12" stroke="{col}" stroke-width="4.4"/>'
+            f'<rect x="233" y="276" width="58" height="36" rx="8" fill="#F2B84B" fill-opacity="0.12" stroke="{col}" stroke-width="4.4"/>'
+            f'<path d="M207 290 Q220 283 233 290" stroke="{col}" stroke-width="4" fill="none"/>'
+            f'<path d="M149 286 L128 281 M291 286 L312 281" stroke="{col}" stroke-width="4" stroke-linecap="round"/>'
+            '<path d="M158 284 L168 279 M242 284 L252 279" stroke="#FFFFFF" stroke-width="2.2" opacity="0.5" stroke-linecap="round"/>')
+
+
+CYBER = dict(skin="#5E3A26", skin_shade="#4A2C1B", hair="#16100E", hair_light="#46362E", hair_dark="#0B0807",
+    outfit="#7A2E3A", outfit_shade="#5C2230", hoodie="#2E333B", hoodie_shade="#22262C", accent="#3FB8A6", sign="#1E2A3A",
+    wall_top="#E3E8EC", wall_bot="#C9D1D8", room="soc_corner", outfit_style="cord_overshirt_hoodie",
+    hair_style="cornrows_crown_puff", glasses="amber_rect", earrings_stud="#3FB8A6")
+PRESENTERS["cyber_analyst"] = CYBER
 
 
 class Presenter:
