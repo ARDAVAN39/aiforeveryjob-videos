@@ -2603,8 +2603,9 @@
     {
       "slug": "warehouse-workers",
       "title": "AI for Warehouse Workers in 2026",
-      "status": "todo",
-      "note": "Workflow, handovers, learning and safety paperwork only; equipment training and safety rules come from the employer and official sources, never from AI."
+      "status": "in_progress",
+      "note": "Workflow, handovers, learning and safety paperwork only; equipment training and safety rules come from the employer and official sources, never from AI.",
+      "claimed_at": "2026-12-11T12:22:47Z"
     },
     {
       "slug": "beauty-therapists",
