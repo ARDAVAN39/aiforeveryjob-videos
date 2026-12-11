@@ -2613,8 +2613,9 @@
     {
       "slug": "beauty-therapists",
       "title": "AI for Beauticians and Makeup Artists in 2026",
-      "status": "todo",
-      "note": "No skin, allergy or medical advice; patch tests and product safety follow the manufacturer and training. Bookings, client notes, social posts, learning."
+      "status": "in_progress",
+      "note": "No skin, allergy or medical advice; patch tests and product safety follow the manufacturer and training. Bookings, client notes, social posts, learning.",
+      "claimed_at": "2026-12-11T13:19:45Z"
     },
     {
       "slug": "surveyors",
