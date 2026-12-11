@@ -2198,7 +2198,8 @@
       "status": "rendered",
       "note": "Study, training admin, community fire-safety talks, station admin and reports only. Never operational or incident decisions; follow service procedures and official guidance; no confidential incident data in unapproved tools.",
       "claimed_at": "2026-12-08T12:19:53Z",
-      "file": "videos/AI-for-Firefighters-in-2026.mp4"
+      "file": "videos/AI-for-Firefighters-in-2026.mp4",
+      "upload_note": "2026-12-11 ~14:05 UTC: upload started in Studio but the computer disconnected mid-step; a private/draft copy may exist. Check Studio (including drafts) before uploading again."
     },
     {
       "slug": "property-managers",
@@ -2644,9 +2645,30 @@
     {
       "slug": "surveyors",
       "title": "AI for Surveyors in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "AI never replaces measurements, professional judgement or sign-off; no legal or valuation advice.",
-      "claimed_at": "2026-12-11T14:19:52Z"
+      "claimed_at": "2026-12-11T14:19:52Z",
+      "episode_module": "surveyors",
+      "file": "videos/AI-for-Surveyors-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:35 The gate: the enquiry",
+        "1:27 The roof: say it aloud",
+        "2:11 The loft: the first draft",
+        "2:53 The bedrooms: photo log",
+        "3:37 The kitchen: plain words",
+        "4:22 The cellar: hands only",
+        "5:07 The desk: sign and study",
+        "6:09 Three rules",
+        "6:55 Start on your next survey"
+      ],
+      "tools": [
+        "RICS professional standard: Responsible use of AI (in effect from 9 March 2026)",
+        "Microsoft Word Dictate",
+        "Copilot in Word (type / to reference a file)",
+        "ChatGPT study mode",
+        "Gemini Notebook, formerly NotebookLM (flashcards and quizzes)"
+      ]
     },
     {
       "slug": "cybersecurity",

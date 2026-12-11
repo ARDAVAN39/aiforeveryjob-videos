@@ -330,6 +330,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "survey_office":
+        return _survey_office(c)
     if c["room"] == "mobile_makeup_studio":
         return _mobile_makeup_studio(c)
     if c["room"] == "shift_office":
@@ -2955,6 +2957,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "softshell_check_laser":
+        return _softshell_check_laser(c)
     if c["outfit_style"] == "mua_tunic_brushes":
         return _mua_tunic_brushes(c)
     if c["outfit_style"] == "fleece_hivis_radio":
@@ -4303,7 +4307,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "sleek_high_bun":
+    if c["hair_style"] == "salt_pepper_brush_up":
+        hair = _salt_pepper_brush_up(c)
+    elif c["hair_style"] == "sleek_high_bun":
         hair = _sleek_high_bun(c)
     elif c["hair_style"] == "side_part_crop":
         hair = _side_part_crop(c)
@@ -4820,6 +4826,8 @@ def head(c, mouth, blink):
         glasses = _readers_on_head(c)
     if c["glasses"] == "burgundy_square":
         glasses = _burgundy_square(c)
+    if c["glasses"] == "navy_slim_rect":
+        glasses = _navy_slim_rect(c)
     if c.get("headset"):
         hc = c["headset"]
         glasses += (f'<path d="M112 300 C104 196 160 128 220 126 C280 128 336 196 328 300" stroke="{hc}" stroke-width="9" fill="none" stroke-linecap="round"/>'
@@ -10319,6 +10327,188 @@ BEAUTY = dict(skin="#8D5A3B", skin_shade="#734429", hair="#141012", hair_light="
     wall_top="#F6E9E6", wall_bot="#E6CFCB", room="mobile_makeup_studio", outfit_style="mua_tunic_brushes",
     hair_style="sleek_high_bun", glasses=False, earrings="#D8B25A")
 PRESENTERS["priya_beauty"] = BEAUTY
+
+
+def _dovecote(x, y, k=1.0, col="#E3B04B", ink="#FFFFFF"):
+    # made-up Brindlecote emblem: a small gabled dovecote with a round opening and a perch
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<path d="M-11 -2 L0 -13 L11 -2 Z" fill="{col}"/><rect x="-8" y="-2" width="16" height="15" fill="{ink}"/>'
+            f'<circle cx="0" cy="4" r="3.2" fill="{col}"/><path d="M-4.5 9 L4.5 9" stroke="{col}" stroke-width="1.4"/>'
+            f'<path d="M0 13 L0 17" stroke="{ink}" stroke-width="2"/></g>')
+
+
+def _survey_office(c):
+    a = c["accent"]; g = c["sign"]
+    wall = (f'<defs><linearGradient id="svW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/>'
+            f'<stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient>'
+            '<linearGradient id="svSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD6E6"/><stop offset="1" stop-color="#E8EEF0"/></linearGradient>'
+            '<clipPath id="svWin"><rect x="324" y="74" width="110" height="122"/></clipPath></defs>'
+            f'<rect width="{PW}" height="{PH}" fill="url(#svW)"/>'
+            # picture rail
+            '<rect x="0" y="70" width="440" height="3" fill="#FFFFFF" opacity="0.45"/>')
+    # window onto a row of terraced roofs with chimneys (upper right)
+    roofs = ''
+    for i, (x, h, col) in enumerate(((318, 128, "#5E6B78"), (356, 122, "#6A7684"), (394, 130, "#58646F"), (432, 124, "#647180"))):
+        roofs += (f'<rect x="{x}" y="{h + 22}" width="40" height="80" fill="{"#B9715A" if i % 2 else "#A9654F"}"/>'
+                  f'<path d="M{x - 2} {h + 24} L{x + 20} {h} L{x + 42} {h + 24} Z" fill="{col}"/>'
+                  f'<rect x="{x + 26}" y="{h - 4}" width="8" height="14" fill="#9C5A46"/><rect x="{x + 25}" y="{h - 6}" width="10" height="3" fill="#7E4636"/>'
+                  f'<rect x="{x + 8}" y="{h + 34}" width="9" height="12" fill="#E8EEF0"/><rect x="{x + 23}" y="{h + 34}" width="9" height="12" fill="#E8EEF0"/>')
+    # one slipped slate on the nearest roof, marked
+    roofs += '<rect x="342" y="140" width="6" height="3" fill="#2E343B" transform="rotate(18 345 141)"/>'
+    window = ('<rect x="324" y="74" width="110" height="122" fill="url(#svSky)"/>'
+              '<g clip-path="url(#svWin)"><ellipse cx="350" cy="98" rx="16" ry="6" fill="#FFFFFF" opacity="0.8"/>' + roofs + '</g>'
+              '<rect x="324" y="74" width="110" height="122" fill="none" stroke="#F4F1EA" stroke-width="6"/>'
+              '<path d="M379 74 L379 196 M324 135 L434 135" stroke="#F4F1EA" stroke-width="4"/>'
+              '<rect x="318" y="194" width="122" height="7" fill="#F4F1EA"/>')
+    sign = (f'<rect x="138" y="10" width="164" height="54" rx="6" fill="{g}"/><rect x="142" y="14" width="156" height="46" rx="4" fill="none" stroke="{a}" stroke-width="0.9"/>'
+            + _dovecote(162, 37, 1.05, col=a, ink="#F4F1EA")
+            + '<text x="240" y="31" font-family="Inter" font-weight="800" font-size="10.4" fill="#F4F1EA" text-anchor="middle" letter-spacing="1.2">BRINDLECOTE</text>'
+            f'<text x="240" y="42" font-family="Inter" font-weight="800" font-size="5.6" fill="{a}" text-anchor="middle" letter-spacing="1.8">SURVEYORS</text>'
+            '<text x="240" y="53" font-family="Inter" font-weight="700" font-size="4.4" fill="#CFD8D2" text-anchor="middle" letter-spacing="0.6">BUILDING SURVEYS · OFFICE</text>')
+    # whiteboard: the survey route from the roof down, three stops ticked, with a mini house section
+    stops = ("GATE", "ROOF", "LOFT", "BEDROOMS", "KITCHEN", "CELLAR", "DESK")
+    rows = ''
+    for i, t in enumerate(stops):
+        y = 42 + i * 11.6
+        rows += (f'<circle cx="17" cy="{y - 2:.1f}" r="4" fill="{g}"/><text x="17" y="{y:.1f}" font-family="Inter" font-weight="800" font-size="5" fill="#FFFFFF" text-anchor="middle">{i + 1}</text>'
+                 f'<text x="25" y="{y:.1f}" font-family="Inter" font-weight="700" font-size="5.4" fill="#2E3440">{t}</text>')
+        if i < 3:
+            rows += f'<path d="M66 {y - 3:.1f} l2.6 3 l5 -6.4" stroke="#2E8B57" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+    # house section: roof, loft, two floors, cellar below a ground line, with small numbered dots
+    house = ('<path d="M84 60 L104 40 L124 60 Z" fill="none" stroke="#3A5A8C" stroke-width="1.4"/>'
+             '<rect x="86" y="60" width="36" height="48" fill="none" stroke="#3A5A8C" stroke-width="1.4"/>'
+             '<path d="M86 76 L122 76 M86 92 L122 92" stroke="#3A5A8C" stroke-width="1"/>'
+             '<path d="M80 108 L126 108" stroke="#7A5A3A" stroke-width="1.6"/>'
+             '<rect x="86" y="108" width="36" height="12" fill="none" stroke="#3A5A8C" stroke-width="1" stroke-dasharray="2 1.6"/>'
+             + ''.join(f'<circle cx="{x}" cy="{y}" r="2.6" fill="#C8323E"/>' for x, y in ((104, 48), (104, 69), (96, 85), (112, 100), (104, 115))))
+    board = ('<rect x="6" y="14" width="124" height="120" rx="2" fill="#FBFBF8" stroke="#9AA0A6" stroke-width="2.4"/>'
+             f'<rect x="6" y="14" width="124" height="12" fill="{g}"/>'
+             '<text x="68" y="22.6" font-family="Inter" font-weight="800" font-size="5.4" fill="#F4F1EA" text-anchor="middle" letter-spacing="0.6">ONE SURVEY · ROOF DOWN</text>'
+             + rows + house +
+             '<text x="104" y="130" font-family="Inter" font-weight="700" font-size="4" fill="#5A6472" text-anchor="middle">NOT TO SCALE</text>')
+
+    def note(x, y, rot, fill, lines):
+        out = f'<g transform="rotate({rot} {x + 22} {y + 18})"><rect x="{x}" y="{y}" width="46" height="36" fill="{fill}"/>'
+        for i, (t, col) in enumerate(lines):
+            out += f'<text x="{x + 23}" y="{y + 11 + i * 8}" font-family="Inter" font-weight="800" font-size="4.5" fill="{col}" text-anchor="middle">{t}</text>'
+        return out + '</g>'
+    notes = (note(8, 144, -4, "#FFF3B0", (("I MEASURE", "#2E3440"), ("I JUDGE", "#2E3440"), ("I SIGN", "#C8323E"))) +
+             note(62, 146, 5, "#D7E8F7", (("NO HOME", "#2E3440"), ("PHOTOS IN", "#2E3440"), ("UNAPPROVED AI", "#C8323E"))))
+    # pegboard with survey kit (left, lower): damp meter, laser measure, torch, binoculars, tape
+    holes = ''.join(f'<circle cx="{14 + i * 9}" cy="{196 + j * 9}" r="0.9" fill="#A88E6A"/>' for i in range(13) for j in range(7))
+    kit = ('<rect x="8" y="190" width="120" height="68" rx="2" fill="#D9C29E"/>' + holes +
+           # damp meter: yellow body, screen, two pins
+           '<rect x="16" y="200" width="18" height="34" rx="3" fill="#E8B830"/><rect x="19" y="204" width="12" height="9" rx="1" fill="#C9E4D2"/>'
+           '<text x="25" y="210.5" font-family="Inter" font-weight="800" font-size="4" fill="#2E3440" text-anchor="middle">18</text>'
+           '<path d="M21 200 L21 194 M29 200 L29 194" stroke="#9AA0A6" stroke-width="1.6"/><circle cx="25" cy="222" r="3" fill="#2E3440"/>'
+           # laser measure
+           '<rect x="40" y="204" width="16" height="26" rx="3" fill="#C8323E"/><rect x="43" y="207" width="10" height="7" rx="1" fill="#1E242B"/>'
+           '<circle cx="48" cy="221" r="2.6" fill="#F4F1EA"/>'
+           # torch
+           '<rect x="62" y="200" width="9" height="34" rx="3" fill="#2E3440"/><rect x="60" y="196" width="13" height="7" rx="2" fill="#5A6472"/>'
+           # binoculars
+           '<rect x="78" y="204" width="10" height="20" rx="3" fill="#3B4048"/><rect x="91" y="204" width="10" height="20" rx="3" fill="#3B4048"/>'
+           '<rect x="86" y="208" width="7" height="6" fill="#3B4048"/><circle cx="83" cy="226" r="4" fill="#5A6472"/><circle cx="96" cy="226" r="4" fill="#5A6472"/>'
+           # tape measure
+           '<circle cx="115" cy="214" r="9" fill="#F2C230"/><circle cx="115" cy="214" r="3.5" fill="#2E3440"/><rect x="104" y="220" width="8" height="3" fill="#E9E4D4"/>'
+           '<text x="68" y="252" font-family="Inter" font-weight="800" font-size="4.6" fill="#5A4630" text-anchor="middle" letter-spacing="0.6">SITE KIT · BACK BY 5</text>')
+    # framed certificate-style card (right, below window): kept generic
+    desk = ('<rect x="-10" y="272" width="460" height="14" fill="#B58A60"/><rect x="-10" y="272" width="460" height="3" fill="#CFA77C"/>'
+            '<path d="M-10 286 L450 286 L450 640 L-10 640 Z" fill="#7C5A3E"/>'
+            f'<rect x="-10" y="286" width="460" height="5" fill="{g}"/>')
+    # papers on the desk (right): report draft and photo log
+    papers = ('<g transform="rotate(-5 356 246)"><rect x="328" y="214" width="56" height="60" fill="#FFFFFF" stroke="#C9CED4" stroke-width="0.8"/>'
+              '<text x="356" y="224" font-family="Inter" font-weight="800" font-size="4.8" fill="#2E3440" text-anchor="middle">REPORT DRAFT</text>'
+              '<text x="356" y="231" font-family="Inter" font-weight="800" font-size="3.9" fill="#C8323E" text-anchor="middle">CHECK EVERY LINE</text>'
+              + ''.join(f'<path d="M333 {238 + i * 6} L{378 - (i % 3) * 7} {238 + i * 6}" stroke="#9AA3AD" stroke-width="1.2"/>' for i in range(6))
+              + '<path d="M336 268 l2 3 l5 -6" stroke="#2E8B57" stroke-width="1.4" fill="none"/></g>'
+              '<g transform="rotate(4 412 250)"><rect x="390" y="222" width="44" height="50" fill="#F6F3EA" stroke="#C9CED4" stroke-width="0.8"/>'
+              '<text x="412" y="231" font-family="Inter" font-weight="800" font-size="4.4" fill="#2E3440" text-anchor="middle">PHOTO LOG</text>'
+              + ''.join(f'<rect x="394" y="{236 + i * 11}" width="12" height="8" fill="#A9B8C6"/><path d="M409 {239 + i * 11} L430 {239 + i * 11} M409 {243 + i * 11} L424 {243 + i * 11}" stroke="#9AA3AD" stroke-width="1"/>' for i in range(3))
+              + '</g>')
+    # APC study folder and a mug (right edge of the window sill area)
+    folder = (f'<rect x="326" y="204" width="54" height="10" rx="1.5" fill="{a}"/>'
+              f'<text x="353" y="211.4" font-family="Inter" font-weight="800" font-size="4.4" fill="{g}" text-anchor="middle">TUNDE · APC</text>')
+    mug = (f'<rect x="398" y="204" width="18" height="16" rx="3" fill="{g}"/><path d="M416 208 Q423 210 421 215 Q419 218 416 217" stroke="{g}" stroke-width="2.6" fill="none"/>'
+           + _dovecote(407, 212, 0.3, col=a, ink=a))
+    return f"""{wall}{window}{sign}{board}{notes}{kit}{desk}{folder}{mug}{papers}"""
+
+
+def _softshell_check_laser(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; sc = c["shirt"]; sl = c["shirt_line"]; a = c["accent"]; g = c["sign"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    checks = ''.join(f'<path d="M{x} 440 L{x} 640" stroke="{sl}" stroke-width="3" opacity="0.55"/>' for x in range(178, 270, 11)) + \
+             ''.join(f'<path d="M170 {y} L270 {y}" stroke="{sl}" stroke-width="3" opacity="0.55"/>' for y in range(452, 640, 11))
+    return f"""
+    <defs><clipPath id="scT"><path d="{torso}"/></clipPath>
+    <clipPath id="scShirt"><path d="M176 446 Q220 470 264 446 L252 640 L188 640 Z"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{o}"/>
+    <!-- checked shirt showing between the open jacket fronts -->
+    <path d="M176 446 Q220 470 264 446 L252 640 L188 640 Z" fill="{sc}"/>
+    <g clip-path="url(#scShirt)">{checks}</g>
+    <path d="M220 470 L220 640" stroke="{sl}" stroke-width="1.6" opacity="0.8"/>
+    {''.join(f'<circle cx="224" cy="{y}" r="2.6" fill="#F4F1EA" stroke="{sl}" stroke-width="0.8"/>' for y in (496, 540, 584, 628))}
+    <!-- shirt collar points -->
+    <path d="M178 444 L220 470 L200 492 Z" fill="{sc}" stroke="{sl}" stroke-width="1.4"/>
+    <path d="M262 444 L220 470 L240 492 Z" fill="{sc}" stroke="{sl}" stroke-width="1.4"/>
+    <g clip-path="url(#scT)">
+      <!-- softshell fronts with stand collar and zip edges -->
+      <path d="M34 640 C34 522 88 464 168 446 L186 470 C196 530 196 590 190 640 Z" fill="{o}"/>
+      <path d="M406 640 C406 522 352 464 272 446 L254 470 C244 530 244 590 250 640 Z" fill="{o}"/>
+      <path d="M186 470 C196 530 196 590 190 640 M254 470 C244 530 244 590 250 640" stroke="{a}" stroke-width="2.4" fill="none"/>
+      <path d="M92 500 C88 560 90 600 96 640 M348 500 C352 560 350 600 344 640" stroke="{sh}" stroke-width="3.5" fill="none"/>
+      <path d="M44 600 L120 600 M396 600 L320 600" stroke="{sh}" stroke-width="2.4" opacity="0.7"/>
+    </g>
+    <path d="M166 438 L188 470 L180 478 L158 446 Z M274 438 L252 470 L260 478 L282 446 Z" fill="{sh}"/>
+    <!-- chest pocket (viewer's right) with a laser measure clipped in it -->
+    <rect x="292" y="518" width="56" height="44" rx="4" fill="{sh}"/>
+    <path d="M296 524 L344 524" stroke="{a}" stroke-width="2"/>
+    <rect x="304" y="492" width="24" height="38" rx="4" fill="#C8323E"/>
+    <rect x="308" y="497" width="16" height="10" rx="1.5" fill="#1E242B"/>
+    <text x="316" y="504.6" font-family="Inter" font-weight="800" font-size="5" fill="#8FE0A8" text-anchor="middle">3.42</text>
+    <circle cx="316" cy="517" r="3.6" fill="#F4F1EA"/>
+    <rect x="332" y="502" width="5" height="22" rx="2" fill="{g}"/>
+    <!-- clip badge on the left front -->
+    <rect x="98" y="520" width="80" height="44" rx="4" fill="#FFFFFF" stroke="#9AA6B2" stroke-width="1"/>
+    <rect x="98" y="520" width="80" height="11" rx="4" fill="{g}"/><rect x="98" y="526" width="80" height="5" fill="{g}"/>
+    <text x="138" y="528.4" font-family="Inter" font-weight="800" font-size="4.6" fill="{a}" text-anchor="middle" letter-spacing="0.6">BRINDLECOTE</text>
+    <text x="138" y="547" font-family="Inter" font-weight="800" font-size="9.4" fill="#2B3440" text-anchor="middle">WEI</text>
+    <text x="138" y="557.5" font-family="Inter" font-weight="700" font-size="4.1" fill="#5A6472" text-anchor="middle" letter-spacing="0.3">BUILDING SURVEYOR</text>
+    <rect x="133" y="514" width="10" height="9" rx="2" fill="#9AA6B2"/>"""
+
+
+def _salt_pepper_brush_up(c):
+    h = c["hair"]; hl = c["hair_light"]; gr = c["hair_grey"]
+    # short dark hair brushed up and slightly back at the front, neat tapered sides greying at the temples
+    sides = (f'<path d="M128 268 C122 246 124 228 136 212 C146 226 146 250 142 268 Z M312 268 C318 246 316 228 304 212 C294 226 294 250 298 268 Z" fill="{h}"/>'
+             f'<path d="M130 266 C127 252 128 240 134 230 C140 240 140 254 138 266 Z M310 266 C313 252 312 240 306 230 C300 240 300 254 302 266 Z" fill="{gr}" opacity="0.9"/>')
+    top = (f'<path d="M130 244 C120 176 160 118 222 114 C286 116 326 172 312 242 C304 222 292 210 276 204 '
+           f'C256 198 236 200 220 204 C204 200 184 198 166 204 C150 210 138 224 130 244 Z" fill="{h}"/>'
+           # brushed-up front lift
+           f'<path d="M170 204 C172 170 196 140 226 132 C254 132 276 150 286 176 C270 160 248 152 226 154 C204 158 184 176 170 204 Z" fill="{hl}" opacity="0.35"/>')
+    flecks = ''.join(f'<path d="{d}" stroke="{gr}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.85"/>' for d in (
+        "M182 176 C194 150 214 138 236 136", "M204 190 C214 166 234 152 258 154", "M240 182 C256 170 276 172 290 188",
+        "M150 214 C152 196 160 182 172 170", "M292 214 C292 198 286 184 276 174", "M196 140 C210 128 232 124 250 130"))
+    strands = ''.join(f'<path d="{d}" stroke="{hl}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.6"/>' for d in (
+        "M166 196 C176 164 198 144 222 140", "M230 196 C236 170 252 156 272 158", "M138 232 C140 214 148 200 158 190"))
+    return sides + top + flecks + strands
+
+
+def _navy_slim_rect(c):
+    col = "#1F2E5A"
+    return (f'<rect x="150" y="278" width="58" height="32" rx="5" fill="#FFFFFF" fill-opacity="0.06" stroke="{col}" stroke-width="3.6"/>'
+            f'<rect x="232" y="278" width="58" height="32" rx="5" fill="#FFFFFF" fill-opacity="0.06" stroke="{col}" stroke-width="3.6"/>'
+            f'<path d="M150 279 L208 279 M232 279 L290 279" stroke="{col}" stroke-width="6" stroke-linecap="round"/>'
+            f'<path d="M208 290 Q220 284 232 290" stroke="{col}" stroke-width="3.4" fill="none"/>'
+            f'<path d="M150 286 L128 281 M290 286 L312 281" stroke="{col}" stroke-width="3.6" stroke-linecap="round"/>'
+            '<path d="M160 287 L170 282 M242 287 L252 282" stroke="#FFFFFF" stroke-width="2.2" opacity="0.45" stroke-linecap="round"/>')
+
+SURVEYOR = dict(skin="#DDB38A", skin_shade="#C4976E", hair="#1C1A1E", hair_light="#4A4650", hair_grey="#A8A6AA",
+    outfit="#3E4A3A", outfit_shade="#2E382C", shirt="#F2F4F7", shirt_line="#5B86B8", accent="#E3B04B", sign="#2F4A3E",
+    wall_top="#EEE9DF", wall_bot="#D6CEBF", room="survey_office", outfit_style="softshell_check_laser",
+    hair_style="salt_pepper_brush_up", glasses="navy_slim_rect")
+PRESENTERS["surveyor"] = SURVEYOR
 
 
 class Presenter:
