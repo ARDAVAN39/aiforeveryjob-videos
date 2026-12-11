@@ -330,6 +330,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "arts_centre_office":
+        return _arts_centre_office(c)
     if c["room"] == "bike_team_corner":
         return _bike_team_corner(c)
     if c["room"] == "soc_corner":
@@ -2961,6 +2963,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "denim_jacket_stripe_tee":
+        return _denim_jacket_stripe_tee(c)
     if c["outfit_style"] == "polo_work_gilet":
         return _polo_work_gilet(c)
     if c["outfit_style"] == "cord_overshirt_hoodie":
@@ -4315,7 +4319,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "wavy_side_pony":
+    if c["hair_style"] == "two_block_fringe":
+        hair = _two_block_fringe(c)
+    elif c["hair_style"] == "wavy_side_pony":
         hair = _wavy_side_pony(c)
     elif c["hair_style"] == "cornrows_crown_puff":
         hair = _cornrows_crown_puff(c)
@@ -4840,6 +4846,8 @@ def head(c, mouth, blink):
         glasses = _burgundy_square(c)
     if c["glasses"] == "navy_slim_rect":
         glasses = _navy_slim_rect(c)
+    if c["glasses"] == "panto_black":
+        glasses = _panto_black(c)
     if c["glasses"] == "amber_rect":
         glasses = _amber_rect(c)
     if c.get("headset"):
@@ -10869,6 +10877,156 @@ RENATA = dict(skin="#C08A64", skin_shade="#A6714D", hair="#2A1A12", hair_light="
     wall_top="#EEF0EA", wall_bot="#D6DCD2", room="bike_team_corner", outfit_style="polo_work_gilet",
     hair_style="wavy_side_pony", glasses=False, earrings="#D8B25A")
 PRESENTERS["public_speaker"] = RENATA
+
+
+def _halverby_mark(x, y, k=1.0, col="#E8A23B", ink="#FFFFFF"):
+    # made-up Halverby Arts Centre emblem: a curtained stage arch with a small star
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<path d="M-12 10 L-12 -4 Q0 -16 12 -4 L12 10" stroke="{ink}" stroke-width="2.2" fill="none" stroke-linejoin="round"/>'
+            f'<path d="M-12 -4 Q-6 2 -7 10 M12 -4 Q6 2 7 10" stroke="{col}" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+            f'<path d="M0 -6 L1.5 -2.2 L5.4 -2 L2.4 0.4 L3.4 4.2 L0 2 L-3.4 4.2 L-2.4 0.4 L-5.4 -2 L-1.5 -2.2 Z" fill="{col}"/>'
+            f'<path d="M-15 10 L15 10" stroke="{ink}" stroke-width="2.2" stroke-linecap="round"/></g>')
+
+
+def _arts_centre_office(c):
+    a = c["accent"]; g = c["sign"]
+    wall = (f'<defs><linearGradient id="acW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/>'
+            f'<stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient></defs>'
+            f'<rect width="{PW}" height="{PH}" fill="url(#acW)"/>'
+            '<rect x="0" y="66" width="440" height="3" fill="#FFFFFF" opacity="0.3"/>')
+    sign = (f'<rect x="138" y="10" width="164" height="54" rx="6" fill="{g}"/><rect x="142" y="14" width="156" height="46" rx="4" fill="none" stroke="{a}" stroke-width="0.9"/>'
+            + _halverby_mark(162, 36, 1.0, col=a, ink="#F6EEE4")
+            + '<text x="244" y="30" font-family="Inter" font-weight="800" font-size="10" fill="#F6EEE4" text-anchor="middle" letter-spacing="1.4">HALVERBY</text>'
+            f'<text x="244" y="41" font-family="Inter" font-weight="800" font-size="5.6" fill="{a}" text-anchor="middle" letter-spacing="2">ARTS CENTRE</text>'
+            '<text x="244" y="53" font-family="Inter" font-weight="700" font-size="4.4" fill="#E3D6DC" text-anchor="middle" letter-spacing="0.6">THEATRE · CINEMA · CAFÉ</text>')
+    leaks = ("INBOX", "MEETINGS", "TO-DO PILE", "BLANK PAGE", "THE HUNT", "INTERRUPTIONS", "TOMORROW")
+    rows = ''
+    for i, t in enumerate(leaks):
+        y = 42 + i * 12.4
+        rows += (f'<circle cx="18" cy="{y - 2.4:.1f}" r="4.6" fill="{g}"/><text x="18" y="{y - 0.6:.1f}" font-family="Inter" font-weight="800" font-size="5" fill="#FFFFFF" text-anchor="middle">{i + 1}</text>'
+                 f'<text x="28" y="{y:.1f}" font-family="Inter" font-weight="700" font-size="5" fill="#2E3440">{t}</text>')
+        if i < 3:
+            rows += f'<path d="M110 {y - 3:.1f} l2.6 3 l5 -6.4" stroke="#2E8B57" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+    board = ('<rect x="6" y="14" width="124" height="124" rx="2" fill="#FBFBF8" stroke="#9AA0A6" stroke-width="2.4"/>'
+             f'<rect x="6" y="14" width="124" height="12" fill="{g}"/>'
+             '<text x="68" y="22.6" font-family="Inter" font-weight="800" font-size="5.6" fill="#F6EEE4" text-anchor="middle" letter-spacing="0.8">7 TIME LEAKS</text>'
+             + rows +
+             '<text x="68" y="132" font-family="Inter" font-weight="800" font-size="4.4" fill="#C8323E" text-anchor="middle">PLUG ONE THIS WEEK</text>')
+
+    def note(x, y, rot, fill, lines):
+        out = f'<g transform="rotate({rot} {x + 22} {y + 18})"><rect x="{x}" y="{y}" width="48" height="36" fill="{fill}"/>'
+        for i, (t, col) in enumerate(lines):
+            out += f'<text x="{x + 24}" y="{y + 11 + i * 8}" font-family="Inter" font-weight="800" font-size="4.5" fill="{col}" text-anchor="middle">{t}</text>'
+        return out + '</g>'
+    notes = (note(8, 148, -4, "#FFF3B0", (("AI SORTS", "#2E3440"), ("I DECIDE", "#C8323E"), ("· I PROMISE ·", "#2E3440"))) +
+             note(64, 150, 5, "#DCEAF7", (("NO BOOKER", "#2E3440"), ("DETAILS IN", "#2E3440"), ("AI TOOLS", "#C8323E"))))
+    # clipboard with the usher rota (left, lower)
+    rota = ''.join(f'<rect x="26" y="{218 + i * 7}" width="{30 + (i * 13) % 26}" height="2.6" rx="1" fill="#9AA6B2"/>'
+                   f'<rect x="78" y="{218 + i * 7}" width="16" height="2.6" rx="1" fill="{a if i % 3 == 0 else "#C6CCD3"}"/>' for i in range(6))
+    clip = ('<rect x="16" y="196" width="88" height="70" rx="4" fill="#8A6A4A"/>'
+            '<rect x="21" y="203" width="78" height="60" rx="1" fill="#FFFFFF"/>'
+            '<rect x="46" y="191" width="28" height="10" rx="3" fill="#9AA0A6"/>'
+            '<text x="60" y="212" font-family="Inter" font-weight="800" font-size="5.6" fill="#2E3440" text-anchor="middle" letter-spacing="0.5">USHER ROTA</text>' + rota)
+    # show poster (right wall): this week, with theatre masks
+    poster = (f'<rect x="334" y="78" width="94" height="112" rx="2" fill="{g}"/>'
+              f'<rect x="340" y="84" width="82" height="100" fill="none" stroke="{a}" stroke-width="1"/>'
+              '<text x="381" y="98" font-family="Inter" font-weight="800" font-size="5" fill="#F6EEE4" text-anchor="middle" letter-spacing="1">HALVERBY</text>'
+              f'<text x="381" y="108" font-family="Inter" font-weight="800" font-size="8" fill="{a}" text-anchor="middle">THIS WEEK</text>'
+              # two masks
+              '<path d="M352 122 Q368 118 378 124 Q380 146 366 152 Q352 146 352 122 Z" fill="#F6EEE4"/>'
+              '<circle cx="360" cy="132" r="2.4" fill="' + g + '"/><circle cx="371" cy="132" r="2.4" fill="' + g + '"/>'
+              '<path d="M358 140 Q365 146 372 140" stroke="' + g + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+              f'<path d="M384 126 Q396 120 410 124 Q410 148 396 154 Q384 148 384 126 Z" fill="{a}"/>'
+              '<circle cx="392" cy="135" r="2.4" fill="' + g + '"/><circle cx="403" cy="134" r="2.4" fill="' + g + '"/>'
+              '<path d="M390 147 Q397 141 404 146" stroke="' + g + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+              '<text x="381" y="164" font-family="Inter" font-weight="700" font-size="4.6" fill="#F6EEE4" text-anchor="middle">THU · PLAY · 7.30</text>'
+              '<text x="381" y="171" font-family="Inter" font-weight="700" font-size="4.6" fill="#F6EEE4" text-anchor="middle">FRI · FILM · 8.00</text>'
+              '<text x="381" y="178" font-family="Inter" font-weight="700" font-size="4.6" fill="#F6EEE4" text-anchor="middle">SAT · FAMILY · 2.00</text>')
+    # door hanger on a hook (right)
+    hanger = ('<circle cx="381" cy="196" r="2.4" fill="#5A6070"/><path d="M381 196 L366 202 M381 196 L396 202" stroke="#5A6070" stroke-width="0.8"/>'
+              '<rect x="352" y="200" width="58" height="22" rx="4" fill="#FFFFFF" stroke="#C6CCD3" stroke-width="1"/>'
+              f'<text x="381" y="209" font-family="Inter" font-weight="800" font-size="5" fill="{g}" text-anchor="middle">FOCUS TIME</text>'
+              '<text x="381" y="217.5" font-family="Inter" font-weight="800" font-size="5" fill="#C8323E" text-anchor="middle">UNTIL 11</text>')
+    desk = ('<rect x="-10" y="272" width="460" height="14" fill="#A8845E"/><rect x="-10" y="272" width="460" height="3" fill="#C8A57E"/>'
+            '<path d="M-10 286 L450 286 L450 640 L-10 640 Z" fill="#4E4650"/>'
+            f'<rect x="-10" y="286" width="460" height="5" fill="{g}"/>')
+    # on the desk (right): a laptop edge with a TOP 3 TOMORROW sticky note, and a mug
+    laptop = ('<path d="M346 270 L352 252 L424 252 L430 270 Z" fill="#3A3F48"/><rect x="340" y="268" width="96" height="5" rx="2" fill="#5A6070"/>'
+              '<rect x="360" y="232" width="30" height="24" fill="#FFE27A" transform="rotate(-5 375 244)"/>'
+              '<text x="375" y="241" font-family="Inter" font-weight="800" font-size="4.4" fill="#2E3440" text-anchor="middle" transform="rotate(-5 375 244)">TOP 3</text>'
+              '<text x="375" y="249" font-family="Inter" font-weight="800" font-size="3.8" fill="#C8323E" text-anchor="middle" transform="rotate(-5 375 244)">TOMORROW</text>')
+    mug = (f'<rect x="114" y="252" width="16" height="18" rx="3" fill="{a}"/><path d="M114 256 Q107 258 109 263 Q111 267 114 266" stroke="{a}" stroke-width="2.4" fill="none"/>')
+    return f"""{wall}{sign}{board}{notes}{clip}{poster}{hanger}{desk}{laptop}"""
+
+
+def _denim_jacket_stripe_tee(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; a = c["accent"]; g = c["sign"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    stripes = ''.join(f'<rect x="150" y="{y}" width="140" height="7" fill="{g}"/>' for y in range(470, 640, 16))
+    return f"""
+    <defs><clipPath id="djT"><path d="{torso}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="#F4F1EA"/>
+    <g clip-path="url(#djT)">
+      {stripes}
+      <path d="M182 452 Q220 478 258 452" stroke="{g}" stroke-width="5" fill="none"/>
+      <!-- mid-blue denim jacket, open at the front, seams, chest flap pockets with copper buttons -->
+      <path d="M34 640 C34 522 88 464 152 448 L176 476 C180 530 178 590 172 640 Z" fill="{o}"/>
+      <path d="M406 640 C406 522 352 464 288 448 L264 476 C260 530 262 590 268 640 Z" fill="{o}"/>
+      <path d="M176 476 C180 530 178 590 172 640 M264 476 C260 530 262 590 268 640" stroke="{sh}" stroke-width="3" fill="none"/>
+      <path d="M44 560 L172 556 M396 560 L268 556" stroke="#E0B060" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.8"/>
+      <path d="M100 640 L104 560 M340 640 L336 560" stroke="#E0B060" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.8"/>
+    </g>
+    <!-- collar points -->
+    <path d="M154 446 Q170 470 176 500 L196 470 Z" fill="{o}" stroke="{sh}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M286 446 Q270 470 264 500 L244 470 Z" fill="{o}" stroke="{sh}" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- chest flap pockets -->
+    <rect x="94" y="514" width="50" height="40" rx="3" fill="{sh}"/>
+    <path d="M94 514 L144 514 L144 526 L119 532 L94 526 Z" fill="{o}" stroke="{sh}" stroke-width="1.6"/>
+    <circle cx="119" cy="528" r="3" fill="#C07A3A"/>
+    <rect x="296" y="514" width="50" height="40" rx="3" fill="{sh}"/>
+    <path d="M296 514 L346 514 L346 526 L321 532 L296 526 Z" fill="{o}" stroke="{sh}" stroke-width="1.6"/>
+    <circle cx="321" cy="528" r="3" fill="#C07A3A"/>
+    <!-- pen in the left pocket, a small star pin on the right -->
+    <rect x="130" y="498" width="4.6" height="22" rx="1.5" fill="{g}"/><rect x="129.6" y="498" width="5.4" height="5" rx="1" fill="{a}"/>
+    {_halverby_mark(321, 500, 0.62, col=a, ink="#F6EEE4")}
+    <!-- lanyard and badge -->
+    <path d="M190 466 L208 588 M250 466 L232 588" stroke="{a}" stroke-width="6" stroke-linecap="round"/>
+    <rect x="216" y="582" width="8" height="10" rx="2" fill="#9AA6B2"/>
+    <rect x="178" y="590" width="84" height="48" rx="4" fill="#FFFFFF" stroke="#9AA6B2" stroke-width="1"/>
+    <rect x="178" y="590" width="84" height="12" rx="4" fill="{g}"/><rect x="178" y="596" width="84" height="6" fill="{g}"/>
+    <text x="220" y="598.8" font-family="Inter" font-weight="800" font-size="4.8" fill="{a}" text-anchor="middle" letter-spacing="0.6">HALVERBY</text>
+    <text x="220" y="618" font-family="Inter" font-weight="800" font-size="9.4" fill="#2B3440" text-anchor="middle">PAOLO</text>
+    <text x="220" y="629" font-family="Inter" font-weight="700" font-size="4.3" fill="#5A6472" text-anchor="middle" letter-spacing="0.3">OPERATIONS</text>"""
+
+
+def _two_block_fringe(c):
+    h = c["hair"]; hl = c["hair_light"]; hd = c["hair_dark"]
+    # two-block cut: closely trimmed sides, fuller textured top swept forward into a choppy fringe that
+    # sits lower on the viewer's left and lifts towards the right
+    sides = (f'<path d="M128 268 C122 248 126 228 136 212 C144 228 144 250 142 268 Z M312 268 C318 248 314 228 304 212 C296 228 296 250 298 268 Z" fill="{hd}" opacity="0.6"/>')
+    top = (f'<path d="M130 236 C112 172 158 112 224 112 C290 114 332 168 314 226 '
+           f'L304 210 L296 228 L284 206 L274 226 L262 204 L248 226 L238 206 L224 230 L214 210 L200 236 L190 214 L176 240 L168 218 L154 240 L146 222 Z" fill="{h}"/>')
+    strands = ''.join(f'<path d="{d}" stroke="{hl}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.65"/>' for d in (
+        "M240 132 C220 160 204 196 196 228", "M268 140 C250 166 236 196 228 222", "M292 156 C278 176 268 196 262 214",
+        "M206 136 C190 164 176 200 172 232", "M176 150 C162 176 154 206 152 232"))
+    return sides + top + strands
+
+
+def _panto_black(c):
+    col = "#1E1B1C"
+    return (f'<path d="M150 284 Q150 274 162 274 L196 274 Q208 274 208 288 Q208 316 180 316 Q150 316 150 284 Z" fill="#FFFFFF" fill-opacity="0.1" stroke="{col}" stroke-width="4.6"/>'
+            f'<path d="M290 284 Q290 274 278 274 L244 274 Q232 274 232 288 Q232 316 260 316 Q290 316 290 284 Z" fill="#FFFFFF" fill-opacity="0.1" stroke="{col}" stroke-width="4.6"/>'
+            f'<path d="M208 282 Q220 270 232 282" stroke="{col}" stroke-width="4.2" fill="none"/>'
+            f'<path d="M150 282 L128 278 M290 282 L312 278" stroke="{col}" stroke-width="4" stroke-linecap="round"/>'
+            '<path d="M160 284 L170 279 M242 284 L252 279" stroke="#FFFFFF" stroke-width="2.2" opacity="0.45" stroke-linecap="round"/>')
+
+
+PAOLO = dict(skin="#C68E62", skin_shade="#AC754B", hair="#17120F", hair_light="#4A3A30", hair_dark="#100C0A",
+    outfit="#4F7BB0", outfit_shade="#3C6292", accent="#E8A23B", sign="#4A2A44",
+    wall_top="#F1E9E4", wall_bot="#DCCBC6", room="arts_centre_office", outfit_style="denim_jacket_stripe_tee",
+    hair_style="two_block_fringe", glasses="panto_black")
+PRESENTERS["time_manager"] = PAOLO
 
 
 class Presenter:

@@ -2710,9 +2710,10 @@
     {
       "slug": "time-management",
       "title": "AI for Managing Your Time at Work in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Practical workflow only, no health or wellbeing advice.",
-      "claimed_at": "2026-12-11T17:20:17Z"
+      "claimed_at": "2026-12-11T17:20:17Z",
+      "file": "videos/AI-for-Managing-Your-Time-at-Work-in-2026.mp4"
     },
     {
       "slug": "ux-researchers",
