@@ -330,6 +330,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "merchant_back_office":
+        return _merchant_back_office(c)
     if c["room"] == "pool_office":
         return _pool_office(c)
     if c["room"] == "flower_shop":
@@ -2947,6 +2949,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "polo_long_cardigan":
+        return _polo_long_cardigan(c)
     if c["outfit_style"] == "ribbed_cardigan_pendant":
         return _ribbed_cardigan_pendant(c)
     if c["outfit_style"] == "chambray_waxed_apron":
@@ -4287,7 +4291,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "long_straight_pearl_pins":
+    if c["hair_style"] == "silver_tapered_coils":
+        hair = _silver_tapered_coils(c)
+    elif c["hair_style"] == "long_straight_pearl_pins":
         hair = _long_straight_pearl_pins(c)
     elif c["hair_style"] == "salt_pepper_waves_back":
         hair = _salt_pepper_waves_back(c)
@@ -4787,6 +4793,11 @@ def head(c, mouth, blink):
                    '<circle cx="178" cy="293" r="25" fill="none" stroke="#B4783A" stroke-width="2.4" stroke-dasharray="5 9" opacity="0.85"/><circle cx="262" cy="293" r="25" fill="none" stroke="#B4783A" stroke-width="2.4" stroke-dasharray="5 9" opacity="0.85"/>'
                    '<path d="M203 289 Q220 281 237 289" stroke="#5E3620" stroke-width="4" fill="none"/><path d="M153 288 L128 282 M287 288 L312 282" stroke="#5E3620" stroke-width="4" stroke-linecap="round"/>'
                    '<path d="M162 280 L170 275 M246 280 L254 275" stroke="#FFFFFF" stroke-width="2.5" opacity="0.45" stroke-linecap="round"/>')
+    if c["glasses"] == "teal_round_chain":
+        glasses = ('<circle cx="178" cy="294" r="26" fill="#FFFFFF" fill-opacity="0.06" stroke="#1F8A86" stroke-width="4.5"/><circle cx="262" cy="294" r="26" fill="#FFFFFF" fill-opacity="0.06" stroke="#1F8A86" stroke-width="4.5"/>'
+                   '<path d="M204 290 Q220 283 236 290" stroke="#1F8A86" stroke-width="4" fill="none"/><path d="M152 290 L128 284 M288 290 L312 284" stroke="#1F8A86" stroke-width="4" stroke-linecap="round"/>'
+                   '<path d="M162 282 L172 277 M246 282 L256 277" stroke="#FFFFFF" stroke-width="3" opacity="0.45" stroke-linecap="round"/>'
+                   '<path d="M129 286 C118 330 124 378 150 418 M311 286 C322 330 316 378 290 418" stroke="#E3A23B" stroke-width="3.5" fill="none" stroke-dasharray="0.1 6" stroke-linecap="round"/>')
     if c["glasses"] == "readers_on_head":
         glasses = _readers_on_head(c)
     if c.get("headset"):
@@ -9659,6 +9670,170 @@ REPORT_WRITER = dict(skin="#C99A72", skin_shade="#AE7F58", hair="#17131A", hair_
     wall_top="#EEF1EE", wall_bot="#D6DDD8", room="pool_office", outfit_style="ribbed_cardigan_pendant",
     hair_style="long_straight_pearl_pins", glasses="thin")
 PRESENTERS["writing_reports"] = REPORT_WRITER
+
+
+def _hollowbeck_mark(x, y, k=1.0, col="#E3A23B", ink="#FFFFFF"):
+    # made-up Hollowbeck emblem: three stacked planks over a running stream (a 'beck')
+    planks = ''.join(f'<rect x="{-10 + i * 3}" y="{-14 + i * 5}" width="{20 - i * 6}" height="3.6" rx="0.8" fill="{col}"/>' for i in range(3)[::-1])
+    return (f'<g transform="translate({x} {y}) scale({k})">{planks}'
+            f'<path d="M-12 4 q3 -3 6 0 t6 0 t6 0 t6 0" stroke="{ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+            f'<path d="M-12 9 q3 -3 6 0 t6 0 t6 0 t6 0" stroke="{ink}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.6"/></g>')
+
+
+def _merchant_back_office(c):
+    a = c["accent"]; g = c["sign"]
+    wall = (f'<defs><linearGradient id="mbW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/>'
+            f'<stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient></defs>'
+            f'<rect width="{PW}" height="{PH}" fill="url(#mbW)"/>')
+    # window onto the timber yard (behind the presenter)
+    stacks = ''
+    for sx, n, col in ((156, 6, "#D9B37A"), (226, 5, "#C99E62"), (330, 7, "#DDBB86")):
+        for i in range(n):
+            stacks += f'<rect x="{sx}" y="{236 - i * 7}" width="62" height="6" fill="{col}" stroke="#A9814B" stroke-width="0.7"/>'
+        stacks += f'<rect x="{sx + 4}" y="242" width="6" height="6" fill="#7D6243"/><rect x="{sx + 52}" y="242" width="6" height="6" fill="#7D6243"/>'
+    shed = ('<path d="M146 150 L300 132 L430 150 L430 172 L146 172 Z" fill="#7F8C94"/>'
+            + ''.join(f'<path d="M{x} 150 L{x} 172" stroke="#6C7880" stroke-width="1"/>' for x in range(152, 430, 9)))
+    window = ('<rect x="140" y="104" width="296" height="150" fill="#CFE3EE"/>'
+              '<rect x="140" y="172" width="296" height="82" fill="#B7AE9E"/>'
+              + shed + stacks +
+              '<rect x="140" y="104" width="296" height="150" fill="none" stroke="#5E6B73" stroke-width="5"/>'
+              '<path d="M288 104 L288 254" stroke="#5E6B73" stroke-width="4"/>'
+              '<path d="M160 112 L196 250 M306 112 L334 200" stroke="#FFFFFF" stroke-width="5" opacity="0.18"/>')
+    glow = '<circle cx="220" cy="250" r="180" fill="#FFFFFF" opacity="0.10"/>'
+    sign = (f'<rect x="128" y="10" width="184" height="54" rx="6" fill="{g}"/><rect x="132" y="14" width="176" height="46" rx="4" fill="none" stroke="{a}" stroke-width="0.9"/>'
+            + _hollowbeck_mark(154, 38, 1.0, col=a, ink="#BFD9E6")
+            + '<text x="236" y="30" font-family="Inter" font-weight="800" font-size="10.5" fill="#F7F1E6" text-anchor="middle" letter-spacing="1.4">HOLLOWBECK</text>'
+            f'<text x="236" y="41" font-family="Inter" font-weight="800" font-size="5.4" fill="{a}" text-anchor="middle" letter-spacing="1.4">BUILDING SUPPLIES</text>'
+            '<text x="236" y="52" font-family="Inter" font-weight="700" font-size="4.4" fill="#BFD9E6" text-anchor="middle" letter-spacing="0.6">TRADE COUNTER · BACK OFFICE</text>')
+    # whiteboard: my first fortnight, seven days, three ticked (top left)
+    days = ("D1  WHAT IS IT FOR?", "D2  READ THE MANUAL", "D3  WHERE'S THE BUTTON", "D4  PRACTICE COPY", "W2  CHEAT SHEET", "D8  ERROR ON SCREEN", "D10 TEACH YUSUF")
+    rows = ''
+    for i, t in enumerate(days):
+        y = 44 + i * 11.5
+        rows += f'<text x="14" y="{y:.1f}" font-family="Inter" font-weight="700" font-size="4.7" fill="#2E3440">{t}</text>'
+        if i < 3:
+            rows += f'<path d="M108 {y - 3:.1f} L110.5 {y:.1f} L115 {y - 6:.1f}" stroke="#2E8B57" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
+    board = ('<rect x="6" y="14" width="118" height="114" rx="3" fill="#B9C2CB"/><rect x="9" y="17" width="112" height="108" rx="2" fill="#FFFFFF"/>'
+             '<text x="65" y="27" font-family="Inter" font-weight="800" font-size="5.6" fill="#2E3440" text-anchor="middle" letter-spacing="0.6">NEW SYSTEM</text>'
+             f'<text x="65" y="34.5" font-family="Inter" font-weight="800" font-size="4.6" fill="{a}" text-anchor="middle" letter-spacing="0.6">MY FIRST FORTNIGHT</text>'
+             + rows + '<rect x="40" y="125" width="50" height="4" rx="1" fill="#9AA3AD"/><rect x="46" y="122" width="8" height="3" rx="1" fill="#2F6FB5"/><rect x="58" y="122" width="8" height="3" rx="1" fill="#C8323E"/>')
+
+    def note(x, y, rot, fill, lines):
+        out = f'<g transform="rotate({rot} {x + 21} {y + 18})"><rect x="{x}" y="{y}" width="42" height="36" fill="{fill}"/>'
+        for i, (t, col) in enumerate(lines):
+            out += f'<text x="{x + 21}" y="{y + 11 + i * 8}" font-family="Inter" font-weight="800" font-size="4.5" fill="{col}" text-anchor="middle">{t}</text>'
+        return out + '</g>'
+    notes = (note(8, 142, -4, "#FFF3B0", (("TRAINING", "#2E3440"), ("COPY", "#2E3440"), ("FIRST", "#C8323E"))) +
+             note(60, 148, 5, "#FBD9D3", (("NO", "#2E3440"), ("PASSWORDS", "#2E3440"), ("IN AI", "#C8323E"))))
+    # printed cheat sheet pinned up: old way -> new way (left, lower)
+    pairs = (("F4 LOOKUP", "SEARCH BAR"), ("PAPER PO", "NEW ORDER"), ("DAY BOOK", "INVOICES"))
+    cs = ''
+    for i, (o, n) in enumerate(pairs):
+        y = 214 + i * 9
+        cs += (f'<text x="16" y="{y}" font-family="Inter" font-weight="700" font-size="4.2" fill="#7A828C">{o}</text>'
+               f'<text x="51" y="{y}" font-family="Inter" font-weight="800" font-size="4.6" fill="{a}" text-anchor="middle">→</text>'
+               f'<text x="58" y="{y}" font-family="Inter" font-weight="800" font-size="4.2" fill="#2E3440">{n}</text>')
+    sheet = ('<rect x="10" y="192" width="88" height="54" fill="#FFFFFF" stroke="#C9CED4" stroke-width="0.8"/>'
+             '<circle cx="54" cy="194" r="2.2" fill="#2F6FB5"/>'
+             '<text x="54" y="203" font-family="Inter" font-weight="800" font-size="4.6" fill="#2E3440" text-anchor="middle">OLD WAY → NEW WAY</text>'
+             + cs)
+    # desk with two monitors (right), printed guide, mug
+    desk = ('<rect x="-10" y="272" width="460" height="14" fill="#B7A487"/><rect x="-10" y="272" width="460" height="3" fill="#CDBB9E"/>'
+            '<path d="M-10 286 L450 286 L450 640 L-10 640 Z" fill="#94836A"/>'
+            f'<rect x="-10" y="286" width="460" height="5" fill="{g}"/>')
+
+    def monitor(x, y, w, h, kind):
+        out = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="#2B313A"/><rect x="{x + 3}" y="{y + 3}" width="{w - 6}" height="{h - 6}" fill="#EEF3F7"/>'
+               f'<rect x="{x + w / 2 - 3}" y="{y + h}" width="6" height="{270 - y - h}" fill="#4A515C"/><rect x="{x + w / 2 - 12}" y="268" width="24" height="4" rx="1" fill="#4A515C"/>')
+        if kind == "app":
+            out += (f'<rect x="{x + 3}" y="{y + 3}" width="{w - 6}" height="6" fill="{g}"/>'
+                    f'<rect x="{x + 6}" y="{y + 12}" width="{(w - 12) * 0.3:.0f}" height="{h - 18}" fill="#DCE5EC"/>'
+                    + ''.join(f'<rect x="{x + 8 + (w - 12) * 0.3:.0f}" y="{y + 13 + i * 5}" width="{(w - 16) * 0.65 - (i % 2) * 6:.0f}" height="2" fill="#9AA6B2"/>' for i in range(4)))
+        else:
+            out += (f'<rect x="{x + 6}" y="{y + 7}" width="{w - 20}" height="5" rx="2" fill="#D6E4F0"/>'
+                    f'<rect x="{x + 14}" y="{y + 16}" width="{w - 20}" height="5" rx="2" fill="{a}" opacity="0.55"/>'
+                    f'<rect x="{x + 6}" y="{y + 25}" width="{w - 24}" height="4" rx="2" fill="#D6E4F0"/>')
+        return out
+    monitors = monitor(330, 214, 52, 36, "app") + monitor(384, 214, 52, 36, "chat")
+    guide = ('<g transform="rotate(-5 60 262)"><rect x="30" y="250" width="54" height="24" fill="#FFFFFF" stroke="#C9CED4" stroke-width="0.8"/>'
+             f'<rect x="30" y="250" width="54" height="6" fill="{g}"/>'
+             '<text x="57" y="254.8" font-family="Inter" font-weight="800" font-size="3.8" fill="#FFFFFF" text-anchor="middle">USER GUIDE · PDF</text>'
+             + ''.join(f'<rect x="34" y="{260 + i * 4}" width="{42 - (i % 2) * 10}" height="1.6" fill="#AEB6BF"/>' for i in range(3))
+             + '<rect x="70" y="258" width="10" height="3" fill="#F2D04B" opacity="0.9"/></g>')
+    mug = (f'<rect x="100" y="254" width="20" height="22" rx="4" fill="{a}"/><path d="M100 259 Q92 261 94 268 Q96 273 100 271" stroke="{a}" stroke-width="3.2" fill="none"/>'
+           + _hollowbeck_mark(110, 266, 0.38, col="#FFFFFF", ink="#FFFFFF"))
+    return f"""{wall}{window}{glow}{sign}{board}{notes}{sheet}{desk}{guide}{mug}{monitors}"""
+
+
+def _polo_long_cardigan(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; p = c["polo"]; ps = c["polo_shade"]; a = c["accent"]; g = c["sign"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    knit = ''.join(f'<path d="M{x} 470 L{x} 640" stroke="{sh}" stroke-width="1.4" opacity="0.35"/>' for x in range(46, 400, 9))
+    return f"""
+    <defs><clipPath id="plT"><path d="{torso}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{p}"/>
+    <!-- navy polo: collar points and a three-button placket -->
+    <path d="M176 448 L204 486 L220 462 L236 486 L264 448 Q220 470 176 448 Z" fill="{ps}"/>
+    <path d="M176 446 L170 470 L204 488 L216 462 Z" fill="{p}" stroke="{ps}" stroke-width="2"/>
+    <path d="M264 446 L270 470 L236 488 L224 462 Z" fill="{p}" stroke="{ps}" stroke-width="2"/>
+    <rect x="214" y="476" width="12" height="62" rx="2" fill="{ps}"/>
+    {''.join(f'<circle cx="220" cy="{y}" r="3" fill="#F4F1EA"/>' for y in (490, 508, 526))}
+    <!-- embroidered Hollowbeck logo on the polo chest -->
+    {_hollowbeck_mark(196, 512, 0.6, col=a, ink="#BFD9E6")}
+    <!-- open long cardigan over the polo -->
+    <g clip-path="url(#plT)">
+      <path d="M20 640 L20 520 C40 480 110 456 164 448 L196 640 Z" fill="{o}"/>
+      <path d="M420 640 L420 520 C400 480 330 456 276 448 L244 640 Z" fill="{o}"/>
+      <g opacity="1">{knit}</g>
+      <path d="M164 448 L196 640 L184 640 L152 452 Z" fill="{sh}"/>
+      <path d="M276 448 L244 640 L256 640 L288 452 Z" fill="{sh}"/>
+      <path d="M92 520 C88 570 90 606 96 640 M348 520 C352 570 350 606 344 640" stroke="{sh}" stroke-width="3.5" fill="none"/>
+      <!-- patch pocket with a pen and a folded cheat sheet -->
+      <rect x="98" y="580" width="58" height="50" rx="5" fill="{sh}"/>
+      <rect x="110" y="564" width="5" height="24" rx="2" fill="{a}"/><rect x="110" y="562" width="5" height="5" rx="1" fill="#F4F1EA"/>
+      <g transform="rotate(8 136 576)"><rect x="124" y="562" width="24" height="22" fill="#FFFFFF"/><path d="M127 568 L144 568 M127 573 L141 573 M127 578 L143 578" stroke="#9AA6B2" stroke-width="1.4"/></g>
+      <rect x="98" y="580" width="58" height="8" fill="{o}" opacity="0.8"/>
+    </g>
+    <!-- clip-on name badge on the polo (right side of chest, under the logo) -->
+    <rect x="232" y="552" width="70" height="36" rx="4" fill="#FFFFFF" stroke="#9AA6B2" stroke-width="1"/>
+    <rect x="232" y="552" width="70" height="9" rx="4" fill="{g}"/><rect x="232" y="557" width="70" height="4" fill="{g}"/>
+    <rect x="262" y="546" width="10" height="8" rx="2" fill="#9AA3AD"/>
+    <text x="267" y="558.6" font-family="Inter" font-weight="800" font-size="4" fill="{a}" text-anchor="middle" letter-spacing="0.5">HOLLOWBECK</text>
+    <text x="267" y="574" font-family="Inter" font-weight="800" font-size="8.4" fill="#2B3440" text-anchor="middle">GLORIA</text>
+    <text x="267" y="583" font-family="Inter" font-weight="700" font-size="3.9" fill="#5A6472" text-anchor="middle" letter-spacing="0.3">OFFICE MANAGER</text>"""
+
+
+def _silver_tapered_coils(c):
+    import random, math
+    h = c["hair"]; hl = c["hair_light"]; hd = c["hair_dark"]
+    rnd = random.Random(7)
+    # short natural silver-white coils with soft volume on top, tapered close at the sides
+    outline = ("M126 276 C112 200 156 134 220 132 C284 134 328 200 314 276 C308 250 300 232 288 220 "
+               "C260 206 180 206 152 220 C140 232 132 250 126 276 Z")
+    cap = f'<path d="{outline}" fill="{h}"/>'
+    rim = [(220 + 92 * math.cos(math.radians(t)), 214 - 80 * math.sin(math.radians(t))) for t in range(8, 175, 9)]
+    bumps = ''.join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.choice((6, 7, 8))}" fill="{h}"/>' for x, y in rim)
+    sides = (f'<path d="M126 276 C122 258 124 242 132 228 C138 246 140 266 138 292 C132 290 128 284 126 276 Z" fill="{hd}"/>'
+             f'<path d="M314 276 C318 258 316 242 308 228 C302 246 300 266 302 292 C308 290 312 284 314 276 Z" fill="{hd}"/>')
+    coils = ''
+    for i in range(260):
+        x = rnd.uniform(132, 308); y = rnd.uniform(136, 214)
+        if ((x - 220) / 92) ** 2 + ((y - 214) / 80) ** 2 > 1 or y > 212:
+            continue
+        r = rnd.uniform(1.6, 3.2); a0 = rnd.uniform(0, 360)
+        col = rnd.choice((hl, hd, hd, "#BDB8B0"))
+        coils += (f'<path d="M{x - r:.1f} {y:.1f} a{r:.1f} {r:.1f} 0 1 1 {r:.1f} {r:.1f}" stroke="{col}" stroke-width="1.3" '
+                  f'fill="none" opacity="0.75" stroke-linecap="round" transform="rotate({a0:.0f} {x:.1f} {y:.1f})"/>')
+    hairline = f'<path d="M154 218 C186 206 254 206 286 218" stroke="{hd}" stroke-width="3" fill="none" opacity="0.5" stroke-linecap="round"/>'
+    shine = '<path d="M184 150 C204 142 236 141 256 148" stroke="#FFFFFF" stroke-width="5" fill="none" opacity="0.35" stroke-linecap="round"/>'
+    return cap + bumps + sides + coils + hairline + shine
+
+LEARNER = dict(skin="#6A3F2A", skin_shade="#55301F", hair="#D9D6D1", hair_light="#FFFFFF", hair_dark="#A9A49C",
+    outfit="#8E3B46", outfit_shade="#74303A", polo="#24365A", polo_shade="#1A2843", accent="#E3A23B", sign="#24365A",
+    wall_top="#EDE6DA", wall_bot="#D5CBBB", room="merchant_back_office", outfit_style="polo_long_cardigan",
+    hair_style="silver_tapered_coils", glasses="teal_round_chain", earrings_stud="#E3A23B")
+PRESENTERS["learning_software"] = LEARNER
 
 
 class Presenter:

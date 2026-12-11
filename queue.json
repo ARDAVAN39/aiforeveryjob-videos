@@ -2545,9 +2545,30 @@
     {
       "slug": "learning-software",
       "title": "AI for Learning New Software at Work in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Cross-cutting: getting started in a new tool, help docs, practice tasks, shortcuts, formulas and troubleshooting. Use official documentation; follow IT policy; never paste credentials or company data into unapproved tools.",
-      "claimed_at": "2026-12-11T11:22:22Z"
+      "claimed_at": "2026-12-11T11:22:22Z",
+      "episode_module": "learning_software",
+      "file": "videos/AI-for-Learning-New-Software-at-Work-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:30 Day 1: What is it for?",
+        "1:11 Day 2: Read the manual",
+        "2:03 Day 3: Where's the button?",
+        "2:44 Day 4: The practice copy",
+        "3:28 Week 2: My cheat sheet",
+        "4:08 Day 8: Error on screen",
+        "5:01 Day 10: Teach Yusuf",
+        "5:41 Three rules",
+        "6:23 Wrap-up"
+      ],
+      "tools": [
+        "Microsoft Copilot Chat (formerly Microsoft 365 Copilot Chat; upload images and files)",
+        "Windows Snipping Tool (crop, Quick redact)",
+        "Gemini Notebook, formerly NotebookLM (sources with in-line citations)",
+        "Claude Projects",
+        "ChatGPT study mode"
+      ]
     },
     {
       "slug": "taxi-drivers",
