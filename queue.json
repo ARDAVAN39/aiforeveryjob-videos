@@ -2644,8 +2644,9 @@
     {
       "slug": "surveyors",
       "title": "AI for Surveyors in 2026",
-      "status": "todo",
-      "note": "AI never replaces measurements, professional judgement or sign-off; no legal or valuation advice."
+      "status": "in_progress",
+      "note": "AI never replaces measurements, professional judgement or sign-off; no legal or valuation advice.",
+      "claimed_at": "2026-12-11T14:19:52Z"
     },
     {
       "slug": "cybersecurity",
