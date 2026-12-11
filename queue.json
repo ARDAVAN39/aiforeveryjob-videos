@@ -2673,8 +2673,9 @@
     {
       "slug": "cybersecurity",
       "title": "AI for Cybersecurity Analysts in 2026",
-      "status": "todo",
-      "note": "Defensive work only: triage, reports, policies, awareness training, learning. No exploit, malware or attack instructions."
+      "status": "in_progress",
+      "note": "Defensive work only: triage, reports, policies, awareness training, learning. No exploit, malware or attack instructions.",
+      "claimed_at": "2026-12-11T15:20:02Z"
     },
     {
       "slug": "public-speaking",
