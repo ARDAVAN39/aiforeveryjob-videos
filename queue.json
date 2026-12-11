@@ -2573,9 +2573,32 @@
     {
       "slug": "taxi-drivers",
       "title": "AI for Taxi and Private Hire Drivers in 2026",
-      "status": "in_progress",
+      "status": "rendered",
       "note": "Different from the existing Logistics and Delivery Drivers episode: passenger work, not parcels. Never suggest using a phone or AI app while driving; all AI use happens parked, before or after shifts. Admin, customer messages, learning, accessibility. No tax, insurance, licensing or legal advice.",
-      "claimed_at": "2026-12-11T11:23:15Z"
+      "claimed_at": "2026-12-11T11:23:15Z",
+      "episode_module": "taxi_drivers",
+      "file": "videos/AI-for-Taxi-and-Private-Hire-Drivers-in-2026.mp4",
+      "chapters": [
+        "0:00 Intro",
+        "0:30 The Tuesday regular",
+        "1:13 The early flight",
+        "1:51 A visitor from Porto",
+        "2:32 Mr Hollis and Juniper",
+        "3:17 The phone left behind",
+        "3:59 Jonah's test",
+        "4:40 The last passenger: me",
+        "5:21 Three rules",
+        "6:07 Park up, then start"
+      ],
+      "tools": [
+        "ChatGPT Temporary Chat",
+        "Claude incognito chats",
+        "Google Translate (typed text with Listen; conversation mode, parked only)",
+        "Gemini Notebook, formerly NotebookLM (quizzes and flashcards from your own sources)",
+        "Google Sheets SUMIF",
+        "gov.uk: transport for disabled people, taxis and minicabs",
+        "DfT statutory guidance: access to taxis and private hire vehicles for disabled users"
+      ]
     },
     {
       "slug": "warehouse-workers",

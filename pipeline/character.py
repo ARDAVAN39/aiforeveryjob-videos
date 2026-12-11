@@ -330,6 +330,8 @@ def _tooth(cx, cy, k, fill, stroke="none", sw=0):
     return f'<path d="{d}" transform="translate({cx} {cy}) scale({k})" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
 
 def backdrop(c):
+    if c["room"] == "cab_rest_room":
+        return _cab_rest_room(c)
     if c["room"] == "merchant_back_office":
         return _merchant_back_office(c)
     if c["room"] == "pool_office":
@@ -2949,6 +2951,8 @@ def backdrop(c):
     return b
 
 def body(c):
+    if c["outfit_style"] == "quilted_gilet_rollneck":
+        return _quilted_gilet_rollneck(c)
     if c["outfit_style"] == "polo_long_cardigan":
         return _polo_long_cardigan(c)
     if c["outfit_style"] == "ribbed_cardigan_pendant":
@@ -4291,7 +4295,9 @@ def head(c, mouth, blink):
         eyes = '<path d="M163 294 Q178 305 193 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M247 294 Q262 305 277 294" stroke="#2E1F18" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         eyes = ''.join(f'<ellipse cx="{x}" cy="292" rx="15" ry="17" fill="#FFFFFF"/><circle cx="{x+1}" cy="294" r="9.5" fill="#2E1F18"/><circle cx="{x+4}" cy="290" r="3.2" fill="#FFFFFF"/>' for x in (178, 262))
-    if c["hair_style"] == "silver_tapered_coils":
+    if c["hair_style"] == "silver_pixie_sweep":
+        hair = _silver_pixie_sweep(c)
+    elif c["hair_style"] == "silver_tapered_coils":
         hair = _silver_tapered_coils(c)
     elif c["hair_style"] == "long_straight_pearl_pins":
         hair = _long_straight_pearl_pins(c)
@@ -4800,6 +4806,8 @@ def head(c, mouth, blink):
                    '<path d="M129 286 C118 330 124 378 150 418 M311 286 C322 330 316 378 290 418" stroke="#E3A23B" stroke-width="3.5" fill="none" stroke-dasharray="0.1 6" stroke-linecap="round"/>')
     if c["glasses"] == "readers_on_head":
         glasses = _readers_on_head(c)
+    if c["glasses"] == "burgundy_square":
+        glasses = _burgundy_square(c)
     if c.get("headset"):
         hc = c["headset"]
         glasses += (f'<path d="M112 300 C104 196 160 128 220 126 C280 128 336 196 328 300" stroke="{hc}" stroke-width="9" fill="none" stroke-linecap="round"/>'
@@ -9834,6 +9842,155 @@ LEARNER = dict(skin="#6A3F2A", skin_shade="#55301F", hair="#D9D6D1", hair_light=
     wall_top="#EDE6DA", wall_bot="#D5CBBB", room="merchant_back_office", outfit_style="polo_long_cardigan",
     hair_style="silver_tapered_coils", glasses="teal_round_chain", earrings_stud="#E3A23B")
 PRESENTERS["learning_software"] = LEARNER
+
+
+def _quill_mark(x, y, k=1.0, col="#F2B84B", ink="#FFFFFF"):
+    # made-up Quillbridge Cars emblem: a quill feather resting over a single bridge arch
+    return (f'<g transform="translate({x} {y}) scale({k})">'
+            f'<path d="M-14 8 L14 8 M-14 8 Q0 -6 14 8" stroke="{ink}" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+            f'<path d="M-6 6 C-2 -6 6 -14 12 -18 C10 -10 4 -2 -4 4 Z" fill="{col}"/>'
+            f'<path d="M-6 6 L8 -12" stroke="{ink}" stroke-width="0.8" opacity="0.8"/></g>')
+
+
+def _cab_rest_room(c):
+    a = c["accent"]; g = c["sign"]
+    wall = (f'<defs><linearGradient id="crW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c["wall_top"]}"/>'
+            f'<stop offset="1" stop-color="{c["wall_bot"]}"/></linearGradient>'
+            '<linearGradient id="crN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D2A44"/><stop offset="1" stop-color="#3A4A66"/></linearGradient>'
+            '<clipPath id="crWin"><rect x="136" y="96" width="300" height="160"/></clipPath></defs>'
+            f'<rect width="{PW}" height="{PH}" fill="url(#crW)"/>')
+    # window onto a wet street at night: street lamp on the left, a parked private hire car on the right
+    rain = ''.join(f'<path d="M{140 + (i * 29) % 296} {100 + (i * 17) % 140} l-3 9" stroke="#BFD3EA" stroke-width="1" opacity="0.5"/>' for i in range(46))
+    lamp = ('<path d="M168 256 L168 128 Q168 118 180 118 L196 118" stroke="#55627A" stroke-width="4" fill="none"/>'
+            '<path d="M188 116 L206 116 L202 124 L192 124 Z" fill="#55627A"/><ellipse cx="197" cy="126" rx="6" ry="3" fill="#FFE59A"/>'
+            '<path d="M197 128 L170 256 L226 256 Z" fill="#FFE59A" opacity="0.12"/>')
+    car = ('<path d="M330 236 L338 214 Q342 206 352 204 L398 204 Q408 206 414 214 L426 230 L432 232 L432 246 L326 246 L326 238 Z" fill="#E9ECF0"/>'
+           '<path d="M344 214 Q348 208 356 208 L376 208 L376 222 L340 222 Z" fill="#7F9CC0"/><path d="M380 208 L396 208 Q404 208 408 214 L414 222 L380 222 Z" fill="#7F9CC0"/>'
+           f'<rect x="364" y="196" width="26" height="8" rx="2" fill="{a}"/><text x="377" y="202.4" font-family="Inter" font-weight="800" font-size="4.4" fill="{g}" text-anchor="middle">CARS</text>'
+           '<circle cx="348" cy="246" r="9" fill="#22262E"/><circle cx="348" cy="246" r="4" fill="#9AA3AD"/><circle cx="410" cy="246" r="9" fill="#22262E"/><circle cx="410" cy="246" r="4" fill="#9AA3AD"/>'
+           '<rect x="426" y="232" width="6" height="5" rx="1" fill="#FFE59A"/><rect x="326" y="234" width="5" height="5" rx="1" fill="#E94F4F"/>'
+           '<path d="M330 252 L432 252" stroke="#FFE59A" stroke-width="2" opacity="0.25"/>')
+    window = ('<rect x="136" y="96" width="300" height="160" fill="url(#crN)"/>'
+              '<g clip-path="url(#crWin)">'
+              '<rect x="136" y="226" width="300" height="30" fill="#2A3346"/><path d="M136 226 L436 226" stroke="#6A7894" stroke-width="1.4"/>'
+              '<rect x="250" y="140" width="60" height="86" fill="#283754"/>' + ''.join(f'<rect x="{258 + (i % 3) * 16}" y="{150 + (i // 3) * 18}" width="9" height="10" fill="#FFD77A" opacity="{0.8 if i % 4 else 0.25}"/>' for i in range(12)) +
+              lamp + car + rain + '</g>'
+              '<rect x="136" y="96" width="300" height="160" fill="none" stroke="#6E7682" stroke-width="5"/>'
+              '<path d="M286 96 L286 256" stroke="#6E7682" stroke-width="4"/>')
+    sign = (f'<rect x="138" y="12" width="164" height="54" rx="6" fill="{g}"/><rect x="142" y="16" width="156" height="46" rx="4" fill="none" stroke="{a}" stroke-width="0.9"/>'
+            + _quill_mark(162, 40, 1.0, col=a, ink="#F4F1EA")
+            + '<text x="238" y="32" font-family="Inter" font-weight="800" font-size="10" fill="#F4F1EA" text-anchor="middle" letter-spacing="1.2">QUILLBRIDGE</text>'
+            f'<text x="238" y="43" font-family="Inter" font-weight="800" font-size="6" fill="{a}" text-anchor="middle" letter-spacing="2">CARS</text>'
+            '<text x="238" y="54" font-family="Inter" font-weight="700" font-size="4.4" fill="#C9D3E2" text-anchor="middle" letter-spacing="0.6">PRIVATE HIRE · DRIVERS\' ROOM</text>')
+    # town zone map (top left)
+    roads = ('<path d="M14 92 C40 70 70 80 116 40 M18 40 C50 60 70 96 112 116 M60 24 L66 122" stroke="#FFFFFF" stroke-width="3.2" fill="none"/>'
+             '<path d="M14 92 C40 70 70 80 116 40 M18 40 C50 60 70 96 112 116 M60 24 L66 122" stroke="#C9B48A" stroke-width="1.6" fill="none"/>'
+             '<path d="M12 108 C40 100 60 112 120 100" stroke="#7FB2D9" stroke-width="4" fill="none"/>')
+    zones = ''.join(f'<path d="{d}" fill="{f}" opacity="0.35"/>' for d, f in (
+        ("M12 24 L60 24 L62 70 L12 80 Z", "#7FB27A"), ("M62 24 L120 24 L120 64 L64 76 Z", "#F2B84B"), ("M12 82 L64 72 L66 124 L12 124 Z", "#E98A8A")))
+    pins = ''.join(f'<circle cx="{x}" cy="{y}" r="2.6" fill="{col}" stroke="#FFFFFF" stroke-width="0.8"/>' for x, y, col in ((36, 52, "#C8323E"), (92, 92, "#2F6FB5"), (88, 44, "#C8323E")))
+    mapb = ('<rect x="6" y="14" width="120" height="118" rx="2" fill="#E9E4D6" stroke="#8C8576" stroke-width="2"/>'
+            '<g transform="translate(0 4)">' + zones + roads + pins + '</g>'
+            f'<rect x="6" y="14" width="120" height="11" fill="{g}"/>'
+            f'<text x="66" y="22" font-family="Inter" font-weight="800" font-size="5.4" fill="#F4F1EA" text-anchor="middle" letter-spacing="0.8">QUILLBRIDGE · ZONES</text>'
+            '<text x="104" y="127" font-family="Inter" font-weight="700" font-size="4" fill="#3A4E66" text-anchor="middle">RIVER</text>')
+    # PARK UP FIRST safety sign (left, below the map)
+    park = ('<rect x="8" y="142" width="116" height="44" rx="4" fill="#FFFFFF" stroke="#C8323E" stroke-width="3"/>'
+            '<rect x="16" y="150" width="28" height="28" rx="4" fill="#2F6FB5"/><text x="30" y="172" font-family="Inter" font-weight="800" font-size="22" fill="#FFFFFF" text-anchor="middle">P</text>'
+            '<text x="84" y="160" font-family="Inter" font-weight="800" font-size="8.2" fill="#C8323E" text-anchor="middle">PARK UP</text>'
+            '<text x="84" y="170" font-family="Inter" font-weight="800" font-size="8.2" fill="#C8323E" text-anchor="middle">FIRST</text>'
+            '<text x="84" y="179.5" font-family="Inter" font-weight="700" font-size="4.2" fill="#2E3440" text-anchor="middle">ENGINE OFF, THEN PHONE</text>')
+
+    def note(x, y, rot, fill, lines):
+        out = f'<g transform="rotate({rot} {x + 21} {y + 18})"><rect x="{x}" y="{y}" width="42" height="36" fill="{fill}"/>'
+        for i, (t, col) in enumerate(lines):
+            out += f'<text x="{x + 21}" y="{y + 11 + i * 8}" font-family="Inter" font-weight="800" font-size="4.5" fill="{col}" text-anchor="middle">{t}</text>'
+        return out + '</g>'
+    notes = (note(10, 196, -4, "#FFF3B0", (("PASSENGER", "#2E3440"), ("DETAILS", "#2E3440"), ("STAY OFF AI", "#C8323E"))) +
+             note(60, 200, 5, "#D7E8F7", (("LOST", "#2E3440"), ("PROPERTY?", "#2E3440"), ("→ OFFICE", "#2F6FB5"))))
+    # counter with kettle and mug (right), key fob tray (left)
+    desk = ('<rect x="-10" y="272" width="460" height="14" fill="#B9A585"/><rect x="-10" y="272" width="460" height="3" fill="#D6C6A6"/>'
+            '<path d="M-10 286 L450 286 L450 640 L-10 640 Z" fill="#8F7E63"/>'
+            f'<rect x="-10" y="286" width="460" height="5" fill="{g}"/>')
+    kettle = ('<path d="M384 236 L420 236 L424 272 L380 272 Z" fill="#D9DEE4"/><path d="M380 272 L424 272 L422 276 L382 276 Z" fill="#59616E"/>'
+              '<path d="M420 242 Q434 246 430 262 L424 262" stroke="#59616E" stroke-width="4" fill="none"/><path d="M384 244 L372 238" stroke="#D9DEE4" stroke-width="5" stroke-linecap="round"/>'
+              '<rect x="394" y="230" width="16" height="6" rx="2" fill="#59616E"/>')
+    mug = (f'<rect x="396" y="252" width="20" height="22" rx="4" fill="{a}"/><path d="M416 257 Q424 259 422 266 Q420 271 416 269" stroke="{a}" stroke-width="3.2" fill="none"/>'
+           + _quill_mark(406, 264, 0.45, col=g, ink=g))
+    tray = ('<rect x="22" y="262" width="58" height="12" rx="3" fill="#59616E"/>'
+            '<circle cx="36" cy="262" r="4" fill="none" stroke="#C9CED4" stroke-width="1.6"/><rect x="33" y="263" width="7" height="9" rx="2" fill="#2E3440"/>'
+            f'<circle cx="58" cy="262" r="4" fill="none" stroke="#C9CED4" stroke-width="1.6"/><rect x="55" y="263" width="7" height="9" rx="2" fill="{a}"/>')
+    return f"""{wall}{window}{sign}{mapb}{park}{notes}{desk}{tray}{mug}"""
+
+
+def _quilted_gilet_rollneck(c):
+    o = c["outfit"]; sh = c["outfit_shade"]; kn = c["knit"]; kns = c["knit_shade"]; a = c["accent"]; g = c["sign"]
+    torso = "M34 640 C34 522 88 464 172 446 Q220 466 268 446 C352 464 406 522 406 640 Z"
+    # jumper sleeves/shoulders are the base, the gilet sits over the chest
+    gilet_l = "M60 640 C62 560 96 500 150 470 L170 460 L204 486 L212 640 Z"
+    gilet_r = "M380 640 C378 560 344 500 290 470 L270 460 L236 486 L228 640 Z"
+    quilt = ''.join(f'<path d="M40 {y} L400 {y}" stroke="{sh}" stroke-width="2.4"/>' for y in range(500, 640, 22))
+    stitch = ''.join(f'<path d="M40 {y + 11} L400 {y + 11}" stroke="#FFFFFF" stroke-width="1" opacity="0.12"/>' for y in range(500, 640, 22))
+    knit = ''.join(f'<path d="M{x} 470 L{x} 640" stroke="{kns}" stroke-width="1.4" opacity="0.5"/>' for x in range(200, 242, 6))
+    return f"""
+    <defs><clipPath id="qgL"><path d="{gilet_l}"/></clipPath><clipPath id="qgR"><path d="{gilet_r}"/></clipPath></defs>
+    <rect x="190" y="372" width="60" height="90" rx="22" fill="{c["skin_shade"]}"/>
+    <path d="{torso}" fill="{kn}"/>
+    {knit}
+    <path d="M76 560 C80 600 80 620 82 640 M364 560 C360 600 360 620 358 640" stroke="{kns}" stroke-width="3" fill="none"/>
+    <!-- roll neck collar -->
+    <path d="M182 420 Q220 432 258 420 L266 456 Q220 474 174 456 Z" fill="{kn}"/>
+    {''.join(f'<path d="M{184 + i * 6} {424 + (0 if 3 < i < 11 else 2)} L{180 + i * 6.4:.1f} {456 + (4 if 3 < i < 11 else 0)}" stroke="{kns}" stroke-width="1.4" opacity="0.7"/>' for i in range(14))}
+    <path d="M176 446 Q220 466 264 446" stroke="{kns}" stroke-width="2.4" fill="none"/>
+    <!-- quilted gilet panels -->
+    <path d="{gilet_l}" fill="{o}"/><path d="{gilet_r}" fill="{o}"/>
+    <g clip-path="url(#qgL)">{quilt}{stitch}</g><g clip-path="url(#qgR)">{quilt}{stitch}</g>
+    <path d="M150 470 L170 460 L204 486 L212 640" stroke="{sh}" stroke-width="3" fill="none"/>
+    <path d="M290 470 L270 460 L236 486 L228 640" stroke="{sh}" stroke-width="3" fill="none"/>
+    <!-- zip and pull on the right panel edge -->
+    <path d="M231 490 L229 640" stroke="#C9CED4" stroke-width="2.2" stroke-dasharray="2 2"/>
+    <rect x="226" y="512" width="7" height="13" rx="2" fill="#C9CED4"/>
+    <!-- driver badge clipped to the gilet -->
+    <rect x="96" y="540" width="78" height="44" rx="4" fill="#FFFFFF" stroke="#9AA6B2" stroke-width="1"/>
+    <rect x="96" y="540" width="78" height="11" rx="4" fill="{g}"/><rect x="96" y="546" width="78" height="5" fill="{g}"/>
+    <rect x="130" y="534" width="10" height="9" rx="2" fill="#9AA3AD"/>
+    <text x="135" y="548.4" font-family="Inter" font-weight="800" font-size="4.6" fill="{a}" text-anchor="middle" letter-spacing="0.6">QUILLBRIDGE CARS</text>
+    <text x="135" y="566" font-family="Inter" font-weight="800" font-size="9" fill="#2B3440" text-anchor="middle">DEFNE</text>
+    <text x="135" y="576.5" font-family="Inter" font-weight="700" font-size="4.2" fill="#5A6472" text-anchor="middle" letter-spacing="0.4">DRIVER</text>
+    <!-- small quill pin on the right chest -->
+    <circle cx="316" cy="548" r="11" fill="{g}" stroke="{a}" stroke-width="1.2"/>
+    {_quill_mark(316, 549, 0.5, col=a, ink="#F4F1EA")}"""
+
+
+def _silver_pixie_sweep(c):
+    h = c["hair"]; hl = c["hair_light"]; hd = c["hair_dark"]
+    # short pixie crop, dark grey with silver through it, a long fringe swept across to the viewer's left
+    base = (f'<path d="M126 284 C112 196 160 140 222 138 C286 136 334 192 316 284 C312 252 302 230 288 216 '
+            f'C268 208 246 204 226 204 C204 206 178 214 158 226 C142 240 132 260 126 284 Z" fill="{h}"/>')
+    fringe = (f'<path d="M292 210 C266 192 222 190 188 206 C170 214 156 228 146 246 C150 226 160 204 180 188 '
+              f'C208 168 252 166 280 182 Z" fill="{h}"/>'
+              f'<path d="M292 210 C266 196 224 194 190 210 C172 218 158 232 146 246" stroke="{hd}" stroke-width="2" fill="none" opacity="0.6"/>')
+    sides = (f'<path d="M126 284 C124 296 126 306 130 312 L136 308 C134 298 134 290 136 278 Z" fill="{hl}" opacity="0.85"/>'
+             f'<path d="M316 284 C318 296 316 306 312 312 L306 308 C308 298 308 290 306 278 Z" fill="{hl}" opacity="0.85"/>')
+    streaks = ''.join(f'<path d="{d}" stroke="{hl}" stroke-width="{w}" fill="none" opacity="0.85" stroke-linecap="round"/>' for d, w in (
+        ("M276 180 C246 170 206 178 176 202", 3.4), ("M290 200 C260 186 220 190 186 212", 2.6),
+        ("M206 152 C186 160 166 176 152 200", 2.6), ("M262 150 C286 162 304 186 310 220", 3), ("M234 146 C258 150 280 166 296 190", 2)))
+    return base + sides + fringe + streaks
+
+
+def _burgundy_square(c):
+    col = "#7A2638"
+    return (f'<rect x="149" y="273" width="58" height="40" rx="7" fill="#FFFFFF" fill-opacity="0.07" stroke="{col}" stroke-width="5"/>'
+            f'<rect x="233" y="273" width="58" height="40" rx="7" fill="#FFFFFF" fill-opacity="0.07" stroke="{col}" stroke-width="5"/>'
+            f'<path d="M207 288 Q220 281 233 288" stroke="{col}" stroke-width="4.5" fill="none"/>'
+            f'<path d="M149 284 L128 279 M291 284 L312 279" stroke="{col}" stroke-width="4.5" stroke-linecap="round"/>'
+            '<path d="M158 282 L168 277 M242 282 L252 277" stroke="#FFFFFF" stroke-width="2.4" opacity="0.45" stroke-linecap="round"/>')
+
+TAXI_DRIVER = dict(skin="#D9AE8A", skin_shade="#BE9170", hair="#55504C", hair_light="#C4C0BA", hair_dark="#3A3633",
+    outfit="#26344F", outfit_shade="#1A2538", knit="#8C2F42", knit_shade="#6E2233", accent="#F2B84B", sign="#26344F",
+    wall_top="#E9E6DF", wall_bot="#CFCAC0", room="cab_rest_room", outfit_style="quilted_gilet_rollneck",
+    hair_style="silver_pixie_sweep", glasses="burgundy_square", earrings="#C9CED4")
+PRESENTERS["taxi_driver"] = TAXI_DRIVER
 
 
 class Presenter:
