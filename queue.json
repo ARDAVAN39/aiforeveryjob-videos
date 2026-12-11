@@ -2550,10 +2550,10 @@
       "claimed_at": "2026-12-11T11:22:22Z"
     },
     {
-      "slug": "delivery-drivers",
-      "title": "AI for Delivery and Taxi Drivers in 2026",
+      "slug": "taxi-drivers",
+      "title": "AI for Taxi and Private Hire Drivers in 2026",
       "status": "in_progress",
-      "note": "Never suggest using a phone or AI app while driving; all AI use happens parked, before or after shifts. Admin, route planning at rest, customer messages, learning. No tax or insurance advice.",
+      "note": "Different from the existing Logistics and Delivery Drivers episode: passenger work, not parcels. Never suggest using a phone or AI app while driving; all AI use happens parked, before or after shifts. Admin, customer messages, learning, accessibility. No tax, insurance, licensing or legal advice.",
       "claimed_at": "2026-12-11T11:23:15Z"
     },
     {
