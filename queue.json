@@ -2154,7 +2154,7 @@
     {
       "slug": "fashion-designers",
       "title": "AI for Fashion Designers in 2026",
-      "status": "rendered",
+      "status": "published",
       "note": "Mood boards, tech-pack drafts, trend research, product copy and admin. Your designs stay yours; respect other designers' work, image rights and brand rules; no legal advice on IP.",
       "claimed_at": "2026-12-08T11:14:49Z",
       "episode_module": "fashion_designers",
@@ -2178,7 +2178,9 @@
         "Adobe Firefly (mood-board concept images)",
         "Illustrator Generative Recolor (colourways of your own vector flats)",
         "CLO AI Texture Generator (fabric textures previewed on the 3D garment)"
-      ]
+      ],
+      "youtube_id": "r19xrAm_7ds",
+      "published": "2026-12-11"
     },
     {
       "slug": "care-workers",
