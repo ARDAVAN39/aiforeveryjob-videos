@@ -2117,7 +2117,8 @@
         "Claude",
         "Gemini",
         "Microsoft Copilot"
-      ]
+      ],
+      "publish_claimed_at": "2026-12-11T11:23:15Z"
     },
     {
       "slug": "flight-attendants",
@@ -2544,6 +2545,65 @@
       "status": "in_progress",
       "note": "Cross-cutting: getting started in a new tool, help docs, practice tasks, shortcuts, formulas and troubleshooting. Use official documentation; follow IT policy; never paste credentials or company data into unapproved tools.",
       "claimed_at": "2026-12-11T11:22:22Z"
+    },
+    {
+      "slug": "delivery-drivers",
+      "title": "AI for Delivery and Taxi Drivers in 2026",
+      "status": "in_progress",
+      "note": "Never suggest using a phone or AI app while driving; all AI use happens parked, before or after shifts. Admin, route planning at rest, customer messages, learning. No tax or insurance advice.",
+      "claimed_at": "2026-12-11T11:23:15Z"
+    },
+    {
+      "slug": "warehouse-workers",
+      "title": "AI for Warehouse Workers in 2026",
+      "status": "todo",
+      "note": "Workflow, handovers, learning and safety paperwork only; equipment training and safety rules come from the employer and official sources, never from AI."
+    },
+    {
+      "slug": "beauty-therapists",
+      "title": "AI for Beauticians and Makeup Artists in 2026",
+      "status": "todo",
+      "note": "No skin, allergy or medical advice; patch tests and product safety follow the manufacturer and training. Bookings, client notes, social posts, learning."
+    },
+    {
+      "slug": "surveyors",
+      "title": "AI for Surveyors in 2026",
+      "status": "todo",
+      "note": "AI never replaces measurements, professional judgement or sign-off; no legal or valuation advice."
+    },
+    {
+      "slug": "cybersecurity",
+      "title": "AI for Cybersecurity Analysts in 2026",
+      "status": "todo",
+      "note": "Defensive work only: triage, reports, policies, awareness training, learning. No exploit, malware or attack instructions."
+    },
+    {
+      "slug": "public-speaking",
+      "title": "AI for Public Speaking at Work in 2026",
+      "status": "todo"
+    },
+    {
+      "slug": "time-management",
+      "title": "AI for Managing Your Time at Work in 2026",
+      "status": "todo",
+      "note": "Practical workflow only, no health or wellbeing advice."
+    },
+    {
+      "slug": "ux-researchers",
+      "title": "AI for UX Researchers in 2026",
+      "status": "todo",
+      "note": "Participant consent and privacy first; no personal data in unapproved tools; AI never replaces talking to real users."
+    },
+    {
+      "slug": "proofreaders",
+      "title": "AI for Proofreaders and Copy Editors in 2026",
+      "status": "todo"
+    },
+    {
+      "slug": "online-sellers",
+      "title": "AI for Online Sellers and Makers in 2026",
+      "status": "todo",
+      "note": "No tax, legal or financial advice; platform rules on AI-generated listings and images come from the platform's own pages."
     }
   ]
 }
